@@ -96,6 +96,8 @@ Your car: vehicle ship machine choose select pick garage
 Change car: vehicle ship machine swap switch other different select pick garage
 Autopilot: self driving ai drives auto drive bot automatic itself computer demo watch
 Autopilot skill: ai difficulty level better
+Unlock all for now: everything cars cups tracks open temporary cheat locked
+Unlock all in this save: everything cars cups tracks open permanent forever cheat locked
 Infinite hull: god mode invincible health damage hp life immortal armor unbreakable cheat unlimited never die explode
 Infinite fuel: gas energy tank cheat unlimited never empty petrol
 Infinite O2: oxygen air breath boost nitro cheat unlimited

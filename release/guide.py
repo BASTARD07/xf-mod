@@ -11,7 +11,7 @@ def blocks(L):
     while i<len(L):
         l=L[i]
         if not l.strip(): i+=1; continue
-        m=re.match(r'^<a id="(s\d+)"></a>$',l)
+        m=re.match(r'^<a id="([sp]\d+)"></a>$',l)
         if m: o.append('<a id="%s"></a>'%m.group(1)); i+=1; continue
         m=re.match(r'^(#{1,5}) (.*)$',l)
         if m: n=len(m.group(1)); o.append('<h%d>%s</h%d>'%(n,inline(m.group(2)),n)); i+=1; continue
@@ -41,7 +41,7 @@ def blocks(L):
             o.append('<%s>'%tag+''.join(out)+'</%s>'%tag); continue
         j=i
         while j<len(L) and L[j].strip() and not re.match(r'^(#|>|\||```|---)',L[j]) and not (j>i and item.match(L[j])): j+=1
-        o.append('<p>'+inline(' '.join(q.strip() for q in L[i:j]))+'</p>'); i=j
+        o.append('<p>'+''.join(inline(q.strip())+('<br>' if q.endswith('  ') else ' ') for q in L[i:j]).strip()+'</p>'); i=j
     return '\n'.join(o)
 css=''':root{--bg:#fbfaf7;--ink:#1d2126;--soft:#5b636d;--line:#dcd8cd;--card:#fff;--mark:#b07a00;--box:#fff4d6}
 @media (prefers-color-scheme:dark){:root{--bg:#14171b;--ink:#e6e4de;--soft:#a2a9b1;--line:#31363d;--card:#1b1f24;--mark:#ffc733;--box:#2a2416}}

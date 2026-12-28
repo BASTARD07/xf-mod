@@ -1,705 +1,1058 @@
-> **Made with AI.** This mod was made completely with AI: the code, the texts and the guide. I have no personal coding experience whatsoever. Please keep that in mind when you decide whether to use it, and back up your save.
+**Made with AI.** This mod was made completely with AI: the code, the texts and the guide. I have no personal coding experience whatsoever. Please keep that in mind when you decide whether to use it, and back up your save.
 
-# XF Mod
+# XF Mod: Player's Guide
 
-**An unofficial mod for XF Extreme Formula**
+*For version 0.90.0 (beta)*
 
-*Guide for version 0.90.0 (beta)*
+XF Mod is an unofficial mod for XF Extreme Formula by Feperd Games. The developer did not make it and does not support it. You need the game itself.
 
-**In a hurry?** Read sections 2 (back up your save!), 3 (installing) and 5 (first steps). The rest is for looking things up.
+This is a beta. It has been tested on two computers only, never with an AMD graphics card, and not on a Steam Deck or on Linux.
 
-1. [What It Is, and What It Is Not](#s1)
-2. [Before You Start: Back Up Your Save and Settings](#s2)
-3. [Installing, Updating, Adding DLSS, Removing, and Switching Off](#s3)
-4. [The Menu](#s4)
-5. [First Steps](#s5)
-6. [All Pages of the Menu](#s6)
-7. [Practice](#s7)
-8. [Campaigns, Save Points, Story Calendar, and Hiding Spoilers](#s8)
-9. [Online with Friends](#s9)
-10. [Upscaling, DirectX 12, and Frame Generation](#s10)
-11. [Problems and Troubleshooting](#s11)
-12. [Where Your Data Is, Privacy, and Licenses](#s12)
-13. [Known Limits of This Beta](#s13)
+**New here?** Read sections 1 to 3. Look up the rest when you need it.
+
+1. [Back up your save](#s1)
+2. [Install the mod](#s2)
+3. [Your first ten minutes](#s3)
+4. [Using the menu](#s4)
+5. [Practice](#s5)
+6. [Saves and story](#s6)
+7. [Playing online](#s7)
+8. [DLSS, XeSS, FSR and frame generation](#s8)
+9. [Every option, page by page](#s9)
+10. [When something goes wrong](#s10)
+11. [Update, switch off or remove](#s11)
+12. [Files, privacy and license](#s12)
 
 <a id="s1"></a>
 
-## 1. What It Is, and What It Is Not
+## 1. Back up your save
 
-**XF Mod** is an unofficial mod for **XF Extreme Formula** by Feperd Games. It is not made, endorsed, or supported by the game's developer. It contains none of the game's own files, so you must own and install the game first.
-
-This release is a **public beta (version 0.90.0)**. It has been tested on **two computers only**. Please expect rough edges and bugs.
-
-What the mod does:
-
-- **Changes how the game uses your PC.** It removes the forced V-Sync, which on some PCs pulled the picture back while driving. It makes the frame rate limit work, and adds upscaling, a low latency option, and faster versions of heavy graphics effects.
-- **Fixes things that did not work.** Examples are graphics settings that did nothing, sizes in the resolution list that had no effect, and faults that could lose progress or lock a menu. Every fix can be turned off individually.
-- **Adds new tools.** You get a practice mode with sections, rewind, and ghost cars; multiple campaigns and manual save points; a built-in music player with playlists and your own songs; keyboard and controller shortcuts; and experimental online racing with Steam friends.
-
-We do not know what the developer intended in every place. So where the mod alters how the game plays, this guide calls it a change, not a fix, and you can switch it off.
-
-What the mod is not:
-
-- It leaves the story and the cups to play as the game made them, unless you turn on cheats or choose modified computer drivers.
-- Practice runs and online races never change your story progress or unlocks.
-- Your active save stays in the original game's format, so you can play without the mod again at any time.
-
----
-
-<a id="s2"></a>
-
-## 2. Before You Start: Back Up Your Save and Settings
-
-> **IMPORTANT — BACK UP YOUR SAVE AND SETTINGS FIRST**
+> **Do this before you install anything.**
 >
-> This mod is a beta tested on only two computers. **Before you install anything**, make your own backup outside the game folder:
->
-> 1. Close **XF Extreme Formula**.
-> 2. Open Steam, right-click **XF Extreme Formula**, choose **Manage**, and click **Browse local files**.
+> 1. Close the game.
+> 2. In Steam, right-click the game. Choose **Manage**, then **Browse local files**.
 > 3. Open the folder `XF ExtremeFormula_Data`.
-> 4. Find every file ending in `.gs`:
+> 4. Copy these six files to a place **outside the game's folder**, such as a new folder in Documents or a USB stick:
 >    - `Save.gs`
 >    - `ChalProgress.gs`
 >    - `ChalProgressSTORY.gs`
 >    - `Records.gs`
 >    - `Settings.gs`
 >    - `GraphicSettings.gs`
-> 5. Copy all of those `.gs` files to a safe place **outside the game folder**, such as a new folder in your `Documents` folder or a USB drive.
 >
-> **How to restore your backup at any time:**
->
-> 1. Close the game.
-> 2. Copy your saved `.gs` files back into `XF ExtremeFormula_Data`, replacing the files there.
->
-> If Steam then asks which save to keep, choose the one on this computer.
+> They hold your progress, records and settings. Is one of them missing? Then the game has not made it yet.
 
-### The Mod's Automatic Backup
+**To go back to your backup:** close the game and copy your files into `XF ExtremeFormula_Data` again. This replaces the game you are playing now, so copy today's files somewhere else first. If Steam asks which save to keep, choose the one on this computer.
 
-As a second safety net, the mod makes its own copy before it changes anything. It creates a backup the first time it starts, and again after every update of the game or the mod.
+**The mod makes a copy too.** It does this before its first start, and again after every update of the game or the mod. You find the copies in Documents, in the folder `XF mod save backups`. Your campaigns are in there too. If Windows does not allow that, the folder is next to the game instead. The mod never deletes these copies. If it cannot make one, it stays switched off.
 
-- It copies your `.gs` files and any mod campaigns to `Documents\XF mod save backups`.
-- If Windows blocks writing to `Documents`, it places `XF mod save backups` inside the game folder instead.
-- If the mod cannot make a backup at all, it stays switched off and touches nothing.
-- The mod never deletes these backups.
+Please do not rely on that alone. Keep your own copy.
 
-This automatic copy is only a backup safety net. **It does not replace your own copy outside the game folder.**
+**Do you use several campaigns later?** The six files hold only the one you are playing. The others are in the folder that **SAVES > Open save folder** opens. Copy that folder too.
 
-### What the Uninstaller Does and Does Not Touch
+<a id="s2"></a>
 
-When you remove the mod with `XF mod - UNINSTALL.cmd`:
+## 2. Install the mod
 
-- **It never changes the game's own save.** Whichever campaign you played last stays in the game folder and continues to work in the unmodded game.
-- **It saves a copy first.** Before removing anything, it copies your `.gs` files into `XF mod - my data\save copy` and checks that the copy matches. If the copy fails, it stops and changes nothing.
-- **It keeps your mod data.** Your extra campaigns, save points, ghosts, lap times, sections, story copies, and mod settings are moved into `XF mod - my data` inside the game folder. If you install the mod again later, it finds and restores that folder automatically.
-- **It deletes only mod files, by name.** It never deletes non-empty folders and leaves files from other mods untouched. If another mod uses BepInEx, BepInEx stays installed.
+**Do you already use BepInEx 5 for this game?** Then copy only the folders `BepInEx\plugins`, `BepInEx\patchers` and `XF ExtremeFormula_Data` in step 3, and the file `XF mod - UNINSTALL.cmd`. Do the same for every update.
 
----
-
-<a id="s3"></a>
-
-## 3. Installing, Updating, Adding DLSS, Removing, and Switching Off
-
-### Installing
-
-1. Close the game and back up your `.gs` files as shown in Section 2.
-2. In Steam, right-click **XF Extreme Formula** > **Manage** > **Browse local files**.
-3. Copy everything from the mod download into that folder, next to `XF ExtremeFormula.exe`. If Windows asks whether to merge folders, choose **Yes**.
+1. Close the game and back up your save (section 1).
+2. In Steam, right-click the game. Choose **Manage**, then **Browse local files**.
+3. Unpack the download. Copy everything that is in it into the game's folder, so that `winhttp.dll` is right next to `XF ExtremeFormula.exe`. If Windows asks to merge folders, choose Yes.
 4. Start the game from Steam.
-5. Press **F1** on your keyboard, or press **both controller sticks in**, to open the mod menu.
+5. In the main menu, press **F1** or press **both sticks in**. The mod's menu opens.
 
-If you already use BepInEx 5 for this game, copy only the folders `BepInEx\plugins`, `BepInEx\patchers`, and `XF ExtremeFormula_Data` from the download.
+You have an NVIDIA RTX card and want DLSS? It needs one more file. See section 8.
 
-On **Steam Deck or Linux** (**not tested**), add this line to the game's Launch Options in Steam:
+**Steam Deck and Linux (not tested):** add this to the game's launch options in Steam:
 
 ```text
 WINEDLLOVERRIDES="winhttp=n,b" %command%
 ```
 
-The first time you open the car list, the mod takes pictures of the cars from your own copy of the game. This takes about 10 seconds and happens once.
+<a id="s3"></a>
 
-### Updating
+## 3. Your first ten minutes
 
-1. Close the game.
-2. Copy the new version's files over the old ones in the game folder.
-3. Start the game from Steam. Your campaigns, ghosts, lap times, sections, and settings stay intact.
+### Try practice
 
-### Adding DLSS (NVIDIA RTX Cards)
+1. Open the menu and go to **GO TO**.
+2. Choose **Pick a track**.
+3. Choose your car at the bottom of the page. The first time, this takes about ten seconds.
+4. Choose a track. You are on it right away.
+5. Made a mistake? Hold the **right stick** in to turn back time. Let go to drive on.
 
-NVIDIA's files are not included in the download. Everything else works without them, and you can add them yourself from NVIDIA.
+You play with the keyboard? Give **Rewind (hold)** a key under **MOD > Shortcuts**.
 
-**For DLSS upscaling:**
+Practice never changes your story.
 
-1. Open NVIDIA's DLSS page: `https://github.com/NVIDIA/DLSS`
-2. Go to `lib > Windows_x86_64 > rel` and download `nvngx_dlss.dll`.
-3. Copy `nvngx_dlss.dll` into `BepInEx\plugins` inside the game folder.
-4. Start the game and open **GRAPHICS > UPSCALING > Upscaling > DLSS**.
+### Set up the picture
 
-**For DLSS frame generation (RTX 40 and 50 cards, experimental):**
+1. Go to **GRAPHICS** and choose a **Preset**: **FAST**, **BALANCED** or **BEST LOOKING**. Your old settings are kept as **MY SETTINGS**.
+2. Set **Upscaling** to what your card can use (see section 8). It makes the game run faster.
+3. Set **Low latency** to **ON**, or to **REFLEX** if you have an NVIDIA card. The car then reacts sooner to your buttons.
 
-1. Open NVIDIA's Streamline releases page: `https://github.com/NVIDIA-RTX/Streamline/releases`
-2. Download `streamline-sdk-v2.14.16.zip` (the version this mod was built with).
-3. Inside the zip, open `bin\x64` (not `development`) and copy these six files into `BepInEx\plugins`:
+Not sure where to begin?
+
+**Slower PC**
+
+- Preset: FAST
+- Upscaling quality: PERFORMANCE or BALANCED
+- Light haze: FAST or OFF
+
+**Strong PC**
+
+- Preset: BALANCED or BEST LOOKING
+- Upscaling quality: QUALITY
+- Light haze: FAST or FULL
+
+**Handheld**
+
+- Preset: FAST
+- Upscaling quality: PERFORMANCE or BALANCED
+- FPS limit: 40 to 60
+- Light haze: FAST or OFF
+
+To see how fast the game runs, turn on **On-screen numbers** on the **MOD** page.
+
+<a id="s4"></a>
+
+## 4. Using the menu
+
+The game stands still while the menu is open. On the GRAPHICS page it still moves a tiny bit, so you can see your changes at once. In an online race nothing stops: the others keep driving.
+
+### With a controller
+
+The names are for an Xbox controller, with PlayStation in brackets.
+
+- **Both sticks in:** open or close the menu
+- **Left stick or D-pad:** move, and change a value
+- **A** (Cross): choose
+- **B** (Circle): back
+- **LB / RB** (L1 / R1): other page
+- **Y** (Triangle): back to the default
+- **View** (Share): search
+- **Right stick:** look around
+
+### With keyboard and mouse
+
+- **F1:** open or close the menu
+- **F2:** open the GO TO page
+- **Arrow keys:** move, and change a value
+- **Enter:** choose
+- **Esc** or **right-click:** back
+- **Q / E:** other page
+- **R:** back to the default
+- **/** or **Ctrl+F:** search
+
+With the mouse, click on anything you want to change. Click a number to type it.
+
+### Extra buttons on the GRAPHICS page
+
+- **Hold X** (Square) or **C:** see the option at its lowest level
+- **RT** (R2) or **F:** sort the options by how much speed they cost
+- **LT** (L2) or **G:** measure the chosen option
+
+### Search
+
+Type what you are looking for in your own words, such as "framerate". Small typing mistakes do not matter. Choose a result to jump to that option.
+
+### Shortcuts
+
+You can put nearly every option on a key of your own.
+
+1. Move to an option, but do not open it. A small **+** means that it has no key yet.
+2. Press a free key. On a controller, hold **View**, **LT** or a stick, and press a button.
+3. Press the same key on that option again to remove it.
+
+If the key already does something else, the menu tells you. Press it once more to use it here instead. Keys that the game or the menu needs cannot be used.
+
+### Keys that always work
+
+- **F6:** infinite jump on or off, while on foot
+- **F7:** compare the bounced light, if it is set to OVERKILL
+- **F8:** all fixes and changes of the mod off or on, upscaling included
+
+Something suddenly looks different? You may have pressed one of these.
+
+### What the labels mean
+
+- **NEW:** added by this mod
+- **CHANGED:** an option of the game that works differently with this mod
+- **EXPERIMENTAL:** not tried on enough computers yet
+- **SAVED:** the game still saves your progress while you use this
+- **NOT SAVED:** nothing you do here is saved to your story
+- **SAFE:** never touches your progress
+- **CAREFUL:** read the text first, you could lose something
+
+### Which version do I have?
+
+Look at the bottom right of the main menu, or above the mod's menu.
+
+<a id="s5"></a>
+
+## 5. Practice
+
+Choose **GO TO > Pick a track**. You can drive every track your story has reached, with every car you have unlocked. At the bottom of that page you choose your car and up to 29 other racers.
+
+### Practice one corner
+
+This is called a section.
+
+1. Drive to the place where it should begin. Press the **left stick** in.
+2. Drive to where it should end. Press the **left stick** in again.
+3. Tap the **right stick** to go back to the beginning. You start with the same speed, O2, fuel and hull as the first time.
+
+You can keep 12 sections for every track. Hold **View** and press **LB** or **RB** to switch between them. Hold the left stick in for one second to delete one. With a keyboard, use the options on the **PRACTICE** page or give them keys.
+
+Would you like to repeat it without pressing anything? Set **When a section ends** to **REPEAT**.
+
+### Turn back time
+
+Hold the **right stick** in to go back up to 30 seconds. The other cars go back too. Let go to drive on.
+
+### Race your ghost
+
+The mod records your best laps and shows them as a see-through car. Every car has its own best laps.
+
+There are two kinds of lap, and they are kept apart:
+
+- **Starting line:** you began the lap standing still.
+- **Rolling start:** you were already moving when you crossed the line.
+
+While you drive, green numbers mean that you are faster than your best lap. Red means slower.
+
+To see all your ghosts, open **MY GHOSTS** at the bottom of the track page.
+
+### Which laps count?
+
+A lap counts for your ghosts if you drive it alone and without cheats. It does not count if you turned back time, jumped to a section or changed the car. The next full lap counts again. After a car cheat, nothing counts until you load the track again.
+
+Practice laps do not go into the game's own records. If you want that, turn on **SAVE LAP RECORDS** on the track page. Overdrive is then blocked, as in the game's time trials.
+
+### Free roam
+
+The last column of the track page has two big maps to drive around on, without laps or rivals. The first one opens when you have 150 points in its trials, as in the game. The second one opens when your story gets there. Fuel never runs out, and if you fall off, you come back to the road.
+
+### Computer drivers
+
+They drive exactly as the game made them. If you want to try something different, set **GO TO > Driving style** to one of the two **MODIFIED** choices. They then steer fully from the start, and they boost, overtake and choose their way differently. When we measured it, they hit walls less often and were a few percent faster.
+
+<a id="s6"></a>
+
+## 6. Saves and story
+
+### Several campaigns
+
+The game itself has one save. With the mod you can keep several games side by side. Your present save becomes the first one.
+
+Open **SAVES > My campaigns** in the main menu. There you can start, switch, copy, rename or delete campaigns. The one you are playing cannot be deleted, and you can bring back the last one you deleted. A new one can begin in two ways:
+
+- **New Game Plus:** the story starts again, and you keep your cars, tracks and cups.
+- **From Zero:** everything starts again.
+
+Each campaign has its own story and save points. Settings, lap records, ghosts, sections and playlists are the same for all of them.
+
+### Save points
+
+**SAVES > Save now** keeps a copy of your game that you can go back to. In the middle of a race or a scene, it keeps the last moment the game itself saved. You can have 30 for every campaign.
+
+To go back, open **SAVES > Save points** in the main menu. Where you are now is kept as a save point first, so you can change your mind.
+
+### Story calendar
+
+**GO TO > Story calendar** shows every day of the story you have reached, with a short summary once you have played it. You can visit a day just to look, and nothing is saved. You can also move your story back to an earlier day. **Restore my story** undoes that.
+
+### Unlock everything
+
+You would like to drive every car and track without winning the cups first? The **CHEATS** page has two ways:
+
+- **Unlock all for now:** everything is open until you close the game. Your save does not change. What you win is still saved as usual.
+- **Unlock all in this save:** everything stays open in this campaign. This works only in the main menu. The mod makes a save point first, so you can go back to it if you change your mind.
+
+Both open cars, cups and tracks. Your story stays as it is. They show you things you may not have reached yet, so you are asked first.
+
+### Spoilers
+
+The mod hides days, tracks and songs you have not reached yet. If you want to see everything, turn off **Hide spoilers** on the GO TO page and **Hide song spoilers** on the SOUND page. Locked cars stay hidden until you unlock them.
+
+<a id="s7"></a>
+
+## 7. Playing online
+
+> **Online play is experimental.** It has been tested with two devices in one home. It has not been tested over long distances, or with 3 or 4 players.
+
+Up to 4 Steam friends can race together. Everyone needs the same version of the mod. Nothing you do online changes your story, and cheats are off.
+
+### Open a room
+
+1. Start the game from Steam.
+2. Choose **ONLINE > Open a room**.
+3. Choose **Invite a friend**, or read them the **room code** at the top of the page.
+
+### Join a room
+
+You can do this in three ways:
+
+- Accept the invitation in Steam.
+- Choose **ONLINE > Join a friend**.
+- Choose **ONLINE > Join with a code** and enter the 8 letters.
+
+You do not see your friend's room? One of you may be invisible in Steam or have set the game to private. An invitation or the code still works.
+
+### Who can come in
+
+The host decides this under **Who can join**:
+
+- **FRIENDS OF THE HOST:** only the host's Steam friends
+- **FRIENDS OF EVERYONE:** friends of anyone in the room can find it too
+- **INVITED ONLY:** nobody sees the room, so they need an invitation or the code
+
+The code alone is never enough. If somebody is not the host's Steam friend, the host is asked first, or they are turned away.
+
+### Start a race
+
+1. The host chooses a track or a cup.
+2. Everyone chooses a car. The guests press **PRESS HERE WHEN READY**.
+3. The host presses **START THE RACE**. Everyone sees a countdown of 5 seconds.
+4. When all have loaded, the game's own countdown begins at the starting line.
+
+You need a moment? Press the ready button again during the first countdown. It then stops until you are ready, or until the host starts without you.
+
+You have not reached the track in your story? The mod asks you first. You can play it anyway or ask for another one.
+
+You are in the story or in another race? Then you are never pulled out of it. The others race without you.
+
+### What the host can set
+
+- **Race or practice:** in practice everyone drives freely, and others can join at any time. Turning back time is off.
+- **Race or cup:** a single race, a cup of the game, a random cup or your own. The players who finish get 10, 7, 5 and 3 points. Computer drivers get none.
+- **Computer drivers:** up to 12.
+- **Contact:** whether cars can touch and attack each other.
+- **After a wreck:** back on the track, or out and watching.
+- **Finish timer:** how long the last player has once everyone else is in.
+- **Track intro:** whether the track's opening scene plays first.
+- **Room music:** the same song for everyone. Your own music files are never sent.
+- **Unlock everything:** all cars and tracks, only in this room. This can spoil things.
+
+### Watch the others
+
+When you have finished or are out, you can watch the rest of the race. Switch between the cars with **LB / RB** (L1 / R1) or **Q / E**.
+
+### If somebody leaves
+
+The race goes on. Whoever had already finished keeps their place and points. If the host leaves, another player becomes the host. Computer drivers who are still on the track then disappear.
+
+<a id="s8"></a>
+
+## 8. DLSS, XeSS, FSR and frame generation
+
+### What upscaling does
+
+The game draws a smaller picture and rebuilds it to full size. That makes it faster. Which kind you can use depends on your graphics card:
+
+**DLSS**
+
+- For NVIDIA RTX cards
+- Needs a file from NVIDIA, see below
+
+**XeSS**
+
+- For Intel Arc cards
+- With DirectX 12, for other newer cards too
+
+**FSR** (experimental)
+
+- For newer cards of all makers
+- Only with DirectX 12
+
+### Add DLSS
+
+NVIDIA's file is not part of the download.
+
+1. Open `https://github.com/NVIDIA/DLSS`
+2. Go to `lib`, `Windows_x86_64`, `rel` and download `nvngx_dlss.dll`.
+3. Put the file into `BepInEx\plugins` in the game's folder.
+4. In the game, set **GRAPHICS > Upscaling** to **DLSS**.
+
+### Switch to DirectX 12 (experimental)
+
+1. Set **GRAPHICS > DirectX version** to **DIRECTX 12**.
+2. Press **A** or **Enter** to restart the game.
+
+If the game does not start, start it once more. It then goes back to DirectX 11 by itself. NVIDIA Reflex works only with DirectX 11.
+
+### Frame generation (experimental)
+
+It adds extra frames between the real ones, so the picture looks smoother. The car does not react any faster. You need DirectX 12, and upscaling has to be on.
+
+> **Only for fast screens.** On a 60 Hz screen, only 30 real frames are left with NVIDIA's version at 2X, and the car reacts more slowly. Use it only on a screen with 120 Hz or more.
+
+The download includes Intel's version. It can do up to 4X on Intel Arc and 2X on other cards.
+
+NVIDIA's own version is for RTX 40 and 50 cards. To add it:
+
+1. Open `https://github.com/NVIDIA-RTX/Streamline/releases`
+2. Download `streamline-sdk-v2.14.16.zip` and open the folder `bin\x64` in it (not `development`).
+3. Copy these six files into `BepInEx\plugins`:
    - `sl.interposer.dll`
    - `sl.common.dll`
    - `sl.dlss_g.dll`
    - `sl.reflex.dll`
    - `sl.pcl.dll`
    - `nvngx_dlssg.dll`
-4. In the game, set **GRAPHICS > DirectX version** to **DIRECTX 12**, restart the game, and turn on **Upscaling** and **Frame generation**.
-
-Without those six files, frame generation uses Intel XeSS instead, which also works on NVIDIA cards (at **2X** only).
-
-### Switching Off for a While
-
-1. Close the game.
-2. Open the game folder and rename `winhttp.dll` to `winhttp.off`.
-3. Start the game. It now runs without the mod.
-
-To turn the mod back on, close the game and rename `winhttp.off` back to `winhttp.dll`.
-
-### Removing Completely
-
-1. Close the game.
-2. Open the game folder and double-click `XF mod - UNINSTALL.cmd`.
-3. Type `Y` and press **Enter**.
-
-Your last-played campaign stays in the game. Your other campaigns, save points, ghosts, lap times, sections, and mod settings stay in `XF mod - my data`. Delete that folder only if you never want them back. Note that high graphics settings stay saved, and without the mod's optimizations they may run slower in the unmodded game.
-
----
-
-<a id="s4"></a>
-
-## 4. The Menu
-
-### Opening and Closing
-
-- **Keyboard:** Press **F1** to open or close the menu. Press **F2** to jump straight to the **GO TO** page.
-- **Controller:** Press **both sticks in** (L3 + R3) at the same time.
-- Until you open the menu for the first time, the main menu displays a short reminder at the top of the screen.
-
-**Which version do I have?** It is shown at the bottom right of the main menu, below the game's own version, and above the mod menu. For online races everybody needs the same one.
-
-While the menu is open, the game stops reading your controls so you do not accidentally press buttons behind it. The game stands still while the menu is open. On the **GRAPHICS** page it creeps on very slowly, so you can see lighting and picture changes at once. In an online race the game never stops for the menu: everybody else keeps driving.
-
-### Moving Around
-
-- **Controller:**
-  - **Left stick / D-pad Up and Down:** Move through options.
-  - **Left stick / D-pad Left and Right:** Change a value, or expand/minimize a category.
-  - **A** (Cross on PlayStation): Activate an action, open a choice list, or expand/minimize a category.
-  - **L1 / R1** (LB / RB): Switch between pages.
-  - **Right stick:** Rotate the camera around your car or character while in a race or on foot.
-  - **B** (Circle): Go back one screen, or close the menu.
-  - **Hold X** (Square) on **GRAPHICS**: Preview the selected setting at its lowest level. Let go to return.
-  - **R2** on **GRAPHICS**: Switch between sorting by topic and sorting by performance cost.
-  - **L2** on **GRAPHICS**: Measure the cost of the selected option by itself.
-- **Keyboard and mouse:**
-  - **Arrow keys:** Move up and down, or adjust values left and right.
-  - **Enter / Space:** Activate an action, open a choice list, or type a number directly on numeric options.
-  - **Q / E** or **Tab:** Switch pages.
-  - **Esc** or **Right-click:** Go back or close the menu.
-  - **Hold C** on **GRAPHICS:** Preview the selected setting at its lowest level.
-  - **F** on **GRAPHICS:** Sort by topic or by performance cost. **G** measures the selected option.
-  - **Mouse:** Click tabs, rows, or `<` / `>` arrows. Scroll with the mouse wheel or drag the scrollbar. Click a number to type it directly. Click and drag in the empty space beside the menu to rotate the camera.
-
-Pages with many settings group them into collapsible categories (marked with `>`). Use **EXPAND ALL** or **MINIMIZE ALL** to open or close every category on a page at once.
-
-### Search
-
-You can search every option in plain English, even with small typos or different words (such as "framerate" or "anti-aliasing").
-
-- **Keyboard / Mouse:** Press `/` or **Ctrl+F**, or click the search bar beside the menu.
-- **Controller:** Tap **VIEW** (Share on PlayStation) while the menu is open. An on-screen keyboard appears: press **A** to type, **X** to delete, **Y** for space, and **Down** or **R1** to jump into the results list.
-- Press **Enter** or **A** on a result to jump straight to that option. Its category opens automatically.
-
-### Shortcuts
-
-You can assign a keyboard key or controller combo to almost any menu option, built-in action, or individual car:
-
-1. Highlight any option in the menu (or any car in the car list). A small **+** next to its name means that it has no key yet.
-2. Press any free keyboard key, **or** hold **VIEW** (Share), **LT** (L2), or a stick and press a controller button.
-3. If that key already does something else, the menu tells you. Press it again to move it here.
-4. Press the same key or combo on that option again to take it away.
-
-You can also view and edit all shortcuts under **MOD > Shortcuts**. While playing, a shortcut for an ON/OFF switch toggles it right away, and a shortcut for a list or action opens or triggers it immediately. Keys the game or the menu already use cannot be taken.
-
-**Keys that work without the menu:** **F8** turns all fixes and changes off and on again, for comparing. **F6** turns infinite jump on or off while you are on foot. **F7** switches between the mod's bounced light, the original one, and none, if **Bounced light** is on **OVERKILL**. If something looks or feels different all of a sudden, you may have pressed one of them.
-
-### Returning an Option to Its Default
-
-Highlight any option and press **Y** (Triangle on PlayStation) on a controller, or **R** on a keyboard.
-
-### What the Marks Mean
-
-On the **GRAPHICS** page, the bottom bar shows a badge for the selected option:
-
-- **NEW:** Added by this mod.
-- **CHANGED:** An original game option that works differently or offers more with this mod.
-- **EXPERIMENTAL:** Added by this mod, still experimental and not tested on every setup.
-- **No badge:** Original game option, unchanged.
-
-On other pages, colored banners explain how an option affects your save:
-
-- **NOT SAVED:** Does not change your story, unlocks, or challenges. On section and rewind options, it warns that going back invalidates only that lap.
-- **SAVED:** Normal game progress is still saved while using this option. (With car cheats, story and cups still save, but lap records do not.)
-- **CAREFUL:** Warns that progress can be lost or that you are turning off a safety fix.
-- **SAFE:** Never affects your progress, whether on or off.
-
----
-
-<a id="s5"></a>
-
-## 5. First Steps
-
-Before changing dozens of settings, five choices make the biggest difference right away:
-
-1. **Pick a Preset** (**GRAPHICS > Preset**). Try **FAST**, **BALANCED**, or **BEST LOOKING**. The mod keeps your previous setup under **MY SETTINGS** so you can always go back.
-2. **Turn on Upscaling** (**GRAPHICS > UPSCALING > Upscaling**). Pick **DLSS** (NVIDIA RTX after adding NVIDIA's file), **XeSS** (Intel Arc, or any newer card under DirectX 12), or **FSR** (experimental, DirectX 12 only).
-3. **Set your FPS limit** (**GRAPHICS > FRAME RATE > FPS limit**). Set it to match your monitor's refresh rate (such as 60, 120, or 144). This works because the mod removes the forced V-Sync.
-4. **Turn on Low latency** (**GRAPHICS > FRAME RATE > Low latency**). Use **REFLEX** on NVIDIA cards (DirectX 11) or **ON** on any other card for quicker button response at almost no FPS cost.
-5. **Check your performance** (**MOD > PERFORMANCE DISPLAY > On-screen numbers**, or press **R2 / F** on **GRAPHICS** and run **Test graphics options**). This shows how fast the game runs and which settings cost the most FPS on your PC.
-
-You may also want to turn on **MOD > Skip the intro** to go straight to the main menu on startup, and **SOUND > GAME VOLUME > Even out volume** if track music volumes feel uneven.
-
-### Suggested Starting Setups
-
-| Setting | Slower PC | Strong PC | Handheld |
-|---|---|---|---|
-| **Preset** (try this first) | **FAST** | **BALANCED** or **BEST LOOKING** | **FAST** |
-| **Upscaling** | **DLSS** or **XeSS**, if your card can use it | **DLSS** or **XeSS**, if your card can use it | **XeSS** on Intel Arc |
-| **Upscaling quality** | **PERFORMANCE (50%)** or **BALANCED (58%)** | **QUALITY (67%)** or **DLAA** | **PERFORMANCE (50%)** or **BALANCED (58%)** |
-| **FPS limit** | 60 (or screen refresh rate) | Monitor refresh rate | 40 to 60 (or screen refresh rate) |
-| **Low latency** | **ON** (or **REFLEX** on NVIDIA DX11) | **REFLEX** (NVIDIA DX11) or **ON** | **ON** |
-| **Light haze** | **OFF** or **FAST** | **FAST** or **FULL** | **OFF** or **FAST** |
-| **Upscaling by place** | Optional: lower quality **In races** | Usually **OFF** | Helpful: higher **On foot**, faster **In races** |
-
----
-
-<a id="s6"></a>
-
-## 6. All Pages of the Menu
-
-The menu has eight main pages in this order: **GRAPHICS**, **GO TO**, **SAVES**, **PRACTICE**, **CHEATS**, **SOUND**, **ONLINE**, and **MOD**. Some options only appear when relevant (for example, inside an online room or when upscaling is on).
-
-### GRAPHICS
-
-#### GENERAL
-
-- **Preset** (Default: **ORIGINAL GAME**): Changes most graphics options at once between **MY SETTINGS**, **ORIGINAL GAME**, **FAST**, **BALANCED**, and **BEST LOOKING**. Your custom mix is saved as **MY SETTINGS**.
-- **DirectX version** (Default: **DIRECTX 11**, *Experimental*): Switches between **DIRECTX 11** and **DIRECTX 12**. DirectX 12 can run faster and is required for **FSR** and **Frame generation**, while **NVIDIA Reflex** works in DirectX 11 only. Press **A / Enter** after switching to restart the game into the new version.
-- **Test graphics options** (Visible when sorted by cost via **R2 / F**): Measures each graphics option where you are standing or driving (takes about 20 seconds, not available in menus) and shows how much FPS you gain by lowering or turning off each setting.
-
-#### SCREEN
-
-- **Screen resolution** (Default: monitor's own) and **Aspect ratio** (Default: monitor's own): Control the full output size and shape, including menus and text. Leave at your monitor's native size for crisp text; lower **3D resolution** or use **Upscaling** instead for speed.
-- **All aspect ratios** (Default: **OFF**): Adds extra screen shapes (such as 16:10, 4:3, and ultrawide) to **Aspect ratio**. Non-native shapes add black bars.
-- **3D resolution** (Default: same as screen) and **Render scale** (Default: **100%**): Control the resolution of the 3D world only, keeping menus sharp. Without upscaling, **Render scale** runs from 50% to 200%. With upscaling on, both adjust the input size before upscaling.
-- **Window mode** (Default: **FULL SCREEN**): Switches between **FULL SCREEN** and a movable **WINDOW**.
-
-#### UPSCALING
-
-- **Upscaling** (Default: **OFF**): Draws the 3D world smaller and rebuilds it to full size, replacing **Edge smoothing** and **Render scale**. Choices: **OFF**, **DLSS**, **XESS**, **FSR**.
-- **Upscaling quality** (Default: **QUALITY**): Picks the input size: **DLAA** (100%, full-size edge smoothing), **QUALITY** (67%), **BALANCED** (58%), **PERFORMANCE** (50%), **ULTRA PERFORMANCE** (33%, best for 4K), or **CUSTOM**.
-- **Custom size** (Default: **75%**, shown when upscaling is on): Sets your own input percentage (34% to 100%) and switches **Upscaling quality** to **CUSTOM**.
-- **Sharpness** (Default: **40%**, shown when upscaling is on): Adds post-upscaling sharpening (0% to 100%). Lower it if edges look harsh.
-- **Full-size reflections** (Default: **ON**, shown when upscaling is on): Keeps reflections at full-screen resolution instead of dropping with the scaled 3D image. Turn **OFF** for extra speed.
-- **DLSS model** (Default: **AUTOMATIC**, NVIDIA cards only when using DLSS): Chooses between **AUTOMATIC**, **K (DLSS 4)**, **L (DLSS 4.5)**, and **M (DLSS 4.5)**. Models L and M are slower on RTX 20 and 30 cards.
-- **Upscaling by place** (Default: **OFF**): Lets you set separate upscaling levels for **On foot**, **In races**, and **Single tracks** (all three appear when turned on). Helpful if a few tracks run heavier than others.
-
-#### FRAME RATE
-
-- **FPS limit** (Default: your monitor's refresh rate, minimum 60): Caps frame rate from 30 to 1000 FPS. Going above your monitor's refresh rate helps very little.
-- **Frame generation** (Default: **OFF**, *Experimental*): Adds extra frames (**2X**, **3X**, or **4X**, up to your card's limit) for a smoother image. Requires **DIRECTX 12** and **Upscaling**. Controls do not react faster; works best from 60 FPS up and on a screen with 120 Hz or more (see Section 10).
-- **Low latency** (Default: **OFF**): Reduces delay between pressing a button and seeing it on screen. **ON** works on any card; **REFLEX** and **REFLEX + BOOST** are for NVIDIA cards on DirectX 11 (if unavailable, it falls back to **ON**).
-
-#### LIGHT
-
-- **Bounced light** (Default: game's default) and **Bounced light strength** (Default: **100%**): Global illumination where bright objects light nearby surfaces. Levels: **OFF**, **GOOD**, **ULTRA**, **OVERKILL** (made about 3x faster by this mod). Strength runs 0% to 200%.
-- **Reflections** (Default: game's default): Shiny surface reflections (**OFF**, **NORMAL**, **ULTRA**, **OVERKILL**). Usually one of the heaviest settings.
-- **Corner shading** (Default: game's default) and **Corner shading strength** (Default: **100%**): Soft shadows where surfaces meet (ambient occlusion). Levels: **OFF**, **LOW**, **HIGH** (did nothing in the original, works with this mod). Strength runs 0% to 200%.
-- **Light haze** (Default: **FAST**): Light glowing in the air (volumetrics). **FAST** looks nearly the same as **FULL** (the original's ON) at much lower cost, or set **OFF** for more FPS.
-
-#### SHADOWS
-
-- **Shadows** (Default: game's default): Sun shadows (**OFF**, **HARD EDGES**, **SOFT EDGES**).
-- **Shadow sharpness** (Default: game's default): Shadow detail (**LOWEST**, **LOW**, **MEDIUM**, **HIGH**). With this mod every level looks different.
-- **Indoor shadows** (Default: **OFF**): Lets the nearest **1 LAMP** or **2 LAMPS** cast real shadows indoors. Requires **Shadows** to be on.
-
-#### DETAIL
-
-- **Textures** (Default: game's default): Surface sharpness (**LOWEST** to **BEST**). Higher uses more VRAM. Waits briefly before reloading so stepping through levels freezes only once.
-- **Texture filtering** (Default: game's default; forced level defaults to **16x**): Keeps roads sharp at a distance (**OFF**, **PER SURFACE**, **2x**, **4x**, **8x**, **16x**).
-- **Distant detail** (Default: game's default): How far away objects keep full detail (**NORMAL**, **FAR**, **FURTHER**, **VERY FAR**, **MAXIMUM**).
-- **Texture memory limit** (Default: game's default): How much VRAM textures may use (25%, 40%, 70% of your card's VRAM, or **NO LIMIT**). Also shows live texture memory usage.
-
-#### EFFECTS
-
-- **Edge smoothing** (Default: game's default): Anti-aliasing (**OFF**, **FXAA**, **SMAA**, **TAA**). Shows **DONE BY UPSCALING** when upscaling is active.
-- **Bloom** (Default: game's default) and **Bloom strength** (Default: **100%**): Glow around bright lights (**OFF**, **SUBTLE**, **FULL**; strength 0% to 200%).
-- **Motion blur** (Default: game's default): Blurs fast movement while driving (**OFF**, **ON**, **SMOOTHER**).
-- **Dark screen edges** (Default: **ON**) and **Color fringes** (Default: **ON**): Toggles for vignette and chromatic aberration.
-
----
-
-### GO TO
-
-- **PRACTICE — Pick a track / Proving grounds:** Jump straight to the full track picker (practice any track with any car and optional racers) or walk and drive freely in the Proving grounds. Nothing here changes your story.
-- **WHERE YOU ARE NOW — Reset position / Restart / Quit to main menu:** **Reset position** moves your car or character back to the last safe spot without retiring you. **Restart** reloads the current race or area (disabled in online races). **Quit to main menu** returns to the title screen. Leaving an active race or area asks you to press twice to confirm.
-- **STORY — Story calendar / Hide spoilers / Restore my story:** Visit or roll back to any reached story day (see Section 8). **Hide spoilers** (Default: **ON**) hides unreached story days, planets, and tracks. **Restore my story** undoes moving back to an earlier day.
-- **GAME MODES — Single race / Time trial / Cups:** Jump straight to the game's normal menus. Progress and records save as usual.
-- **COMPUTER DRIVERS — Driving style** (Default: **ORIGINAL**) and **Rubber banding** (Default: **ORIGINAL**): Controls how the computer drivers behave and catch up (see Section 7).
-
----
-
-### SAVES
-
-- **MY GAME — My campaigns / Save now / Save points:** Manage multiple playthroughs side by side, create a manual save point right away, or view and load save points from the main menu (see Section 8).
-- **SAVING — Save messages** (Default: **ON**) and **Open save folder:** **Save messages** shows a small "GAME SAVED" note whenever the game writes your progress. **Open save folder** opens the Windows folder containing your mod campaigns and save points.
-
----
-
-### PRACTICE
-
-- **CAR AND START — Start practice / Change car / Back to the start line / After every lap:** Start practice on any track, swap cars mid-run without restarting (practice only), jump back to the start line while keeping ghosts and best laps, or choose what happens **After every lap** (Default: **DRIVE ON**; also **BACK TO THE LINE** and **LIKE MY GHOST**).
-- **GHOST — Ghost car** (Default: **MY BEST LAP**), **Best lap with** (Default: **THIS CAR**), **Ghost color** (Default: **BLUE**), **Ghost marker** (Default: **ARROW AND DISTANCE**), **Nearby ghost** (Default: **STAYS**): Configure your see-through ghost car, color (including a custom color wheel), overhead marker, and whether it fades when right beside you (see Section 7).
-- **LAP TIMES — Lap time difference** (Default: **ALWAYS**), **Lap list** (Default: **BY START TYPE**), **Best lap color** (Default: **GOLD**), **Delete my best laps**, **Restore my best laps** (appears after deleting): Control live time deltas, the split lap board on the left, new-best banner color (gold, purple, rainbow, or custom), and deleting/restoring this car's ghosts on the current track.
-- **SECTIONS — Mark a section / Back to section start / Choose a section / When a section ends** (Default: **DRIVE ON**) / **Delete this section:** Create, retry, switch, loop, and delete up to 12 practice sections per track (see Section 7).
-- **REWIND — Rewind** (Default: **ON**), **Pause after rewind** (Default: **OFF**, 0.0 to 3.0 seconds), **Stick shortcuts** (Default: **ON**): Rewind up to 30 seconds in practice, add a brief freeze to get ready after jumping back, or disable controller stick shortcuts to use your own keys instead.
-
----
-
-### CHEATS
-
-Cheats are **never saved** when you close the game, so every launch starts normal. They are **automatically turned off in online races**. Using car cheats disables lap records for that run, though story and cup progress still save.
-
-- **IN THE CAR AND ON FOOT — No boundaries** (Default: **OFF**): Lets you leave the track or invisible walls without being reset or disqualified. You only return after falling for 10 seconds.
-- **IN THE CAR:**
-  - **Autopilot** (Default: **OFF**) and **Autopilot skill** (Default: **EXTREME**; choices: **NORMAL**, **INTENSE**, **EXTREME**, **BEYOND**): Lets the computer drive your car while you watch.
-  - **Infinite hull**, **Infinite fuel**, **Infinite O2**, **Full RAM**, **Overdrive everywhere** (all Default: **OFF**): Prevent hull damage, fuel drain, or O2 drain; keep air intake at maximum; or unlock Overdrive anywhere.
-  - **Top speed** (Default: **100%**, 10% to 500%), **Acceleration** (Default: **100%**, 10% to 500%), **Fixed speed** (Default: **OFF**, up to 6,000 KP/H): Adjust car speed or lock to a fixed speed while accelerating.
-  - **Reset car settings:** Turns off all car cheats and restores speeds to normal.
-- **ON FOOT:**
-  - **Run speed**, **Acceleration**, **Air control**, **Jump strength**, **Gravity**, **Dash speed** (all Default: **100%**, 10% to 500%).
-  - **Infinite jump** and **Infinite energy** (Default: **OFF**): Jump repeatedly in mid-air or keep your EN bar full.
-  - **Reset on-foot settings:** Restores all on-foot options to normal.
-
----
-
-### SOUND
-
-- **MUSIC PLAYER — Play** (Default: **OFF**), **Now playing**, **Next song**, **Previous song**, **Volume** (Default: **100%** when replacing game music, **40%** when game sounds are turned down): Plays game songs or your own files instead of the usual music.
-- **SONGS — Song list**, **Music source** (Default: **ALL SONGS**; also **MY OWN MUSIC** or any playlist), **Add to playlist**, **Shuffle** (Default: **ON**), **Plays per song** (Default: **2x**, 1x to 10x; your own songs always play once), **Hide song spoilers** (Default: **ON**), **My music folder** (opens `<game folder>\My Music`, supports MP3, M4A, AAC, FLAC, WMA, WAV, and OGG up to 20 minutes each).
-- **PLAYLISTS — New playlist / Rename playlist / Delete playlist:** Create, rename, or remove custom playlists (deleting a playlist keeps all songs).
-- **SONG PAIRS AND FINAL LAP — Follow the race** (Default: **OFF**), **Songs in races** (Default: **ONLY PAIRS**, shown when **Follow the race** is on), **Play pairs together** (Default: **ON**), **Song pairs:** Pair regular songs with final-lap partners so they switch automatically on the final lap or play back-to-back as one track.
-- **PLAYER OPTIONS — Where it plays** (Default: **EVERYWHERE**; or **ONLY IN RACES**) and **Game sounds** (Default: **AS USUAL**; or **TURNED DOWN** to put music in front).
-- **NOW PLAYING BAR — Show the bar** (Default: **WHEN A SONG STARTS**; also **OFF** and **ALWAYS**), **Bar position** (Default: **BOTTOM**; or **TOP**), **Bar size** (Default: **100%**, 70% to 150%): Displays the current song with moving equalizer bars; hides automatically in menus, pauses, and conversations.
-- **GAME VOLUME — Music**, **Cars**, **Effects** (linked to the game's own volume settings), **Music in races** (Default: **100%**, 50% to 400%), **Even out volume** (Default: **OFF**): Balances all game tracks to the same loudness.
-
----
-
-### ONLINE
-
-Experimental online racing for 1 to 4 Steam friends (see Section 9 for full details).
-
-- **ROOM — Open a room**, **Join a friend**, **Join with a code**, plus (while in a room) **Room page**, **Room code**, **Invite a friend**, and **Leave the room**.
-- **RACE — Track** (hidden outside a room), **Laps** (Default: **3**, hidden outside a room), **Your car** (also used in practice), **My Kestrel** (build up to six free online-only White Kestrels with custom paint and parts without touching your story car), **My cups** (create up to 12 custom online cups), and **Start the race** (hidden outside a room).
-- **ON THE TRACK — Short name** (Default: first 3 letters/digits of your Steam name), **Names over cars** (Default: **SHORT NAME**; also **FULL NAME** with distance, or **OFF**), **Player trails** (Default: **ON**), **Room sign** (Default: **ON**, reminds you while doing something else that you are in a room), **Connection display** (Default: **ALWAYS**; also **WHEN IT IS BAD** or **OFF**), **Share my playlists** (Default: **ON**, lets the host play your game-song playlists for the room).
-
----
-
-### MOD
-
-- **THIS MENU — Menu look / Shortcuts:** Open the subpages for menu appearance and shortcut keys.
-- **HELP — Report a problem:** Creates a privacy-scrubbed diagnostic text file in `XF mod reports` (see Section 11).
-- **STARTUP — Skip the intro** (Default: **OFF**): Skips startup logos straight to the main menu.
-- **FIXES AND CHANGES — Fixes and changes** (Default: **ON**) and **See every change:** Turn off **Fixes and changes** to compare with the unmodded game (save protection stays active). Open **See every change** to toggle each of the 14 entries individually (all **ON** by default):
-  - *Graphics:* **Faster bounced light**, **Working corner shading**, **Working FPS limit**, **Real shadow sharpness**.
-  - *Bug fixes:* **Safe saves**, **Keep time trial records**, **Smooth jackets and hair**, **Protect my progress**, **Missing rewards**, **Small fixes**, **Lap times in time trials**.
-  - *Game's own menus:* **Hold to scroll**, **Real resolution list**, **Allow shadows OFF**.
-  - *Optional:* **Bounced light version** (compares rebuilt, original, and off when Bounced light is on OVERKILL) and **Faster reflections** (Default: **OFF**; runs OVERKILL reflections at ULTRA resolution for more speed).
-- **PERFORMANCE DISPLAY — On-screen numbers** (Default: **OFF**; **FPS**, **FPS + LOWS**, **FULL**), **Position** (Default: **TOP RIGHT**), **Display size** (Default: **100%**), **Display background** (Default: **78%**), **Frame time graph** (Default: **OFF**; yellow and red bars mark stutter), **Graph length** (Default: **5 SECONDS**), **Reset the numbers**.
-- **INPUT DISPLAY — Show my inputs** (Default: **OFF**; **AUTOMATIC**, **CONTROLLER**, **KEYBOARD**) and **Input display size** (Default: **100%**): Shows your live inputs while driving and on foot, or the autopilot's steering and boosts when autopilot is on.
-
-#### MOD > Menu look
-
-Customize **Style** (Default: **GAME**; or **BASIC**), **Font** (Default: **DEFAULT**; includes game fonts, Windows fonts, and **OpenDyslexic**), **Size** (Default: **100%**), **Color** (Default: **YELLOW**; or **YOUR OWN** color wheel), **Background** (Default: **100%**), **Menu position** (Default: **LEFT**; or **MIDDLE**, **RIGHT**), and **Reset the menu look**.
-
-#### MOD > Shortcuts
-
-Lists every built-in shortcut under **OPEN A LIST**, **OPEN A PAGE**, and **DO AT ONCE**, plus any options or cars you bound yourself under **FROM THE MENU** and **CARS**. By default, only **Next section** (`VIEW + RB`), **Previous section** (`VIEW + LB`), and **Ready or not** (`N` or `VIEW + DOWN`, if free) are pre-assigned.
-
----
-
-<a id="s7"></a>
-
-## 7. Practice
-
-Open **GO TO > Pick a track** (or **PRACTICE > Start practice**) to launch practice on any track. At the bottom of the track picker you can pick your **CAR**, set **RACERS** (0 to 29 other cars, with custom cars and difficulty per racer or randomized), toggle **SAVE LAP RECORDS**, and open **MY GHOSTS**.
-
-- **Practice lap records:** By default, practice saves nothing to the game's records. Turn on **SAVE LAP RECORDS** if you want clean solo practice laps to count as time trial records (Overdrive is then blocked, as in the game's own time trials; story and unlocks are still untouched).
-- **Changing cars mid-run:** Open **PRACTICE > Change car** (or use a car shortcut) to switch cars at the same spot and speed without reloading. Changing cars invalidates only that lap for records and ghosts.
-
-### Sections
-
-Use sections to drill a single corner or stretch of track:
-
-1. Drive to where you want the section to begin and press the **left stick** (or **PRACTICE > SECTIONS > Mark a section**).
-2. Drive to where you want it to end and press again. You can save up to **12 sections per track**; each remembers its best time and stays saved on disk.
-3. Tap the **right stick** (**Back to section start**) to jump back to the start with the exact speed, O2, hull, and fuel you had.
-4. Switch between sections while driving with **VIEW + LB / RB** (**Choose a section**).
-5. Hold the **left stick** for one second (**Delete this section**) to remove the active section.
-
-If you fall off the track during a section try, the mod puts you right back at the section start. Set **When a section ends** to **REPEAT** to loop automatically.
-
-### Rewind and Instant Restart
-
-- Hold the **right stick** (or your rewind shortcut) to run time backward up to **30 seconds**. Other cars rewind too. Let go to drive on.
-- Set **Pause after rewind** (0.1 to 3.0 seconds) if you want a brief freeze to line up your steering before moving again.
-- Rewinding or jumping to a section stops that lap from counting for ghosts or records; the next full lap counts again.
-- Use **PRACTICE > Back to the start line** to reset instantly to a standing start without reloading the track.
-
-### Ghosts and Lap Times
-
-- Your clean solo laps in both **Practice** and the game's own **Time trial** are recorded as see-through ghosts.
-- The mod stores **standing-start** and **rolling-start** best laps separately for every car, so you always race a fair comparison.
-- **Lap time difference** shows green (faster) and red (slower) deltas live on track and in a summary banner at the finish line, including start-speed difference against your best lap.
-- **Lap list** on the left separates **STARTING LINE** and **ROLLING START** times instead of mixing them.
-- **After every lap** lets you keep going (**DRIVE ON**), jump back to a standing start (**BACK TO THE LINE**), or start each lap matched to your ghost's exact position, speed, and O2 (**LIKE MY GHOST**; laps started this way do not save records).
-- Open **MY GHOSTS** on the track picker to review all saved best laps, jump straight into racing any ghost, delete laps, or restore the last deleted batch.
-
-### Free Roam
-
-The rightmost column on the track picker holds two large open maps for free driving:
-
-- The **training map** with its full road network, unlocked once you reach 150 points in its trials (just like in the game).
-- A **second open map**, which appears once your story reaches it.
-
-Turning off **Hide spoilers** (or enabling **Unlock everything** in an online room) opens both right away. Free roam has no laps and no computer rivals, keeps your fuel full, repairs your car if hull runs low, and puts you back on the last safe road spot if you fall off.
-
-### Computer Drivers
-
-Under **GO TO > COMPUTER DRIVERS**:
-
-- **Driving style** (Default: **ORIGINAL**, exactly as the game made them): In the original game, the computer drivers steer only partly for the first seconds after the start, and only half as much on the lower difficulties. That may well be on purpose, to set the difficulty. **MODIFIED** gives them full steering from the start and changes how they aim, boost, overtake, use the width of the road, choose routes where the road splits, and carry on after a fall. In our measurements they touched the walls less often and were a few percent faster. **MODIFIED, NOT STORY OR CUPS** uses this in practice, in single races started from the mod and online. **MODIFIED EVERYWHERE** applies it to the story and cups too.
-- **Rubber banding** (Default: **ORIGINAL**): Reduces (**GENTLE**) or removes (**OFF**) the game's speed catch-up for drivers ahead of or behind you (also disables late-race braking on **OFF**). Requires **Driving style** to be set to one of the **MODIFIED** options.
-
----
-
-<a id="s8"></a>
-
-## 8. Campaigns, Save Points, Story Calendar, and Hiding Spoilers
-
-### Campaigns
-
-The original game has only one save slot. **SAVES > My campaigns** lets you keep several playthroughs side by side.
-
-- Your existing save automatically becomes your first campaign.
-- From the **main menu**, you can switch campaigns, copy or rename a campaign, delete an inactive campaign (and restore the last deleted one), or start a new campaign:
-  - **New Game Plus:** Restarts the story while keeping your unlocked cars, tracks, and cups.
-  - **From Zero:** Starts completely fresh, as on day one.
-- Each campaign has its own story progress and save points. Settings, lap records, ghosts, sections, and music playlists are shared across all campaigns.
-- If Steam Cloud or another computer changes your save outside the mod, the mod automatically saves your current campaign's previous state as a save point so nothing is overwritten.
-
-### Save Points
-
-- Press **SAVES > Save now** at any time to snapshot your current campaign (up to **30 manual save points** per campaign). If you are in the middle of a race or scene where the game does not save, the save point captures the last time the game saved.
-- Open **SAVES > Save points** from the main menu to jump back to any saved point. Before rolling back, the mod automatically keeps your current progress as a new save point.
-
-### Story Calendar and Hiding Spoilers
-
-- Open **GO TO > Story calendar** to browse every story day you have reached, each with a short note.
-- From the calendar, you can **visit** a day just to look around (nothing is saved while visiting), or **move your story back** to an earlier day you have already played.
-- If you moved your story back, **GO TO > Restore my story** returns it to where you were before.
-- **GO TO > Hide spoilers** is **ON** by default and hides story days, planets, and tracks you have not yet reached (locked cars are always hidden). **SOUND > SONGS > Hide song spoilers** is also **ON** by default and hides songs you have not yet heard in the current campaign.
-
----
+4. In the game, switch to DirectX 12 and restart. Then turn on **Upscaling** and **Frame generation**.
 
 <a id="s9"></a>
 
-## 9. Online with Friends
+## 9. Every option, page by page
 
-> **EXPERIMENTAL FEATURE**
->
-> Online racing has been tested with **two devices in one home** over Steam and with simulated lag on one PC. It has **not yet been tested over long internet distances or with 3 or 4 real players**. Everyone in a room must use the **same mod version**.
+The default is in brackets. "As in the game" means that the mod leaves your setting alone.
 
-Online races support **1 to 4 Steam friends**. Cheats are automatically disabled online, and nothing in an online room changes your story, cups, or lap records.
+- [GRAPHICS](#p1)
+- [GO TO](#p2)
+- [SAVES](#p3)
+- [PRACTICE](#p4)
+- [CHEATS](#p5)
+- [SOUND](#p6)
+- [ONLINE](#p7)
+- [MOD](#p8)
 
-### Making a Room and Inviting Friends
+<a id="p1"></a>
 
-1. Start the game from Steam and open **ONLINE > Open a room**.
-2. The **Room page** opens automatically and shows all player cards, cars, connections, and race settings.
-3. Choose **Who can join** (under **PLAYERS**):
-   - **FRIENDS OF THE HOST** (default): Only your Steam friends can stay.
-   - **FRIENDS OF EVERYONE:** Friends of any player in the room can find it; non-friends of the host wait for approval.
-   - **INVITED ONLY:** Hidden from friends lists; join only by Steam invite or room code.
-4. Invite friends with **Invite a friend** (opens the Steam invite dialog), let them click **ONLINE > Join a friend** (or **Join game** in Steam), or share the **Room code**.
+### GRAPHICS
 
-Friends cannot see your room automatically if you or they are set to **Invisible** in Steam, if the game is marked **Private** in Steam, or if **Who can join** is **INVITED ONLY**. Direct Steam invites and the room code still work.
+#### General
 
-### The Room Code and Letting Somebody In
+**Preset** (ORIGINAL GAME)  
+Sets most options at once. Your own mix is kept as MY SETTINGS.
 
-- The host sees an **8-letter Room code** at the top of the room page (press **Room code** to copy it). It stays valid only until that room closes.
-- Friends open **ONLINE > Join with a code** and type or paste (**Ctrl+V**) the code.
-- **Knowing the code is never enough by itself.** Under **FRIENDS OF THE HOST**, non-friends are turned away automatically. Under **FRIENDS OF EVERYONE** or **INVITED ONLY**, a player who is not a Steam friend of the host waits at the door—unseen and unheard—until the host selects **LET SOMEBODY IN?** at the top of the room page and chooses **YES** or **NO**.
+**DirectX version** (DIRECTX 11)  
+Experimental. 12 is needed for FSR and frame generation.
 
-### Ready, Spoilers, and Countdown
+**Test graphics options**  
+Measures how much speed each option costs on your PC, right where you are. Takes about 20 seconds and does not work in menus. You only see it when the page is sorted by cost.
 
-1. Guests pick their car (or build a free online-only **My Kestrel**) and press **PRESS HERE WHEN READY** on the room page—or use the **Ready or not** shortcut (default `N` or `VIEW + DOWN`).
-2. If the host picks a track a guest has not reached in their story, that guest must first choose **PLAY IT ANYWAY** or **ASK FOR ANOTHER TRACK** on the room page.
-3. When the host chooses **START THE RACE**, everyone sees a **5-second countdown**.
-4. Any player can press **Ready or not** (or the top room button) to pause the countdown if they need a moment. Pressing again resumes it, or the host can choose **START WITHOUT THEM**.
-5. Players who are busy in the story or in another game race are never pulled away—they sit that race out unless they pause the countdown and leave to a menu first.
+#### Screen
 
-### Race Rules, Cups, and Practice Together
+**Screen resolution** (your monitor)  
+The size of the whole picture. Leave it as it is, and lower 3D resolution if you need speed.
 
-On the room page, the host sets:
+**3D resolution** (same as the screen)  
+The size of the 3D world only. Menus and text stay sharp.
 
-- **Race or practice:** Switch between **RACE** and **PRACTICE TOGETHER** (drive together on any track or free roam map with sections, start line, ghosts, and live car swaps; rewind is off, and others can join at any time).
-- **Race or cup:** Run a **SINGLE RACE**, one of the game's unlocked cups, a **RANDOM CUP** (4 tracks everyone has reached), or a custom cup created under **ONLINE > My cups** (up to 12 cups of 2 to 12 tracks). Cup points are **10, 7, 5, and 3** among players (computer drivers do not take cup points; wrecking out or timing out scores 0).
-- **RACE RULES:** **Contact** (ON/OFF), **Computer drivers** (0 to 12, simulated on the host's PC using the host's practice racer setup), **After a wreck** (**BACK ON THE TRACK** or **OUT, WATCH THE OTHERS**), **Finish timer** (OFF, or 15 to 90 seconds once only one player is left driving), and **Track intro** (ON/OFF).
-- **MUSIC:** Play all game songs or any player's game-song playlist in sync for everyone (tracks that would spoil someone are skipped, and personal audio files in `My Music` are never sent). Each player can set **Listen to** to **THE ROOM** or **MY OWN MUSIC**.
+**Render scale** (100%)  
+The same as a percentage. Lower is faster, above 100% is sharper but much slower. With upscaling on, it sets the size that upscaling starts from.
 
-### Watching Others
+**Aspect ratio** (your monitor)  
+The shape of the picture. Other shapes leave black bars or look stretched.
 
-If you finish early or are knocked out under **OUT, WATCH THE OTHERS**, you can watch the remaining players and computer drivers through the game's own camera.
+**All aspect ratios** (OFF)  
+Lists more shapes, such as 4:3 and ultrawide.
 
-- After a wreck, the game's out screen appears first; press **A / Enter** to jump straight to watching.
-- Switch between cars with **L1 / R1** (**Q / E** or Left/Right arrows).
-- Press **A / Enter** to open the room page while watching.
+**Window mode** (FULL SCREEN)  
+Full screen, or a window you can move.
 
-### When Somebody Leaves
+#### Upscaling
 
-- If a guest leaves mid-race, everyone else continues normally. If they already finished, their place, win, and cup points stay recorded and return if they rejoin.
-- If the host leaves, another player automatically becomes the new host and inherits the room's settings. If computer drivers were active during a race, those computer drivers leave with the old host (any that already finished keep their places).
-- The host can also transfer control manually (**Change host**) or kick a player (**Remove a player**; removed players cannot rejoin that room).
+**Upscaling** (OFF)  
+DLSS, XeSS or FSR. See section 8.
 
----
+**Upscaling quality** (QUALITY)  
+How big the picture is before it is rebuilt. Smaller is faster. DLAA uses the full size and only smooths edges.
+
+**Custom size** (75%)  
+Choose the size yourself, as a percentage. This sets the quality to CUSTOM.
+
+**Sharpness** (40%)  
+Sharpens the finished picture. Lower it if edges look harsh.
+
+**Full-size reflections** (ON)  
+Keeps reflections sharp while upscaling. OFF is faster.
+
+**DLSS model** (AUTOMATIC)  
+Which version of NVIDIA's method is used. L and M are slower on RTX 20 and 30 cards.
+
+**Upscaling by place** (OFF)  
+Different settings for different places. Three more options then appear: **On foot**, **In races** and **Single tracks**. A single track's own setting goes before In races.
+
+#### Frame rate
+
+**FPS limit** (your monitor's rate, at least 60)  
+The highest number of frames per second. More than your monitor can show helps very little.
+
+**Frame generation** (OFF)  
+Experimental. See section 8.
+
+**Low latency** (OFF)  
+The game reacts sooner to your buttons. ON works with every card. REFLEX is for NVIDIA cards with DirectX 11.
+
+#### Light
+
+**Bounced light** (as in the game)  
+Bright things light up what is near them. With the mod, OVERKILL runs about three times faster.
+
+**Bounced light strength** (100%)  
+100% is the look of the game.
+
+**Reflections** (as in the game)  
+On metal and wet roads. Often the option that costs the most speed.
+
+**Corner shading** (as in the game)  
+Soft shadows where things touch. HIGH did nothing in the game and works with the mod.
+
+**Corner shading strength** (100%)  
+100% is the look of the game.
+
+**Light haze** (FAST)  
+Light that glows in the air. FAST looks nearly like FULL and costs much less.
+
+#### Shadows
+
+**Shadows** (as in the game)  
+Shadows from the sun: off, with hard edges or with soft edges.
+
+**Shadow sharpness** (as in the game)  
+How detailed they are.
+
+**Indoor shadows** (OFF)  
+The nearest one or two lamps cast shadows too. Shadows has to be on.
+
+#### Detail
+
+**Textures** (as in the game)  
+How sharp surfaces are. Higher needs more graphics memory.
+
+**Texture filtering** (as in the game)  
+Keeps the road sharp far ahead.
+
+**Distant detail** (as in the game)  
+How far away things keep all their detail.
+
+**Texture memory limit** (as in the game)  
+How much graphics memory textures may use.
+
+#### Effects
+
+**Edge smoothing** (as in the game)  
+Removes jagged edges. Upscaling does this by itself.
+
+**Bloom** (as in the game)  
+Glow around bright lights.
+
+**Bloom strength** (100%)  
+100% is the look of the game.
+
+**Motion blur** (as in the game)  
+Blurs fast movement while you drive.
+
+**Dark screen edges** (ON)  
+Darkens the edges of the picture.
+
+**Color fringes** (ON)  
+Thin colored lines near the edges of the picture.
+
+<a id="p2"></a>
+
+### GO TO
+
+#### Practice
+
+**Pick a track**  
+Choose a track, a car and other racers. See section 5.
+
+**Proving grounds**  
+Walk and drive around freely.
+
+#### Where you are now
+
+**Reset position**  
+Back to the last safe place.
+
+**Restart**  
+Starts the race or area again. Not possible online.
+
+**Quit to main menu**  
+Press twice if you are in a race or in the story.
+
+#### Story
+
+**Story calendar**  
+See section 6.
+
+**Hide spoilers** (ON)  
+Hides days, planets and tracks you have not reached.
+
+**Restore my story**  
+Undoes moving your story back.
+
+#### Game modes
+
+**Single race, Time trial, Cups**  
+The game's own modes. Everything is saved as usual.
+
+#### Computer drivers
+
+**Driving style** (ORIGINAL)  
+ORIGINAL: as the game made them. MODIFIED, NOT STORY OR CUPS: changed in practice, in races you start from the mod, and online. MODIFIED EVERYWHERE: in the story and in cups too.
+
+**Rubber banding** (ORIGINAL)  
+The game slows drivers far ahead of you and speeds up those behind. GENTLE does this less, OFF not at all. Needs one of the MODIFIED driving styles.
+
+<a id="p3"></a>
+
+### SAVES
+
+**My campaigns**  
+Start, switch, copy, rename or delete a campaign.
+
+**Save now**  
+Makes a save point.
+
+**Save points**  
+Shows them. You can go back to one from the main menu.
+
+**Save messages** (ON)  
+A small note each time the game saves.
+
+**Open save folder**  
+Opens the Windows folder with your campaigns.
+
+<a id="p4"></a>
+
+### PRACTICE
+
+#### Car and start
+
+**Start practice**  
+Choose a track, a car and up to 29 other racers.
+
+**Change car**  
+Another car, at the same place and speed. This lap does not count.
+
+**Back to the start line**  
+Start again from the line. Your ghosts and best laps stay.
+
+**After every lap** (DRIVE ON)  
+DRIVE ON: keep going. BACK TO THE LINE: start again from standing. LIKE MY GHOST: start with your ghost's place, speed and O2. These laps set no records.
+
+#### Ghost
+
+**Ghost car** (MY BEST LAP)  
+Shows your best lap, your last lap or no ghost.
+
+**Best lap with** (THIS CAR)  
+The best lap with this car, or with any car.
+
+**Ghost color** (BLUE)  
+Choose one, or mix your own.
+
+**Ghost marker** (ARROW AND DISTANCE)  
+What you see above the ghost.
+
+**Nearby ghost** (STAYS)  
+FADES makes the ghost disappear when it is right beside you.
+
+#### Lap times
+
+**Lap time difference** (ALWAYS)  
+How much faster (green) or slower (red) you are than your best lap.
+
+**Lap list** (BY START TYPE)  
+The list on the left. It keeps laps from a standing start and rolling laps apart. You can also show the game's own list.
+
+**Best lap color** (GOLD)  
+The color of the message for a new best lap.
+
+**Delete my best laps**  
+Deletes this car's best laps and ghosts on this track.
+
+**Restore my best laps**  
+Brings them back. This works until you set a new one with this car.
+
+#### Sections
+
+**Mark a section**  
+Once where it begins, once where it ends. Or press the left stick in.
+
+**Back to section start**  
+Back to the beginning, as you were then. Or tap the right stick.
+
+**Choose a section**  
+Another section of this track. Or hold View and press LB or RB.
+
+**When a section ends** (DRIVE ON)  
+REPEAT takes you straight back to the beginning.
+
+**Delete this section**  
+Or hold the left stick in for one second.
+
+#### Rewind
+
+**Rewind** (ON)  
+Hold the right stick in to go back up to 30 seconds.
+
+**Pause after rewind** (OFF)  
+Up to 3 seconds to get ready after a rewind or a jump back.
+
+**Stick shortcuts** (ON)  
+Turn this off if you want to use keys of your own instead of the sticks.
+
+<a id="p5"></a>
+
+### CHEATS
+
+Cheats are off again when you start the game, and car and foot cheats are off online. With car cheats, the story and cups are saved, but lap records are not.
+
+#### Unlock
+
+**Unlock all for now** (OFF)  
+Opens every car, cup and track until you close the game. Your save does not change.
+
+**Unlock all in this save**  
+Opens every car, cup and track in this campaign for good. Only in the main menu. A save point is made first.
+
+#### In the car and on foot
+
+**No boundaries** (OFF)  
+Leave the track without being put back. You come back after falling for 10 seconds.
+
+#### In the car
+
+**Autopilot** (OFF)  
+The computer drives your car while you watch.
+
+**Autopilot skill** (EXTREME)  
+How well it drives.
+
+**Infinite hull** (OFF)  
+Crashes and heat do no damage.
+
+**Infinite fuel** (OFF)  
+The tank never empties.
+
+**Infinite O2** (OFF)  
+Boost as long as you like.
+
+**Full RAM** (OFF)  
+The air intake always runs at full power, so O2 fills up quickly.
+
+**Overdrive everywhere** (OFF)  
+Use Overdrive even where the game blocks it.
+
+**Top speed** (100%)  
+From 10% to 500%.
+
+**Acceleration** (100%)  
+How quickly the car reaches its top speed.
+
+**Fixed speed** (OFF)  
+The car holds exactly this speed while you accelerate.
+
+**Reset car settings**  
+Turns off all of these.
+
+#### On foot
+
+**Run speed, Acceleration, Air control, Jump strength, Gravity, Dash speed** (100%)  
+Each can be set from 10% to 500%.
+
+**Infinite jump** (OFF)  
+Jump again in the air as often as you like.
+
+**Infinite energy** (OFF)  
+The EN bar stays full.
+
+**Reset on-foot settings**  
+Turns off all of these.
+
+<a id="p6"></a>
+
+### SOUND
+
+#### Music player
+
+**Play** (OFF)  
+Plays the game's songs or your own instead of the usual music.
+
+**Now playing, Next song, Previous song**  
+Shows and changes the song.
+
+**Volume** (100%)  
+How loud the player is. With Game sounds on TURNED DOWN it starts at 40%.
+
+#### Songs
+
+**Song list**  
+Listen to songs and add them to a playlist.
+
+**Music source** (ALL SONGS)  
+All songs, only your own music, or a playlist.
+
+**Add to playlist**  
+Adds the song that is playing.
+
+**Shuffle** (ON)  
+Random order. Every song plays once before one repeats.
+
+**Plays per song** (2x)  
+How often a song of the game plays before the next one. Your own songs play once.
+
+**Hide song spoilers** (ON)  
+Hides songs you have not heard in this campaign.
+
+**My music folder**  
+Put your own music here: MP3, M4A, AAC, FLAC, WMA, WAV or OGG, up to 20 minutes each.
+
+#### Playlists
+
+**New playlist, Rename playlist, Delete playlist**  
+The songs themselves are never deleted.
+
+#### Song pairs and final lap
+
+Many races have a second song for the final lap.
+
+**Follow the race** (OFF)  
+One song plays for the whole race and changes on the final lap.
+
+**Songs in races** (ONLY PAIRS)  
+Whether songs without a second one play in races too. Appears when Follow the race is on.
+
+**Play pairs together** (ON)  
+Plays both songs one after the other. This does not change playlists.
+
+**Song pairs**  
+See the pairs, change them or make your own.
+
+#### Player options
+
+**Where it plays** (EVERYWHERE)  
+Or only in races.
+
+**Game sounds** (AS USUAL)  
+TURNED DOWN makes engines and effects quieter while music plays.
+
+#### Now playing bar
+
+**Show the bar** (WHEN A SONG STARTS)  
+A small bar with the name of the song. It can also be off or always there.
+
+**Bar position** (BOTTOM), **Bar size** (100%)  
+Where it is, and how big.
+
+#### Game volume
+
+**Music, Cars, Effects**  
+The same as in the game's settings.
+
+**Music in races** (100%)  
+Only for races.
+
+**Even out volume** (OFF)  
+Makes every song equally loud.
+
+<a id="p7"></a>
+
+### ONLINE
+
+See section 7. Some of these appear only while you are in a room.
+
+#### Room
+
+**Open a room, Join a friend, Join with a code**  
+The ways in.
+
+**Room page**  
+All players, their cars and the next race.
+
+**Room code**  
+Press it to copy it.
+
+**Invite a friend**  
+Opens your Steam friends.
+
+**Leave the room**  
+The others can go on without you.
+
+#### Race
+
+**Track, Laps** (3 laps)  
+The host chooses them.
+
+**Your car**  
+For online races and practice.
+
+**My Kestrel**  
+Build up to six White Kestrels for online races, with any paint and parts. The one in your story does not change.
+
+**My cups**  
+Make up to 12 cups of your own, with 2 to 12 tracks each.
+
+**Start the race**  
+For the host.
+
+#### On the track
+
+**Short name** (from your Steam name)  
+The three letters or numbers others see over your car.
+
+**Names over cars** (SHORT NAME)  
+FULL NAME also shows how far away they are.
+
+**Player trails** (ON)  
+A line of light behind other players, so you can tell them from computer drivers.
+
+**Room sign** (ON)  
+Reminds you that you are in a room while you do something else.
+
+**Connection display** (ALWAYS)  
+How good the connection to each player is.
+
+**Share my playlists** (ON)  
+Lets the host play one of your playlists for everyone. The others see their names. Your own music files are not shared.
+
+<a id="p8"></a>
+
+### MOD
+
+**Menu look**  
+How the menu itself looks:
+
+- **Style** (GAME): like the race display, or plain
+- **Font** (DEFAULT): OpenDyslexic is made for people with dyslexia
+- **Size** (100%)
+- **Color** (YELLOW)
+- **Background** (100%): how solid the menu is
+- **Menu position** (LEFT)
+- **Reset the menu look**
+
+**Report a problem**  
+See section 10.
+
+**Shortcuts**  
+All your keys, and ready-made actions you can put on a key: open a list or a page, next song, rewind, mark a section and more. These three have keys from the start, if they are free:
+
+- **Next section:** View + RB
+- **Previous section:** View + LB
+- **Ready or not:** N, or View + D-pad down
+
+**Skip the intro** (OFF)  
+Goes straight to the main menu when the game starts.
+
+#### Fixes and changes
+
+**Fixes and changes** (ON)  
+Turn it off to compare with the game without the mod. Upscaling and the picture options are off then too. Your save stays protected.
+
+**See every change**  
+A list with a switch for each one. All are ON except the last two, which are only for trying things out.
+
+> Please leave **Safe saves** and **Protect my progress** on. Without them, a crash or a wrong button can cost you your progress.
+
+- **Faster bounced light:** OVERKILL runs about three times faster.
+- **Working corner shading:** HIGH now has an effect.
+- **Working FPS limit:** V-Sync no longer overrules it.
+- **Real shadow sharpness:** every level looks different.
+- **Safe saves:** keeps a spare copy, in case the game crashes while saving.
+- **Keep time trial records:** a record stays, even if you choose Restart.
+- **Smooth jackets and hair:** no shaking at high frame rates.
+- **Protect my progress:** asks before your story is deleted, and keeps a copy.
+- **Missing rewards:** hands out some rewards that were not given.
+- **Small fixes:** many small faults, such as split screen in cups.
+- **Lap times in time trials:** fills two bars that were empty.
+- **Hold to scroll:** scroll faster in the game's menus.
+- **Real resolution list:** shows only sizes your monitor can use.
+- **Allow shadows OFF:** adds OFF to the game's own menu.
+- **Bounced light version:** compares the mod's light with the original.
+- **Faster reflections:** OFF by default. Less detail on OVERKILL, but faster.
+
+#### Performance display
+
+**On-screen numbers** (OFF)  
+FPS shows the frame rate. FPS + LOWS adds the slowest moments. FULL adds your hardware.
+
+**Position** (TOP RIGHT), **Display size** (100%), **Display background** (78%)  
+How it looks.
+
+**Frame time graph** (OFF)  
+Yellow and red bars show when the game stutters. On-screen numbers has to be on.
+
+**Graph length** (5 SECONDS), **Reset the numbers**  
+How much time it shows, and a fresh start.
+
+#### Input display
+
+**Show my inputs** (OFF)  
+Shows the buttons you press, or what the autopilot does.
+
+**Input display size** (100%)  
+How big it is.
 
 <a id="s10"></a>
 
-## 10. Upscaling, DirectX 12, and Frame Generation
+## 10. When something goes wrong
 
-**DirectX 12**, **AMD FSR**, and **Frame generation** are **experimental** and **OFF by default**. None of them have been tested on an AMD graphics card.
+**The game does not start**  
+Did you just switch to DirectX 12? Then start the game once more. Otherwise rename `winhttp.dll` in the game's folder to `winhttp.off`. The game then runs without the mod.
 
-| Feature | Supported Graphics Cards | DirectX Required | Extra Setup Needed |
-|---|---|---|---|
-| **DLSS** (upscaling) | NVIDIA RTX | DX11 or DX12 | Download `nvngx_dlss.dll` from NVIDIA (Section 3) |
-| **XeSS** (upscaling) | Intel Arc (DX11); any newer card (DX12) | DX11 or DX12 | Included in the download |
-| **FSR** (upscaling, *experimental*) | Any newer card (FSR 4 on newer Radeon, FSR 3.1 on others) | DX12 only | Included in the download |
-| **Frame generation** (*experimental*) | RTX 40/50 for DLSS (up to card's limit); other newer cards for Intel XeSS (up to 4X on Intel Arc, 2X on others) | DX12 + Upscaling | Optional: 6 NVIDIA Streamline files for DLSS FG (Section 3); XeSS FG is included |
-| **Low latency — REFLEX** | NVIDIA | DX11 only | Included (uses **ON** in DX12) |
+**The main menu says that the mod is paused**  
+There are three possible reasons:
 
-### Switching to DirectX 12
+- **The game was updated,** and the mod does not know the new version yet. Your save has been copied. Look for a new version of the mod. You can use this one anyway: press F1 or both sticks in the main menu and restart the game. That is at your own risk, so make your own backup first.
+- **No copy of your save could be made.** Check whether the disk is full.
+- **The game failed to reach the main menu three times in a row.** The mod stays off for this start and is on again the next time.
 
-1. Open **GRAPHICS > DirectX version** and change it to **DIRECTX 12**.
-2. Press **A / Enter** to restart the game right away (or close and relaunch it later).
-3. If DirectX 12 fails to reach the main menu, start the game again: the mod detects the failed launch, switches back to **DIRECTX 11** automatically, and tells you in the main menu.
+**Upscaling says NOT AVAILABLE**  
+Read the note at the bottom of the GRAPHICS page. Often the DLSS file is missing, or FSR is chosen without DirectX 12.
 
-### Is Frame Generation Worth It on My Screen?
+**Upscaling says PAUSED**  
+It does not work in split screen and comes back afterwards.
 
-With NVIDIA's version, all frames together cannot go above your screen's refresh rate. On a 60 Hz screen, **2X** therefore leaves only 30 real frames per second and **3X** only 20: the picture may look smooth, but the car reacts more slowly. Use it on screens with 120 Hz or more, and leave it **OFF** on a 60 Hz screen.
+**The mod says that a part of Windows is missing**  
+Install "Microsoft Visual C++ 2015-2022 Redistributable (x64)" from Microsoft and restart the game.
 
-### If Upscaling or Frame Generation Does Not Work
+**Frame generation stays off**  
+It needs DirectX 12 and upscaling. It also pauses in menus and while loading.
 
-- **Upscaling pauses in split screen:** It only works for a single camera view and turns back on when split screen ends.
-- **Upscaling fails repeatedly:** The mod falls back to normal rendering so the game stays playable. Change an upscaling option to retry, or switch **Upscaling** to **OFF**.
-- **Frame generation stays off or stops:** Make sure **DirectX version** is **DIRECTX 12** (restarted), **Upscaling** is turned on, and you are not in a menu or loading screen (frame generation pauses there automatically). If it hits a driver error, change **Frame generation** to **OFF** and back to retry, or leave it **OFF**.
-- **Missing Windows component:** Install the Visual C++ runtime listed in Section 11.
-
----
+**Tell us about a problem**  
+Choose **MOD > Report a problem**. The mod writes a text file and opens the folder. Add what happened at the top and attach the file to your report at `https://github.com/BASTARD07/xf-mod/issues`. Names, folders, account numbers and addresses are left out. Nothing is sent automatically.
 
 <a id="s11"></a>
 
-## 11. Problems and Troubleshooting
+## 11. Update, switch off or remove
 
-### The Mod Pauses Itself
+**Update**  
+Close the game and make a fresh backup (section 1). Then copy the new version over the old one. Your campaigns, ghosts and settings stay.
 
-The mod stops itself on purpose in three situations, showing a banner at the top of the main menu:
+**Switch off for a while**  
+Close the game and rename `winhttp.dll` to `winhttp.off`. To turn the mod on again, close the game and change the name back. Other BepInEx mods are off then too. Without the mod you play the campaign you used last.
 
-1. **The game was updated:** This version of the mod does not recognize the new game files yet. It first copies your save (because the game itself can delete saves from an older version) and pauses itself. Look for an updated mod release first. If you still want to run the mod at your own risk, press **F1** or both sticks in the main menu, then restart the game.
-2. **No backup could be made:** If the mod cannot write its automatic save backup (for example, disk full or folder permissions blocked), it stays off. Free up disk space or back up your `.gs` files manually.
-3. **Three failed starts in a row:** If the game crashes or closes before reaching the main menu three times in a row, the mod steps aside for one launch so you can start the game cleanly.
+**Remove**  
+Close the game and make a fresh backup. Then double-click `XF mod - UNINSTALL.cmd` in the game's folder, type `Y` and press Enter. This works on Windows only.
 
-If only one part of the mod fails to initialize after a game update, the rest stays active and a warning message tells you how many parts could not start.
+- It copies your save first. If that fails, it removes nothing.
+- It never changes the save in the game. The campaign you played last stays there.
+- It deletes only files of this mod, each by its name.
+- Your campaigns, save points, ghosts, sections and settings move to the folder `XF mod - my data` next to the game. If you install the mod again, it finds them there.
 
-### The Game Does Not Start
+> **Before you delete the whole game folder,** copy `XF mod - my data` somewhere else. Your other campaigns are only in there.
 
-- Rename `winhttp.dll` in the game folder to `winhttp.off` and launch the game again. That disables the mod completely without touching your files.
-- If the crash happened right after turning on **DIRECTX 12**, simply launch the game once more so the mod can automatically fall back to **DIRECTX 11**.
-
-### A Part of Windows Is Missing
-
-If upscaling reports that a part of Windows is missing, download and install **Microsoft Visual C++ 2015-2022 Redistributable (x64)** from Microsoft, then restart the game.
-
-### Options That Say NOT AVAILABLE (or Similar)
-
-- **Upscaling shows `(NOT AVAILABLE)`:** Check the note at the bottom of the **GRAPHICS** page. Common causes are a missing `nvngx_dlss.dll` file for DLSS, **FSR** selected while running DirectX 11, an unsupported graphics card or older driver, or the missing Visual C++ runtime above.
-- **Upscaling shows `(PAUSED)`:** Normal during split screen.
-- **Frame generation says not available or needs restart:** Requires **DIRECTX 12** (restarted), **Upscaling** turned on, and a supported card and driver.
-- **IN PRACTICE ONLY / ON A TRACK ONLY / NEEDS OVERKILL / NO OTHER PLAYERS:** The option only works when you are in that mode or have the required setting enabled.
-
-### Reporting a Problem
-
-1. Open **MOD > Report a problem**.
-2. The mod writes a text file into `XF mod reports` inside the game folder and opens that folder behind the game.
-3. Open the newest file, read through it, and type what happened at the top under `WHAT HAPPENED:`.
-4. Attach that file when sharing your report.
-
-Nothing is sent automatically. The report includes your game/mod version, Windows and hardware specs, non-default numeric and toggle settings, and recent mod logs. Windows user names, PC names, Steam names, friend names, folder paths, account and room numbers, IP addresses, and email addresses are removed automatically.
-
----
+Your graphics settings stay as well. High ones may run slower without the mod.
 
 <a id="s12"></a>
 
-## 12. Where Your Data Is, Privacy, and Licenses
+## 12. Files, privacy and license
 
-### Where Your Data Lives
+**Where your things are**
 
-- **Game saves and settings:** `<game folder>\XF ExtremeFormula_Data\` (`Save.gs`, `ChalProgress.gs`, `ChalProgressSTORY.gs`, `Records.gs`, `Settings.gs`, `GraphicSettings.gs`).
-- **Mod automatic save backups:** `Documents\XF mod save backups` (or `<game folder>\XF mod save backups` if Windows blocks `Documents`).
-- **Mod data while installed:** Inside `<game folder>\BepInEx\`:
-  - `Campaigns` (campaigns and save points)
-  - `Ghosts` (saved ghost laps and recently deleted ghosts)
-  - `LapTimes` (split lap boards)
-  - `Sections` (saved practice sections)
-  - `StoryDays` (story backups, including `StoryDays\deleted` when a story is reset or deleted)
-  - `config\local.xf.perffix.cfg` (mod settings)
-  - `cache\cars` (car pictures generated from your own game)
-- **Your own music:** `<game folder>\My Music`.
-- **Problem reports:** `<game folder>\XF mod reports`.
-- **Kept after uninstalling:** `<game folder>\XF mod - my data`.
+- Copies of your save: Documents, `XF mod save backups`
+- Your own music: `My Music` in the game's folder
+- Problem reports: `XF mod reports` in the game's folder
+- Campaigns: choose **SAVES > Open save folder**
 
-### Privacy
+**Privacy**  
+The mod has no server of its own, collects nothing and downloads nothing. Online play runs through Steam, and players do not see each other's internet address.
 
-- This mod has **no server of its own**, collects no data, sends no telemetry, and downloads nothing.
-- Online play runs entirely through **Steam** over Valve's relay servers so players do not see each other's internet (IP) address.
-- Shared room music sends only song numbers and timestamps. Your own files in `My Music` never leave your PC.
-- Problem reports stay on your PC until you choose to share them, and personal details are scrubbed before the file is written.
-
-### Licenses
-
-This mod is open source under the MIT License: you may use, change and share it, as long as the license text stays with it. It comes without any warranty. The license covers the mod's own code, not the game and not the parts made by others. The source code is at `https://github.com/BASTARD07/xf-mod`.
-
-Full license texts for third-party parts included with or used by this mod are in the `XF mod - licenses` folder inside the game folder:
-
-- **BepInEx 5.4.23.5** and **Unity Doorstop 4.5.0** (`winhttp.dll`): LGPL 2.1.
-- **HarmonyX / Harmony**, **Mono.Cecil**, **MonoMod**, **NVIDIA NVAPI**, and **Steamworks.NET** (bundled with the game): MIT License.
-- **OpenDyslexic** font: SIL Open Font License 1.1.
-- **Intel XeSS, XeSS-FG, XeLL** and **AMD FSR**: included under their respective licenses in `XF mod - licenses`.
-- **NVIDIA DLSS SDK / Streamline:** The mod's integration helpers contain source code provided by NVIDIA Corporation under NVIDIA's SDK licenses; NVIDIA's own DLL files are not included and are downloaded directly by the player.
-
----
-
-<a id="s13"></a>
-
-## 13. Known Limits of This Beta
-
-- **Limited hardware testing:** Tested on only two computers so far.
-- **Untested platforms and cards:** **AMD graphics cards** and **Steam Deck / Linux** have not been tested.
-- **Online testing limits:** Online racing has only been tested with two devices in one home—not yet over long distances or with 3 or 4 players. Everyone in a room must use the same mod version.
-- **Experimental graphics features:** **DirectX 12**, **AMD FSR**, and **Frame generation** are experimental and off by default.
-- **DirectX 11 vs. 12 trade-off:** **NVIDIA Reflex** works only in DirectX 11, while **AMD FSR** and **Frame generation** require DirectX 12.
-- **Split screen:** Upscaling pauses automatically during split screen.
-- **Online practice:** Rewind is not available in online **Practice together**.
-- **Game updates:** After an official game update, the mod pauses itself until a compatible update of the mod is released.
-- **Custom music limits:** Files in `My Music` can be up to 20 minutes each and are not shared with other players in online rooms.
+**License**  
+The mod is open source under the MIT License. You may use, change and share it, as long as the license text stays with it. It comes without any warranty. The license covers the mod's own code, not the game and not the parts made by others. Their licenses are in the folder `XF mod - licenses`. The source code is at `https://github.com/BASTARD07/xf-mod`.

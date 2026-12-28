@@ -15,9 +15,10 @@ XF Mod is an unofficial mod for **XF Extreme Formula** by Feperd Games, adding p
 
 - Removes forced V-Sync (which caused timing jumps on some PCs) and fixes the FPS limit, resolution list sizes that had no effect, and options that did nothing. Each fix can be turned off.
 - Adds a live graphics menu, presets, an option cost test, low latency (including NVIDIA Reflex on DirectX 11), modified lighting options, and Intel XeSS upscaling (on Intel Arc, and on other newer cards with DirectX 12; RTX users can add NVIDIA's file for DLSS).
-- Practice any track with any car, swap cars mid-run, rewind 30 seconds, loop sections, and race your ghosts. Practice and online play never change your story.
+- Practice the tracks your story has reached with the cars you have unlocked, swap cars mid-run, rewind 30 seconds, loop sections, and race your ghosts. Practice and online play never change your story.
 - Keep multiple campaigns side by side, create manual save points, and use a story calendar (spoilers hidden by default).
 - Play game songs or your own files (`My Music`) with custom playlists, and assign keyboard or controller shortcuts.
+- Unlock every car, cup, and track if you want to: until you close the game, or for good in one save.
 - Computer drivers stay as the game made them unless you choose the modified ones.
 - **Experimental:** Online races, cups, and practice for 1 to 4 Steam friends (invite or room code); DirectX 12, AMD FSR, and frame generation (off by default).
 

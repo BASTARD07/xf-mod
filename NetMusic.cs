@@ -15,7 +15,7 @@ public partial class XFPerfFix
     static bool Bit(ulong a, ulong b, int i) { return i < 64 ? (a >> i & 1) != 0 : (b >> (i - 64) & 1) != 0; }
     static NetList Pack(string name, Func<Song, bool> yes) { var l = new NetList { name = name }; for (int i = 0; i < gameSongs.Length && i < 128; i++) if (yes(gameSongs[i])) if (i < 64) l.a |= 1UL << i; else l.b |= 1UL << (i - 64); return l; }
     static List<NetList> MyLists { get { return songLists.Select(q => { var k = new HashSet<string>(q.keys.Split('|')); return Pack(Short(q.name, 24), s => k.Contains(s.loop) || s.group == "RACES" && k.Contains("pair:" + s.loop)); }).Where(q => (q.a | q.b) != 0).Take(MostLists).ToList(); } }
-    static NetList MyKnown { get { return Pack("", s => Unlocked || SongShown(s)); } }
+    static NetList MyKnown { get { return Pack("", s => RoomOpen || SongShown(s)); } }
 
     // What the host can choose: nothing, everything, and the lists of all players in the room.
     class NetOffer { public ulong id; public string source, title; public ulong a, b; }
@@ -46,7 +46,7 @@ public partial class XFPerfFix
             }
             if (t >= nmNext) { nmNext = t + 1.5f; string title = hostMusic = OfferNow.title; ToAll(Note(Msg.Music, w => { w.Write(title); w.Write((byte)(nmSource == "" || hostSong < 0 ? 255 : hostSong)); w.Write(nmStartHost); w.Write((byte)nmSet.Count); foreach (int q in nmSet) w.Write((byte)q); }), true); }
         }
-        if (nmWanted >= 0 && !Unlocked && !SongShown(gameSongs[nmWanted])) nmWanted = -1;   // and in any case nobody hears here what their own story has not reached
+        if (nmWanted >= 0 && !RoomOpen && !SongShown(gameSongs[nmWanted])) nmWanted = -1;   // and in any case nobody hears here what their own story has not reached
         // everybody, the host too: fetch what comes next in a calm moment, start what is wanted, and stay in step
         if (NetListen.Value && nmSet.Count > 0 && t >= nmFetch && MayFetch) { nmFetch = t + 1f; int q = nmSet.FirstOrDefault(z => gameSongs[z].b == null && !gameSongs[z].missing); if (nmSet.Contains(q) && gameSongs[q].b == null && !gameSongs[q].missing) I.StartCoroutine(I.FetchSong(gameSongs[q])); }
         if (NetListen.Value && nmWanted >= 0 && (nmWanted != nmSong || Math.Abs(nmWantedStart - nmStart) > 0.3) && !nmBusy && !travelling && (HaveSong(nmWanted) || MayFetch)) I.StartCoroutine(I.PlayRoomSong(nmWanted, nmWantedStart)); if (nmLive && (!NetListen.Value || nmWanted < 0)) StopRoomMusic();

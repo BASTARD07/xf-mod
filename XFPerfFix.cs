@@ -208,8 +208,8 @@ public partial class XFPerfFix : BaseUnityPlugin
     static readonly AccessTools.FieldRef<GraphicsMenu, MenuExtensions> SideInput = Soft.Ref<GraphicsMenu, MenuExtensions>("MenuEx"), UpDownInput = Soft.Ref<GraphicsMenu, MenuExtensions>("MenuEy");
     static MenuExtensions steadyInput, testInput;   // steadyInput: left/right on a graphics option that is applied on every step
     const float RampTime = 1.2f, SteadyStep = 0.4f;
-    static bool MenuHold(MenuExtensions __instance, float __0, ref int __result)
-    {
+    static int testMove; static bool MenuHold(MenuExtensions __instance, float __0, ref int __result)
+    { if (testMove != 0) { __result = testMove; testMove = 0; return false; }
         if (!FastMenus.Value) return true;
         __result = HoldStep(__instance, __0);
         return false;
@@ -561,6 +561,7 @@ public partial class XFPerfFix : BaseUnityPlugin
                 if (a[0] == "counttest") { yield return CountTest(); continue; }
                 if (a[0] == "fighttest") { yield return FightTest(); continue; }
                 if (a[0] == "cupstest") { yield return CupsTest(); continue; }
+                if (a[0] == "unlocktest") { yield return UnlockTest(); continue; }
                 if (a[0] == "backuptest") { XFGate.BackupTest(q => W("  BACKUP " + q)); continue; }
                 if (a[0] == "netfix") { yield return NetFixTest(); continue; }
                 if (a[0] == "hostleft") { yield return LeftTest(); continue; }

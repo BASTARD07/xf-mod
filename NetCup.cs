@@ -37,7 +37,7 @@ public partial class XFPerfFix
 
     // ------------------------------------------------------------ spoilers
     static bool netUnlock; static readonly HashSet<string> trackOk = new HashSet<string>(), trackNo = new HashSet<string>();
-    static bool Unlocked { get { return netUnlock && net != null; } }
+    static bool RoomOpen { get { return netUnlock && net != null; } } static bool Unlocked { get { return RoomOpen || tempAll; } }   // for this room, or from the cheats
     static bool NetKnows(string t) { return HideSpoilers == null || !HideSpoilers.Value || Unlocked || trackOk.Contains(t) || TrackSeen(t); }
     static List<string> NetTracks { get { if (Unlocked) return tracks; var l = tracks.Where(TrackSeen).ToList(); return l.Count == 0 ? tracks.Take(1).ToList() : l; } }   // the host can only choose what is open in the own story, even with spoilers shown
     static List<string> NetPlaces { get { return net != null && NetHost && trainPick || net != null && !NetHost && hostTrain ? NetTracks.Concat(roamMaps.Where(q => Unlocked || TrackSeen(q))).ToList() : NetTracks; } }   // the free roam maps only for practising together: there is nothing to race round

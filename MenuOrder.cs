@@ -30,6 +30,7 @@ public partial class XFPerfFix
         "6>LAP TIMES: Lap time difference, Lap list, Best lap color, Delete my best laps, Restore my best laps",
         "6>SECTIONS: Mark a section, Back to section start, Choose a section, When a section ends, Delete this section",
         "6>REWIND: Rewind, Pause after rewind, Stick shortcuts",
+        "1 UNLOCK: Unlock all for now, Unlock all in this save",
         "1 IN THE CAR AND ON FOOT: No boundaries",
         "1>IN THE CAR: Autopilot, Autopilot skill, Infinite hull, Infinite fuel, Infinite O2, Full RAM, Overdrive everywhere, Top speed, IN THE CAR/Acceleration, Fixed speed, Reset car settings",
         "1>ON FOOT: Run speed, ON FOOT/Acceleration, Air control, Jump strength, Gravity, Dash speed, Infinite jump, Infinite energy, Reset on-foot settings",
