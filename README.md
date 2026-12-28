@@ -25,18 +25,21 @@ XF Mod is an unofficial mod for **XF Extreme Formula** by Feperd Games, adding p
 ## Requirements
 
 - Windows with **XF Extreme Formula** on Steam.
+- **BepInEx 5**, the program that loads the mod. **It is included in the download.** You do not have to install it yourself.
 - **Microsoft Visual C++ 2015-2022 Redistributable (x64)** if upscaling reports a missing Windows file.
 - Steam Deck and Linux are untested (the launch option is in [docs/GUIDE.md](docs/GUIDE.md)).
 
 ## How to Install
 
 1. Close the game and back up all `.gs` files from `XF ExtremeFormula_Data` outside the game's folder.
-2. Download `XF-mod-0.90.0-beta.zip` from [Releases](../../releases) and unzip it.
+2. Download `XF-mod-0.90.0-beta.zip` from [Releases](../../releases) and unzip it. (Not "Source code", that is not the mod.)
 3. In Steam: right-click **XF Extreme Formula** > **Manage** > **Browse local files**.
 4. Copy the unzipped files next to `XF ExtremeFormula.exe` (merge folders if asked).
-5. Start the game from Steam. Press **F1** or press **both controller sticks in** to open the menu.
+5. Start the game from Steam. The main menu now says **XF MOD 0.90.0 BETA** at the bottom right. Press **F1** or press **both controller sticks in** to open the menu.
 
-For NVIDIA DLSS setup or existing BepInEx 5 installs, see [docs/GUIDE.md](docs/GUIDE.md).
+If it does not say that, `winhttp.dll` and the `BepInEx` folder are not right next to `XF ExtremeFormula.exe`.
+
+To add NVIDIA DLSS, or if you already use other BepInEx mods for this game, see the [Player Guide](docs/GUIDE.md).
 
 ## How to Remove
 

@@ -25,13 +25,18 @@ If no copy can be made, the mod stays switched off. It never deletes these copie
 
 INSTALL
 -------
+Everything you need is in this download, also BepInEx, the free program that loads the mod.
+You do not have to install anything else.
+
 1. Close the game.
 2. Copy everything from this download into the game's folder, next to "XF ExtremeFormula.exe".
    Windows may ask whether to join folders: yes.
-3. Start the game from Steam. F1, or both sticks pressed in, opens the mod's menu.
+3. Start the game from Steam. The main menu says "XF MOD 0.90.0 BETA" at the bottom right.
+   If it does not, "winhttp.dll" and the folder "BepInEx" are not right next to "XF ExtremeFormula.exe".
+4. F1, or both sticks pressed in, opens the mod's menu.
 
-You already use BepInEx 5 for this game? Then copy only the folders "BepInEx\plugins", "BepInEx\patchers" and
-"XF ExtremeFormula_Data" from this download.
+Only if you already have other mods for this game that use BepInEx 5: you can keep your BepInEx. Then copy only the
+folders "BepInEx\plugins", "BepInEx\patchers" and "XF ExtremeFormula_Data", and "XF mod - UNINSTALL.cmd".
 
 Everything the mod can do is explained in "XF mod - GUIDE.html" (double-click it).
 If you have an NVIDIA RTX card and want DLSS, read "XF mod - ADD DLSS.txt".

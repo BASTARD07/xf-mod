@@ -54,13 +54,18 @@ Please do not rely on that alone. Keep your own copy.
 
 ## 2. Install the mod
 
-**Do you already use BepInEx 5 for this game?** Then copy only the folders `BepInEx\plugins`, `BepInEx\patchers` and `XF ExtremeFormula_Data` in step 3, and the file `XF mod - UNINSTALL.cmd`. Do the same for every update.
+**Everything you need is in the download.** That includes BepInEx, a free program that loads the mod when the game starts. You do not have to install it, or anything else, yourself.
+
+Take the file `XF-mod-0.90.0-beta.zip`. The files called "Source code" on the download page are not the mod.
 
 1. Close the game and back up your save (section 1).
 2. In Steam, right-click the game. Choose **Manage**, then **Browse local files**.
 3. Unpack the download. Copy everything that is in it into the game's folder, so that `winhttp.dll` is right next to `XF ExtremeFormula.exe`. If Windows asks to merge folders, choose Yes.
-4. Start the game from Steam.
-5. In the main menu, press **F1** or press **both sticks in**. The mod's menu opens.
+4. Start the game from Steam and go to the main menu.
+5. Look at the bottom right. It says **XF MOD 0.90.0 BETA**. The mod is running.
+6. Press **F1** or press **both sticks in**. The mod's menu opens.
+
+**It does not say that?** Then the files are in the wrong place. `winhttp.dll` and the folder `BepInEx` have to be right next to `XF ExtremeFormula.exe`, not inside another folder.
 
 You have an NVIDIA RTX card and want DLSS? It needs one more file. See section 8.
 
@@ -69,6 +74,8 @@ You have an NVIDIA RTX card and want DLSS? It needs one more file. See section 8
 ```text
 WINEDLLOVERRIDES="winhttp=n,b" %command%
 ```
+
+**Only if you already have other mods for this game that use BepInEx 5:** you can keep your BepInEx. In step 3, copy only the folders `BepInEx\plugins`, `BepInEx\patchers` and `XF ExtremeFormula_Data`, and the file `XF mod - UNINSTALL.cmd`. If you have never heard of BepInEx, this is not about you.
 
 <a id="s3"></a>
 
@@ -993,6 +1000,9 @@ How big it is.
 
 ## 10. When something goes wrong
 
+**The game starts, but there is no mod**  
+Look at the bottom right of the main menu. If it does not say XF MOD there, the files are in the wrong place. See section 2.
+
 **The game does not start**  
 Did you just switch to DirectX 12? Then start the game once more. Otherwise rename `winhttp.dll` in the game's folder to `winhttp.off`. The game then runs without the mod.
 
@@ -1026,7 +1036,7 @@ Choose **MOD > Report a problem**. The mod writes a text file and opens the fold
 Close the game and make a fresh backup (section 1). Then copy the new version over the old one. Your campaigns, ghosts and settings stay.
 
 **Switch off for a while**  
-Close the game and rename `winhttp.dll` to `winhttp.off`. To turn the mod on again, close the game and change the name back. Other BepInEx mods are off then too. Without the mod you play the campaign you used last.
+Close the game and rename `winhttp.dll` to `winhttp.off`. To turn the mod on again, close the game and change the name back. If you have other mods that use BepInEx, they are off then too. Without the mod you play the campaign you used last.
 
 **Remove**  
 Close the game and make a fresh backup. Then double-click `XF mod - UNINSTALL.cmd` in the game's folder, type `Y` and press Enter. This works on Windows only.
