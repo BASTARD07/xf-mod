@@ -8,7 +8,7 @@ XF Mod is an unofficial mod for XF Extreme Formula by Feperd Games. The develope
 
 This is a beta. It has been tested on two computers only, never with an AMD graphics card, and not on a Steam Deck or on Linux.
 
-**New here?** Read sections 1 to 3. Look up the rest when you need it.
+Sections 1 to 3 cover installing the mod and the first steps. The rest is for looking things up.
 
 1. [Back up your save](#s1)
 2. [Install the mod](#s2)
@@ -40,7 +40,7 @@ This is a beta. It has been tested on two computers only, never with an AMD grap
 >    - `Settings.gs`
 >    - `GraphicSettings.gs`
 >
-> They hold your progress, records and settings. Is one of them missing? Then the game has not made it yet.
+> They hold your progress, records and settings. If one of them is missing, the game has not made it yet.
 
 **To go back to your backup:** close the game and copy your files into `XF ExtremeFormula_Data` again. This replaces the game you are playing now, so copy today's files somewhere else first. If Steam asks which save to keep, choose the one on this computer.
 
@@ -48,7 +48,7 @@ This is a beta. It has been tested on two computers only, never with an AMD grap
 
 Please do not rely on that alone. Keep your own copy.
 
-**Do you use several campaigns later?** The six files hold only the one you are playing. The others are in the folder that **SAVES > Open save folder** opens. Copy that folder too.
+**If you use several campaigns later:** the six files hold only the one you are playing. The others are in the folder that **SAVES > Open save folder** opens. Copy that folder too.
 
 <a id="s2"></a>
 
@@ -65,9 +65,9 @@ Take the file `XF-mod-0.90.0-beta.zip`. The files called "Source code" on the do
 5. Look at the bottom right. It says **XF MOD 0.90.0 BETA**. The mod is running.
 6. Press **F1** or press **both sticks in**. The mod's menu opens.
 
-**It does not say that?** Then the files are in the wrong place. `winhttp.dll` and the folder `BepInEx` have to be right next to `XF ExtremeFormula.exe`, not inside another folder.
+**If it does not say that,** the files are in the wrong place. `winhttp.dll` and the folder `BepInEx` have to be right next to `XF ExtremeFormula.exe`, not inside another folder.
 
-You have an NVIDIA RTX card and want DLSS? It needs one more file. See section 8.
+DLSS on an NVIDIA RTX card needs one more file. See section 8.
 
 **Steam Deck and Linux (not tested):** add this to the game's launch options in Steam:
 
@@ -87,9 +87,9 @@ WINEDLLOVERRIDES="winhttp=n,b" %command%
 2. Choose **Pick a track**.
 3. Choose your car at the bottom of the page. The first time, this takes about ten seconds.
 4. Choose a track. You are on it right away.
-5. Made a mistake? Hold the **right stick** in to turn back time. Let go to drive on.
+5. Hold the **right stick** in to turn back time. Let go to drive on.
 
-You play with the keyboard? Give **Rewind (hold)** a key under **MOD > Shortcuts**.
+With a keyboard, give **Rewind (hold)** a key under **MOD > Shortcuts**.
 
 Practice never changes your story.
 
@@ -99,7 +99,7 @@ Practice never changes your story.
 2. Set **Upscaling** to what your card can use (see section 8). It makes the game run faster.
 3. Set **Low latency** to **ON**, or to **REFLEX** if you have an NVIDIA card. The car then reacts sooner to your buttons.
 
-Not sure where to begin?
+These settings are a starting point:
 
 **Slower PC**
 
@@ -180,7 +180,7 @@ If the key already does something else, the menu tells you. Press it once more t
 - **F7:** compare the bounced light, if it is set to OVERKILL
 - **F8:** all fixes and changes of the mod off or on, upscaling included
 
-Something suddenly looks different? You may have pressed one of these.
+If something suddenly looks different, you may have pressed one of these.
 
 ### What the labels mean
 
@@ -192,7 +192,7 @@ Something suddenly looks different? You may have pressed one of these.
 - **SAFE:** never touches your progress
 - **CAREFUL:** read the text first, you could lose something
 
-### Which version do I have?
+### Your version
 
 Look at the bottom right of the main menu, or above the mod's menu.
 
@@ -212,7 +212,7 @@ This is called a section.
 
 You can keep 12 sections for every track. Hold **View** and press **LB** or **RB** to switch between them. Hold the left stick in for one second to delete one. With a keyboard, use the options on the **PRACTICE** page or give them keys.
 
-Would you like to repeat it without pressing anything? Set **When a section ends** to **REPEAT**.
+To repeat it without pressing anything, set **When a section ends** to **REPEAT**.
 
 ### Turn back time
 
@@ -231,7 +231,7 @@ While you drive, green numbers mean that you are faster than your best lap. Red 
 
 To see all your ghosts, open **MY GHOSTS** at the bottom of the track page.
 
-### Which laps count?
+### Laps that count
 
 A lap counts for your ghosts if you drive it alone and without cheats. It does not count if you turned back time, jumped to a section or changed the car. The next full lap counts again. After a car cheat, nothing counts until you load the track again.
 
@@ -272,7 +272,7 @@ To go back, open **SAVES > Save points** in the main menu. Where you are now is 
 
 ### Unlock everything
 
-You would like to drive every car and track without winning the cups first? The **CHEATS** page has two ways:
+The **CHEATS** page has two ways to open every car and track without winning the cups first:
 
 - **Unlock all for now:** everything is open until you close the game. Your save does not change. What you win is still saved as usual.
 - **Unlock all in this save:** everything stays open in this campaign. This works only in the main menu. The mod makes a save point first, so you can go back to it if you change your mind.
@@ -305,7 +305,7 @@ You can do this in three ways:
 - Choose **ONLINE > Join a friend**.
 - Choose **ONLINE > Join with a code** and enter the 8 letters.
 
-You do not see your friend's room? One of you may be invisible in Steam or have set the game to private. An invitation or the code still works.
+If you do not see your friend's room, one of you may be invisible in Steam or have set the game to private. An invitation or the code still works.
 
 ### Who can come in
 
@@ -324,11 +324,11 @@ The code alone is never enough. If somebody is not the host's Steam friend, the 
 3. The host presses **START THE RACE**. Everyone sees a countdown of 5 seconds.
 4. When all have loaded, the game's own countdown begins at the starting line.
 
-You need a moment? Press the ready button again during the first countdown. It then stops until you are ready, or until the host starts without you.
+To stop the first countdown, press the ready button again. It then waits until you are ready, or until the host starts without you.
 
-You have not reached the track in your story? The mod asks you first. You can play it anyway or ask for another one.
+If you have not reached the track in your story, the mod asks you first. You can play it anyway or ask for another one.
 
-You are in the story or in another race? Then you are never pulled out of it. The others race without you.
+If you are in the story or in another race, you are never pulled out of it. The others race without you.
 
 ### What the host can set
 
@@ -1004,7 +1004,7 @@ How big it is.
 Look at the bottom right of the main menu. If it does not say XF MOD there, the files are in the wrong place. See section 2.
 
 **The game does not start**  
-Did you just switch to DirectX 12? Then start the game once more. Otherwise rename `winhttp.dll` in the game's folder to `winhttp.off`. The game then runs without the mod.
+If you just switched to DirectX 12, start the game once more. Otherwise rename `winhttp.dll` in the game's folder to `winhttp.off`. The game then runs without the mod.
 
 **The main menu says that the mod is paused**  
 There are three possible reasons:
@@ -1056,7 +1056,7 @@ Your graphics settings stay as well. High ones may run slower without the mod.
 You can do this if the uninstaller does not work for you, or on Linux.
 
 1. Close the game and make a fresh backup (section 1).
-2. Look into `BepInEx\Campaigns`. Is there a file called `switching.txt`? Then start the game once with the mod and close it again, so that it can finish changing the campaign.
+2. Look into `BepInEx\Campaigns`. If there is a file called `switching.txt`, start the game once with the mod and close it again, so that it can finish changing the campaign.
 3. In the game's folder, make a new folder called `XF mod - my data`.
 4. Move these from the `BepInEx` folder into it. Some may not be there:
    - `Campaigns`
@@ -1077,7 +1077,7 @@ Keep `XF mod - my data`. If you install the mod again, it finds your things ther
 
 > **Never delete `XF ExtremeFormula_Data`.** That is the game itself, and your save is in there.
 
-**Do you use other mods with BepInEx?** Then leave out steps 5 and 6, and delete only these:
+**If you use other mods with BepInEx,** leave out steps 5 and 6, and delete only these:
 
 - In `BepInEx\plugins`: `XFPerfFix.dll`, `xfupscale.dll`, `xfstats.dll`, `xfmusic.dll`, `xflatency.dll`, `libxess.dll`, `libxess_dx11.dll`, `libxess_fg.dll`, `libxell.dll`, `amd_fidelityfx_loader_dx12.dll`, `amd_fidelityfx_upscaler_dx12.dll` and the two OpenDyslexic files in `fonts`
 - The NVIDIA files there too, if you added them: `nvngx_dlss.dll`, `nvngx_dlssg.dll` and the five that start with `sl.`

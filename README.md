@@ -4,10 +4,10 @@
 
 An unofficial mod for **XF Extreme Formula** by Feperd Games.
 
-- **Race your friends online.** Send a Steam invite, put together a cup of your own or just practice together. Online play is experimental.
-- **Practice that one corner.** Missed it? Rewind and try again. You can loop a section, then take on the ghost of your best lap.
-- **Keep several campaigns side by side.** Start the story again and come back to your old save whenever you like.
-- **Bring your own music.** Make playlists with your favorite songs from the game and your own collection. You can even pick what plays on the final lap.
+- **Online races with friends.** Race, drive cups or practice together with Steam friends. Online play is experimental.
+- **Practice tools.** Turn back time, repeat a section of a track, and race the ghost of your best lap.
+- **Several campaigns side by side.** Start the story again and keep your old save.
+- **Your own music.** Make playlists from the game's songs and your own files, and choose what plays on the final lap.
 
 Practice and online races leave your story alone. Computer drivers stay as the game made them unless you choose the modified ones.
 
@@ -44,7 +44,7 @@ Feperd Games did not make or endorse this mod and does not provide support for i
 5. Start the game from Steam. Look for **XF MOD 0.90.0 BETA** at the bottom right of the main menu.
 6. Press **F1** or push **both controller sticks in** to open the mod menu.
 
-**Can't see the version number?** Check that `winhttp.dll` and the `BepInEx` folder sit right next to `XF ExtremeFormula.exe`. It's easy to put them one folder too deep.
+**If you can't see the version number,** check that `winhttp.dll` and the `BepInEx` folder sit right next to `XF ExtremeFormula.exe`. It's easy to put them one folder too deep.
 
 The [guide](docs/GUIDE.md#s2) also covers adding NVIDIA DLSS and installing next to other mods.
 
