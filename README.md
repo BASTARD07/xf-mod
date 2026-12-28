@@ -28,14 +28,14 @@ The [Player's Guide](docs/GUIDE.md) explains every option.
 
 ## Back up your save
 
-> **Do this before you install the mod.**
->
-> 1. Close the game.
-> 2. In Steam, right-click **XF Extreme Formula** and select **Manage > Browse local files**. This opens the game folder.
-> 3. Open the `XF ExtremeFormula_Data` folder.
-> 4. Copy all the `.gs` files to a folder **outside the game folder**, such as Documents.
->
-> These files contain your progress, records and settings. The mod also makes its own backup, but don't rely on that alone.
+ **Do this before you install the mod.**
+
+ 1. Close the game.
+ 2. In Steam, right-click **XF Extreme Formula** and select **Manage > Browse local files**. This opens the game folder.
+ 3. Open the `XF ExtremeFormula_Data` folder.
+ 4. Copy all the `.gs` files to a folder **outside the game folder**, such as Documents.
+
+ These files contain your progress, records and settings. The mod also makes its own backup, but don't rely on that alone.
 
 ## Installation
 
