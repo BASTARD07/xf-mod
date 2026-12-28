@@ -54,7 +54,7 @@ if exist "XF ExtremeFormula_Data\Plugins\x86_64\xfup12.dll" del /q "XF ExtremeFo
 for %%F in (XFPerf.log xf_frames.log xf_starts xf_dx12_trying xf_dx12_trying_failed config\local.xf.gate.cfg cache\xf_story_car.png) do if exist "BepInEx\%%F" del /q "BepInEx\%%F"
 rem Pictures of the cars, named by two numbers
 for %%D in (plugins cache) do for /L %%A in (0,1,20) do for /L %%B in (0,1,9) do if exist "BepInEx\%%D\cars\%%A_%%B.png" del /q "BepInEx\%%D\cars\%%A_%%B.png"
-for %%F in ("AMD FSR.txt" "Intel XeSS.txt" "LGPL-2.1.txt" "NVIDIA DLSS SDK.txt" "NVIDIA NVAPI.txt" "NVIDIA Streamline.txt" "OpenDyslexic-LICENSE.txt" "READ ME FIRST.txt") do if exist "XF mod - licenses\%%~F" del /q "XF mod - licenses\%%~F"
+for %%F in ("XF Mod.txt" "AMD FSR.txt" "Intel XeSS.txt" "LGPL-2.1.txt" "NVIDIA DLSS SDK.txt" "NVIDIA NVAPI.txt" "NVIDIA Streamline.txt" "OpenDyslexic-LICENSE.txt" "READ ME FIRST.txt") do if exist "XF mod - licenses\%%~F" del /q "XF mod - licenses\%%~F"
 for %%F in ("XF mod - READ ME.txt" "XF mod - ADD DLSS.txt" "XF mod - GUIDE.html") do if exist %%F del /q %%F
 rem From here on "rd" without any switch: it only takes away folders that are empty
 for %%F in ("BepInEx\plugins\fonts" "BepInEx\plugins\cars" "BepInEx\cache\cars" "BepInEx\cache\dlss" "XF mod - licenses") do if exist "%%~F\" rd "%%~F" 2>nul

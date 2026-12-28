@@ -2,6 +2,8 @@
 
 **An unofficial fan project for XF Extreme Formula by Feperd Games.** It changes how the game uses your PC, fixes options that did nothing, and adds practice tools, more save slots and online races with friends. You need the game itself. It is not made or supported by the developer.
 
+> **Made with AI.** This mod was made completely with AI: the code, the texts and the guide. I have no personal coding experience whatsoever. Please keep that in mind when you decide whether to use it, and back up your save.
+
 > ## Back up your save and settings first
 > This is a beta, tested on two computers only. **Before you install it**, copy all files ending in `.gs` from the folder `XF ExtremeFormula_Data` to a place **outside the game's folder**, for example your Documents. (Steam: right-click the game > Manage > Browse local files.)
 >
@@ -75,6 +77,8 @@ Files ending in `Test.cs` are checks that run inside the game and are not part o
 
 **Why the picture was pulled back on some PCs:** the game switches V-Sync on in every scene. With V-Sync on, Unity reported a wrong time for longer frames (measured: up to 59 ms off), so the world nearly stopped for one frame and jumped in the next. With V-Sync off the error stays below 2 ms.
 
-## Use
+## License
 
-You may use this mod for free. Please do not sell it or upload it somewhere else. The parts made by others keep their own licenses: see [release/licenses](release/licenses).
+Open source under the [MIT License](LICENSE): you may use, change and share it, as long as the license text stays with it. It comes without any warranty.
+
+The license covers the mod's own code. It does not cover the game, its pictures and names, which belong to Feperd Games, or the parts made by others (BepInEx, Intel, AMD, NVIDIA and more), which keep their own licenses: see [release/licenses](release/licenses).

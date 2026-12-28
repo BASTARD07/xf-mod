@@ -1,3 +1,5 @@
+The mod itself: MIT License, see "XF Mod.txt". It covers the mod's own code, not the game and not the parts below.
+
 Parts of this mod that were made by others, and where to find them:
 
 BepInEx 5.4.23.5 (core)              LGPL 2.1, source: https://github.com/BepInEx/BepInEx

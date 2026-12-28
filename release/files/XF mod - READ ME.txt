@@ -4,6 +4,9 @@ XF MOD (BETA), FOR XF EXTREME FORMULA
 An unofficial fan project. It is not made or supported by Feperd Games. You need the game itself.
 This is a beta: it has been tested on two computers only. Please expect faults.
 
+MADE WITH AI: this mod was made completely with AI, the code, the texts and the guide. I have no personal coding
+experience whatsoever. Please keep that in mind, and back up your save.
+
 
 !!! BEFORE YOU START: BACK UP YOUR SAVE AND SETTINGS !!!
 --------------------------------------------------------
@@ -78,5 +81,6 @@ GOOD TO KNOW
 - Online play runs through Steam. The mod has no server of its own, collects nothing and downloads nothing.
 - The story calendar and the track list hide what you have not reached yet ("Hide spoilers").
 
-You may use this mod for free. Please do not sell it or upload it somewhere else.
+This mod is open source under the MIT License: you may use, change and share it, as long as the license text stays
+with it. It comes without any warranty. Source code: https://github.com/BASTARD07/xf-mod
 The licenses of the parts made by others are in "XF mod - licenses".

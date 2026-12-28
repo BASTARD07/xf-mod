@@ -10,7 +10,7 @@ cp "$G/winhttp.dll" "$G/doorstop_config.ini" "$G/.doorstop_version" "$P/"; mkdir
 cp release/XFPerfFix.dll native/xfupscale.dll native/xfstats.dll native/xfmusic.dll native/xflatency.dll "$B/plugins/"; cp fonts/OpenDyslexic-Regular.otf fonts/OpenDyslexic-LICENSE.txt "$B/plugins/fonts/"
 cp "$INTEL/libxess.dll" "$INTEL/libxess_fg.dll" "$INTEL/libxell.dll" native/xess/libxess_dx11.dll "$B/plugins/"; cp "$AMD/Kits/FidelityFX/signedbin/amd_fidelityfx_loader_dx12.dll" "$AMD/Kits/FidelityFX/signedbin/amd_fidelityfx_upscaler_dx12.dll" "$B/plugins/"
 cp early/XFEarly.dll native/xfframes.dll "$B/patchers/"; cp native/xfup12.dll "$P/XF ExtremeFormula_Data/Plugins/x86_64/"
-cp release/files/* "$P/"; python release/guide.py docs/GUIDE.md "$P/XF mod - GUIDE.html"; cp release/licenses/* "$P/XF mod - licenses/"; cp fonts/OpenDyslexic-LICENSE.txt "$P/XF mod - licenses/"
+cp release/files/* "$P/"; python release/guide.py docs/GUIDE.md "$P/XF mod - GUIDE.html"; cp release/licenses/* "$P/XF mod - licenses/"; cp LICENSE "$P/XF mod - licenses/XF Mod.txt"; cp fonts/OpenDyslexic-LICENSE.txt "$P/XF mod - licenses/"
 # nothing that should not be here
 find "$P" \( -name "*.gs" -o -name "*.log" -o -name "*.cfg" -o -name "nvngx*" -o -name "sl.*" -o -name "*.png" \) | grep . && { echo "does not belong in the package"; exit 1; } || true
 python - "$P" "release/$N.zip" <<'PY'

@@ -28,6 +28,8 @@
 
 This release is a **public beta (version 0.90.0)**. It has been tested on **two computers only**. Please expect rough edges and bugs.
 
+> **Made with AI.** This mod was made completely with AI: the code, the texts and this guide. The person behind it has no personal coding experience whatsoever. Please keep that in mind when you decide whether to use it, and back up your save.
+
 What the mod does:
 
 - **Changes how the game uses your PC.** It removes the forced V-Sync, which on some PCs pulled the picture back while driving. It makes the frame rate limit work, and adds upscaling, a low latency option, and faster versions of heavy graphics effects.
@@ -676,7 +678,7 @@ Nothing is sent automatically. The report includes your game/mod version, Window
 
 ### Licenses
 
-You may use this mod for free. Please do not sell it or upload it elsewhere.
+This mod is open source under the MIT License: you may use, change and share it, as long as the license text stays with it. It comes without any warranty. The license covers the mod's own code, not the game and not the parts made by others. The source code is at `https://github.com/BASTARD07/xf-mod`.
 
 Full license texts for third-party parts included with or used by this mod are in the `XF mod - licenses` folder inside the game folder:
 
