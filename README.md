@@ -46,11 +46,11 @@ The [Player's Guide](docs/GUIDE.md) explains every option.
 
 **If the version number doesn't appear,** make sure `winhttp.dll` and the `BepInEx` folder are directly in the game folder, not inside another folder.
 
-See the Player's Guide for [DLSS setup](docs/GUIDE.md#s8) and [using other BepInEx mods](docs/GUIDE.md#s2).
+See the Player's Guide for [DLSS setup](docs/GUIDE.md#dlss) and [using other BepInEx mods](docs/GUIDE.md#other-mods).
 
 ## Uninstalling
 
-1. Close the game and back up your save.
+1. Close the game and [back up your save](#back-up-your-save).
 2. In the game folder, double-click `XF mod - UNINSTALL.cmd`.
 3. Type `Y` and press Enter.
 
@@ -58,10 +58,10 @@ The campaign you played last stays in the game. Your other campaigns, save point
 
 ### Manual removal
 
-If you use other BepInEx mods, follow the steps in the [Player's Guide](docs/GUIDE.md#s11) instead. The steps below would remove those mods too.
+If you use other BepInEx mods, follow the steps in the [Player's Guide](docs/GUIDE.md#remove-other-mods) instead. The steps below would remove those mods too.
 
-1. Close the game and back up your save.
-2. If there is a file called `switching.txt` in `BepInEx\Campaigns`, start the game once with the mod and close it again. This finishes an interrupted campaign switch.
+1. Close the game and [back up your save](#back-up-your-save).
+2. If there is a file called `switching.txt` in `BepInEx\Campaigns`, start the game once with the mod and close it again. This finishes an interrupted campaign switch. See [How switching.txt works](docs/GUIDE.md#switching).
 3. To keep your campaigns, ghosts and mod settings, create a folder called `XF mod - my data` in the game folder. Then move these from the `BepInEx` folder into it. You may not have all of them:
    - `Campaigns`
    - `Ghosts`

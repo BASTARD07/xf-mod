@@ -57,7 +57,7 @@ Don't rely on automatic backups alone. Keep your own copy too.
 Everything you need is in the download, including BepInEx, the mod loader. You don't need to install it separately.
 
 1. Download `XF-mod-0.90.0-beta.zip`. You don't need the "Source code" files on the download page.
-2. Close the game and back up your save (section 1).
+2. Close the game and [back up your save](#s1).
 3. In Steam, right-click the game and select **Manage > Browse local files** to open the game folder.
 4. Extract the contents of the zip into the game folder, next to `XF ExtremeFormula.exe`.
 5. Start the game from Steam. **XF MOD 0.90.0 BETA** should appear in the bottom right corner of the main menu.
@@ -65,7 +65,9 @@ Everything you need is in the download, including BepInEx, the mod loader. You d
 
 **If the version number doesn't appear,** make sure `winhttp.dll` and the `BepInEx` folder are directly in the game folder, not inside another folder.
 
-To use DLSS on an NVIDIA RTX card, you need one more file. See section 8.
+To use DLSS on an NVIDIA RTX card, you need one more file. See [Add DLSS](#dlss).
+
+<a id="linux"></a>
 
 ### Steam Deck and Linux (untested)
 
@@ -74,6 +76,8 @@ Add this to the game's launch options in Steam:
 ```text
 WINEDLLOVERRIDES="winhttp=n,b" %command%
 ```
+
+<a id="other-mods"></a>
 
 ### Using other BepInEx mods
 
@@ -103,7 +107,7 @@ Practice never changes your story.
 ### Set up graphics
 
 1. Go to **GRAPHICS** and choose a **Preset**: **FAST**, **BALANCED** or **BEST LOOKING**. Your previous settings are saved as **MY SETTINGS**.
-2. Set **Upscaling** to an option your graphics card supports (see section 8). This makes the game run faster.
+2. Set **Upscaling** to an option your graphics card supports (see [section 8](#s8)). This makes the game run faster.
 3. Set **Low latency** to **ON**, or to **REFLEX** if you have an NVIDIA card. This reduces input lag.
 
 Recommended starting points:
@@ -127,7 +131,7 @@ Recommended starting points:
 - FPS limit: 40 to 60
 - Light haze: FAST or OFF
 
-To see how fast the game runs, turn on **On-screen numbers** on the **MOD** page.
+To see how fast the game runs, turn on **On-screen numbers** on the [**MOD** page](#p8).
 
 <a id="s4"></a>
 
@@ -170,6 +174,8 @@ With the mouse, click an option to change it. Click a number to type a value.
 ### Search
 
 Type what you're looking for, such as "framerate". Small typos are fine. Select a result to jump to that option.
+
+<a id="shortcuts"></a>
 
 ### Shortcuts
 
@@ -217,7 +223,7 @@ A section is a part of the track that you can repeat.
 2. Drive to where it should end and press the **left stick** in again.
 3. Tap the **right stick** to go back to the start. You restart with the same speed, O2, fuel and hull as the first time.
 
-You can save up to 12 sections per track. Hold **View** and press **LB** or **RB** to switch between them. To delete one, hold the left stick in for one second. On a keyboard, use the options on the **PRACTICE** page or assign keys to them.
+You can save up to 12 sections per track. Hold **View** and press **LB** or **RB** to switch between them. To delete one, hold the left stick in for one second. On a keyboard, use the options on the [**PRACTICE** page](#p4) or assign keys to them.
 
 To repeat a section automatically, set **When a section ends** to **REPEAT**.
 
@@ -273,13 +279,17 @@ Each campaign has its own story and save points. Settings, lap records, ghosts, 
 
 To go back, open **SAVES > Save points** in the main menu. Your current progress is saved as a save point first, so you can undo this.
 
+<a id="calendar"></a>
+
 ### Story calendar
 
 **GO TO > Story calendar** shows every day of the story you've reached, with a short summary of the days you've played. You can visit a day without anything being saved. You can also move your story back to an earlier day. **Restore my story** undoes that.
 
+<a id="unlock"></a>
+
 ### Unlock everything
 
-The **CHEATS** page has two ways to unlock every car and track:
+The [**CHEATS** page](#p5) has two ways to unlock every car and track:
 
 - **Unlock all for now:** everything is unlocked until you close the game. Your save isn't changed. Anything you win is still saved as usual.
 - **Unlock all in this save:** everything is permanently unlocked in this campaign. This only works in the main menu. The mod creates a save point first, so you can undo it.
@@ -288,7 +298,7 @@ Both unlock cars, cups and tracks. Your story progress doesn't change. This can 
 
 ### Spoilers
 
-The mod hides days, tracks and songs you haven't reached yet. To see everything, turn off **Hide spoilers** on the GO TO page and **Hide song spoilers** on the SOUND page. Locked cars stay hidden until you unlock them.
+The mod hides days, tracks and songs you haven't reached yet. To see everything, turn off **Hide spoilers** on the [GO TO page](#p2) and **Hide song spoilers** on the [SOUND page](#p6). Locked cars stay hidden until you unlock them.
 
 <a id="s7"></a>
 
@@ -368,7 +378,7 @@ Upscaling renders the game at a lower resolution and scales it up to full size, 
 **DLSS**
 
 - For NVIDIA RTX cards
-- Requires a file from NVIDIA (see below)
+- Requires a file from NVIDIA (see [Add DLSS](#dlss))
 
 **XeSS**
 
@@ -380,6 +390,8 @@ Upscaling renders the game at a lower resolution and scales it up to full size, 
 - For recent cards from any manufacturer
 - Requires DirectX 12
 
+<a id="dlss"></a>
+
 ### Add DLSS
 
 The file from NVIDIA isn't included in the download.
@@ -389,12 +401,16 @@ The file from NVIDIA isn't included in the download.
 3. Copy the file to `BepInEx\plugins` in the game folder.
 4. In the game, set **GRAPHICS > Upscaling** to **DLSS**.
 
+<a id="dx12"></a>
+
 ### Switch to DirectX 12 (experimental)
 
 1. Set **GRAPHICS > DirectX version** to **DIRECTX 12**.
 2. Press **A** or **Enter** to restart the game.
 
 If the game doesn't start, try starting it again. It will switch back to DirectX 11 automatically. The **REFLEX** setting for Low latency currently only works with DirectX 11. With DirectX 12, the mod uses ON instead. If you add NVIDIA's own frame generation (below), Reflex is used too.
+
+<a id="framegen"></a>
 
 ### Frame generation (experimental)
 
@@ -470,7 +486,7 @@ Full screen or windowed.
 #### Upscaling
 
 **Upscaling** (OFF)  
-DLSS, XeSS or FSR. See section 8.
+DLSS, XeSS or FSR. See [section 8](#s8).
 
 **Upscaling quality** (QUALITY)  
 The resolution before upscaling. Lower is faster. DLAA uses full resolution and only smooths edges.
@@ -496,7 +512,7 @@ Uses different upscaling settings in different places. This adds three options: 
 The maximum frame rate. Going above your monitor's refresh rate has little benefit.
 
 **Frame generation** (OFF)  
-Experimental. See section 8.
+Experimental. See [Frame generation](#framegen).
 
 **Low latency** (OFF)  
 Reduces input lag. ON works with any card. REFLEX is for NVIDIA cards with DirectX 11.
@@ -573,7 +589,7 @@ Thin colored lines near the edges of the picture.
 #### Practice
 
 **Pick a track**  
-Choose a track, a car and opponents. See section 5.
+Choose a track, a car and opponents. See [Practice](#s5).
 
 **Proving grounds**  
 Walk and drive around freely in the Proving Grounds.
@@ -592,7 +608,7 @@ Press twice if you're in a race or in the story.
 #### Story
 
 **Story calendar**  
-See section 6.
+See [Story calendar](#calendar).
 
 **Hide spoilers** (ON)  
 Hides days, planets and tracks you haven't reached.
@@ -870,7 +886,7 @@ Plays all songs at the same volume.
 
 ### ONLINE
 
-See section 7. Some of these only appear while you're in a room.
+See [Playing online](#s7). Some of these only appear while you're in a room.
 
 #### Room
 
@@ -942,7 +958,7 @@ Changes the look of the mod menu:
 - **Reset the menu look**
 
 **Report a problem**  
-See section 10.
+See [Reporting a problem](#report).
 
 **Shortcuts**  
 Shows all your shortcuts. You can also assign keys to actions, such as opening a page, skipping a song, rewinding or marking a section. These three are assigned by default if the keys aren't already in use:
@@ -1008,7 +1024,7 @@ The size of the input display.
 ## 10. Troubleshooting
 
 **The game starts, but the mod doesn't**  
-Check the bottom right corner of the main menu. If it doesn't say XF MOD, the files are in the wrong place. See section 2.
+Check the bottom right corner of the main menu. If it doesn't say XF MOD, the files are in the wrong place. See [Installation](#s2).
 
 **The game doesn't start**  
 If you just switched to DirectX 12, try starting the game again. If that doesn't help, rename `winhttp.dll` in the game folder to `winhttp.off`. The game will then run without the mod.
@@ -1032,8 +1048,40 @@ Install the "Microsoft Visual C++ 2015-2022 Redistributable (x64)" from Microsof
 **Frame generation doesn't turn on**  
 It requires DirectX 12 and upscaling. It also pauses in menus and while loading.
 
+<a id="report"></a>
+
 **Reporting a problem**  
 Select **MOD > Report a problem**. The mod creates a text file and opens the folder it's in. Read through the file and describe what happened at the top, then attach it to a new issue at `https://github.com/BASTARD07/xf-mod/issues`. The file doesn't include names, folder paths, account numbers or IP addresses. Nothing is sent automatically.
+
+<a id="switching"></a>
+
+### How switching.txt works
+
+`switching.txt` is a temporary file that the mod creates in `BepInEx\Campaigns` while it switches campaigns or loads a save point.
+
+The game only supports one save, which is made up of three files. When you switch campaigns, the mod:
+
+1. Stores your current campaign in its own folder.
+2. Creates `switching.txt`, which notes the campaign you're switching from and the one you're switching to.
+3. Replaces the game's three files with the ones from the new campaign.
+4. Deletes `switching.txt`.
+
+Normally, the file is gone again almost immediately. It only stays if the switch was interrupted, for example by a crash or a power outage. The next time you start the game with the mod, the mod finds the file and finishes the switch.
+
+**Why it matters when you remove the mod**
+
+While `switching.txt` is still there, the game's save may contain files from two different campaigns.
+
+- **If you remove the mod now,** the game keeps using that mixed save. Your progress and your unlocks may not match.
+- **If you only delete `switching.txt`,** the mod can't tell that the switch wasn't finished and treats the mixed save as your real one.
+
+Your complete campaigns are still in `BepInEx\Campaigns`, so don't delete that folder.
+
+**What to do**
+
+Start the game once with the mod, wait for the main menu and close the game. `switching.txt` should now be gone, and you can continue with [Uninstalling](#uninstall) or [Manual removal](#manual-removal).
+
+The uninstaller checks for this file automatically. If it's there, nothing is removed.
 
 <a id="s11"></a>
 
@@ -1041,13 +1089,17 @@ Select **MOD > Report a problem**. The mod creates a text file and opens the fol
 
 ### Updating
 
-Close the game and back up your save (section 1). Then extract the new version into the game folder and replace the old files. Your campaigns, ghosts and settings are kept.
+Close the game and [back up your save](#s1). Then extract the new version into the game folder and replace the old files. Your campaigns, ghosts and settings are kept.
+
+<a id="disable"></a>
 
 ### Disabling the mod temporarily
 
 Close the game and rename `winhttp.dll` to `winhttp.off`. To turn the mod back on, close the game and change the name back.
 
 This also disables any other BepInEx mods. While the mod is off, the game uses the campaign you played last.
+
+<a id="uninstall"></a>
 
 ### Uninstalling
 
@@ -1067,12 +1119,14 @@ What happens to your files:
 
 Your graphics settings are kept too. High settings may run slower without the mod.
 
+<a id="manual-removal"></a>
+
 ### Manual removal
 
 Use these steps if the uninstaller doesn't work, or if you're on Linux.
 
-1. Close the game and back up your save (section 1).
-2. Check whether `BepInEx\Campaigns` contains a file called `switching.txt`. If it does, start the game once with the mod and close it again. This finishes an interrupted campaign switch.
+1. Close the game and [back up your save](#s1).
+2. Check whether `BepInEx\Campaigns` contains a file called `switching.txt`. If it does, start the game once with the mod and close it again. This finishes an interrupted campaign switch. See [How switching.txt works](#switching).
 3. To keep your campaigns, ghosts and settings, create a folder called `XF mod - my data` in the game folder. Then move these from the `BepInEx` folder into it. You may not have all of them:
    - `Campaigns`
    - `Ghosts`
@@ -1093,9 +1147,11 @@ Keep the `XF mod - my data` folder. If you reinstall the mod, it will find your 
 
 > **Don't delete anything else in `XF ExtremeFormula_Data`.** That folder contains the game and your save.
 
+<a id="remove-other-mods"></a>
+
 #### If you use other BepInEx mods
 
-In step 4, keep the `BepInEx` folder, `winhttp.dll`, `doorstop_config.ini` and `.doorstop_version`. Your other mods need them. Delete only `XF mod - licenses` and the files that start with `XF mod -`. Then delete these files from the `BepInEx` folder:
+In step 4 of [Manual removal](#manual-removal), keep the `BepInEx` folder, `winhttp.dll`, `doorstop_config.ini` and `.doorstop_version`. Your other mods need them. Delete only `XF mod - licenses` and the files that start with `XF mod -`. Then delete these files from the `BepInEx` folder:
 
 In `plugins`:
 

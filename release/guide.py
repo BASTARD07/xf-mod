@@ -11,7 +11,7 @@ def blocks(L):
     while i<len(L):
         l=L[i]
         if not l.strip(): i+=1; continue
-        m=re.match(r'^<a id="([sp]\d+)"></a>$',l)
+        m=re.match(r'^<a id="([a-z][a-z0-9-]*)"></a>$',l)
         if m: o.append('<a id="%s"></a>'%m.group(1)); i+=1; continue
         m=re.match(r'^(#{1,5}) (.*)$',l)
         if m: n=len(m.group(1)); o.append('<h%d>%s</h%d>'%(n,inline(m.group(2)),n)); i+=1; continue
