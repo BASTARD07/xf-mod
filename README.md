@@ -1,84 +1,73 @@
 > **Made with AI.** This mod was made completely with AI: the code, the texts and the guide. I have no personal coding experience whatsoever. Please keep that in mind when you decide whether to use it, and back up your save.
 
-# XF Mod (beta)
+# XF Mod (0.90.0 Beta)
 
-**An unofficial fan project for XF Extreme Formula by Feperd Games.** It changes how the game uses your PC, fixes options that did nothing, and adds practice tools, more save slots and online races with friends. You need the game itself. It is not made or supported by the developer.
+XF Mod is an unofficial mod for **XF Extreme Formula** by Feperd Games, adding practice, save, music, and experimental online tools alongside graphics changes and fixes for settings that did not work. You need the game itself; Feperd Games does not make, endorse, or support this mod.
 
-> ## Back up your save and settings first
-> This is a beta, tested on two computers only. **Before you install it**, copy all files ending in `.gs` from the folder `XF ExtremeFormula_Data` to a place **outside the game's folder**, for example your Documents. (Steam: right-click the game > Manage > Browse local files.)
->
-> The mod also makes its own copy in `Documents\XF mod save backups` before it does anything, and again after every update. If it cannot make one, it stays switched off. Please do not rely on that alone.
+> **Back up your save first.**
+> Tested on two computers only. Before installing, close the game and copy all `.gs` files from `XF ExtremeFormula_Data` to a place **outside** the game's folder (such as Documents). The mod also makes its own copy in `Documents\XF mod save backups` and stays off if it cannot; do not rely on that alone.
 
-**[Download](../../releases)** | **[Guide for players](docs/GUIDE.md)**
+[Download](../../releases) | [Player Guide](docs/GUIDE.md)
 
-![The mod's menu over the main menu of the game](docs/menu.jpg)
+![XF Mod menu shown over the game](docs/menu.jpg)
 
-## What you get
+## What It Does
 
-**Performance**
-- Removes the forced V-Sync, which on some PCs pulled the picture back while driving
-- XeSS upscaling on Intel Arc. DLSS on NVIDIA RTX, after adding NVIDIA's file yourself (explained in the download)
-- An FPS limit that works, less delay, less stutter
+- Removes forced V-Sync (which caused timing jumps on some PCs) and fixes the FPS limit, resolution list sizes that had no effect, and options that did nothing. Each fix can be turned off.
+- Adds a live graphics menu, presets, an option cost test, low latency (including NVIDIA Reflex on DirectX 11), modified lighting options, and Intel XeSS upscaling (on Intel Arc, and on other newer cards with DirectX 12; RTX users can add NVIDIA's file for DLSS).
+- Practice any track with any car, swap cars mid-run, rewind 30 seconds, loop sections, and race your ghosts. Practice and online play never change your story.
+- Keep multiple campaigns side by side, create manual save points, and use a story calendar (spoilers hidden by default).
+- Play game songs or your own files (`My Music`) with custom playlists, and assign keyboard or controller shortcuts.
+- Computer drivers stay as the game made them unless you choose the modified ones.
+- **Experimental:** Online races, cups, and practice for 1 to 4 Steam friends (invite or room code); DirectX 12, AMD FSR, and frame generation (off by default).
 
-**Options that do what they say**
-- A graphics menu with a live preview, which can also measure what each setting costs on your PC
-- Fixes for things that did not work, such as the FPS limit and the list of resolutions. Each one can be turned off
-- Computer drivers stay exactly as the game made them, unless you choose the modified ones
+## Requirements
 
-**New**
-- Practice on any track with any car: repeat sections, rewind, race your own ghost
-- Several campaigns side by side, and save points
-- A music player with playlists and your own songs
-- Shortcuts for every option, on keyboard and controller
+- Windows with **XF Extreme Formula** on Steam.
+- **Microsoft Visual C++ 2015-2022 Redistributable (x64)** if upscaling reports a missing Windows file.
+- Steam Deck and Linux are untested (the launch option is in [docs/GUIDE.md](docs/GUIDE.md)).
 
-**Experimental**
-- Online races and cups for 1 to 4 Steam friends, with a room code
-- DirectX 12, AMD FSR and frame generation
+## How to Install
 
-## Installing
-1. Get `XF-mod-0.90.0-beta.zip` from the [downloads](../../releases) and unpack it.
-2. Close the game and back up your save and settings, as described at the top.
-3. In Steam: right-click the game > Manage > Browse local files. Copy everything from the download into that folder.
-4. Start the game from Steam. **F1**, or both sticks pressed in, opens the menu.
+1. Close the game and back up all `.gs` files from `XF ExtremeFormula_Data` outside the game's folder.
+2. Download `XF-mod-0.90.0-beta.zip` from [Releases](../../releases) and unzip it.
+3. In Steam: right-click **XF Extreme Formula** > **Manage** > **Browse local files**.
+4. Copy the unzipped files next to `XF ExtremeFormula.exe` (merge folders if asked).
+5. Start the game from Steam. Press **F1** or press **both controller sticks in** to open the menu.
 
-To remove it, double-click `XF mod - UNINSTALL.cmd` in the game's folder. It deletes only files of this mod, each by its name. Your data is kept, and the game's own save is not touched.
+For NVIDIA DLSS setup or existing BepInEx 5 installs, see [docs/GUIDE.md](docs/GUIDE.md).
 
-## Problems?
-In the menu, MOD > Report a problem writes a text file without names or folders. Nothing is sent. Please add what happened and attach it to an [issue](../../issues).
+## How to Remove
 
-**Known:** everybody in a room needs the same version. After an update of the game the mod copies your save and pauses itself until there is a new version. AMD cards and Steam Deck have not been tested.
+Close the game and double-click `XF mod - UNINSTALL.cmd` in the game folder, then enter `Y`. It copies your `.gs` files first, leaves your active save untouched, moves mod data into `XF mod - my data`, and deletes only mod files by name.
+
+To disable temporarily, rename `winhttp.dll` to `winhttp.off`.
+
+## Known Limits
+
+- Tested on two computers only. AMD graphics cards, Steam Deck, and Linux have not been tested.
+- Online play is experimental: tested only with two devices in one home and simulated lag, not over long distances or with 3 or 4 real players. Everyone needs the same mod version; rewind is off in online practice.
+- DirectX 12, AMD FSR, and frame generation are experimental (FSR and frame generation require DirectX 12; NVIDIA Reflex is DirectX 11 only). Upscaling pauses in split screen.
+- After a game update, the mod backs up your save and pauses itself until there is a new mod version or you choose to use it anyway.
+
+## Reporting a Problem
+
+Open **MOD > Report a problem** in the menu. It writes a local text file in `XF mod reports` with names, paths, IDs, IP addresses, and emails removed. Review it, add what happened at the top, and attach it on [Issues](../../issues).
 
 ## Privacy
-The mod has no server, collects nothing and downloads nothing. Online play runs through Steam, and players do not see each other's internet address.
 
-## For developers
+The mod has no server of its own, collects no data, and downloads nothing. Online play uses Steam relay servers so players do not see each other's IP address. Room music shares only song numbers and timestamps; `My Music` files stay on your PC.
 
-> **Spoilers:** the source names tracks, cars and songs that only come up later in the game.
+## For Developers
 
-A [BepInEx 5](https://github.com/BepInEx/BepInEx) plugin for Unity 6000.0.31f1 (Mono), with a few small C++ helpers.
+> **Spoilers:** source files name tracks, cars, and songs from later in the game.
 
-- `bash build.sh "<game folder>/BepInEx/core"` builds the plugin against the installed game. It needs the .NET SDK; the paths at the top of the script may need changing. `RELEASE=1` leaves out the test commands.
-- `native/build*.cmd` build the helpers with Visual Studio 2022. They need the SDKs of NVIDIA (DLSS, Streamline, NVAPI), Intel (XeSS) and AMD (FidelityFX), which are not stored here.
-- `release/make.sh` puts the download together.
-- `StoryTold.cs` holds short summaries of the story days for the calendar. Here it is empty, because they give away the whole story. Without them the calendar shows the game's own notes.
+BepInEx 5 plugin for Unity 6000.0.31f1 (Mono) with C++ helpers.
 
-| Files | Part |
-|---|---|
-| `Release.cs` | check of the game version, copy of the save, problem report |
-| `XFPerfFix.cs`, `BugFixes.cs`, `GameFixes.cs` | start, settings, performance, fixes |
-| `Campaigns.cs`, `StoryDays.cs`, `StoryCalendar.cs` | campaigns, save points, calendar |
-| `ModMenu.cs`, `GraphicsPage.cs`, `MenuLook.cs`, `Search.cs`, `Shortcuts.cs` | the menu |
-| `Upscaler.cs`, `FrameGen.cs`, `LowLatency.cs`, `native/` | upscaling, frame generation, latency |
-| `Section.cs`, `Ghost.cs`, `LapTimes.cs`, `Rivals.cs`, `Roam.cs` | practice |
-| `Net*.cs`, `RoomCode.cs`, `LobbyCards.cs`, `Kestrel.cs` | online |
-| `Jukebox.cs`, `Playlists.cs`, `OwnMusic.cs` | music |
-
-Files ending in `Test.cs` are checks that run inside the game and are not part of the download.
-
-**Why the picture was pulled back on some PCs:** the game switches V-Sync on in every scene. With V-Sync on, Unity reported a wrong time for longer frames (measured: up to 59 ms off), so the world nearly stopped for one frame and jumped in the next. With V-Sync off the error stays below 2 ms.
+- **Building:** Run `build.sh` with the .NET SDK against `BepInEx/core` (edit paths at top if needed; `RELEASE=1` leaves out test commands), `native/build*.cmd` with Visual Studio 2022 for C++ helpers, and `release/make.sh` to package.
+- **Not stored here:** game files, NVIDIA (DLSS, Streamline, NVAPI), Intel (XeSS), and AMD (FidelityFX) SDKs, and NVIDIA runtime DLLs.
+- **`StoryTold.cs`:** Left empty because its story-day summaries spoil the whole story; without them, the calendar shows the game's own notes.
 
 ## License
 
-Open source under the [MIT License](LICENSE): you may use, change and share it, as long as the license text stays with it. It comes without any warranty.
-
-The license covers the mod's own code. It does not cover the game, its pictures and names, which belong to Feperd Games, or the parts made by others (BepInEx, Intel, AMD, NVIDIA and more), which keep their own licenses: see [release/licenses](release/licenses).
+This mod's own code uses the [MIT License](LICENSE), with no warranty. It does not cover **XF Extreme Formula** or its assets (Feperd Games), or third-party parts (BepInEx, Unity Doorstop, HarmonyX, Intel XeSS, AMD FSR, NVIDIA SDK code, OpenDyslexic); see [release/licenses](release/licenses).
