@@ -109,8 +109,6 @@ XF Mod is a BepInEx 5 plugin for Unity 6000.0.31f1 (Mono) with some C++ helper l
 - `native/build*.cmd` builds the C++ libraries (requires Visual Studio 2022)
 - `release/make.sh` creates the release package
 
-**Spoiler warning:** the source code contains the names of tracks, cars and songs from later in the game. The story summaries have been left out, so `StoryTold.cs` is empty here.
-
 ## License
 
 XF Mod's own code is released under the [MIT License](LICENSE), without any warranty. XF Extreme Formula and its assets belong to Feperd Games. Licenses for third-party components are in [release/licenses](release/licenses).
