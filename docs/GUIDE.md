@@ -59,7 +59,7 @@ Everything you need is in the download, including BepInEx, the mod loader. You d
 1. Download `XF-mod-0.90.0-beta.zip`. You don't need the "Source code" files on the download page.
 2. Close the game and back up your save (section 1).
 3. In Steam, right-click the game and select **Manage > Browse local files** to open the game folder.
-4. Extract the contents of the zip into the game folder, next to `XF ExtremeFormula.exe`. If Windows asks to merge folders, select **Yes**.
+4. Extract the contents of the zip into the game folder, next to `XF ExtremeFormula.exe`.
 5. Start the game from Steam. **XF MOD 0.90.0 BETA** should appear in the bottom right corner of the main menu.
 6. Press **F1**, or press **both sticks in**, to open the mod menu.
 
