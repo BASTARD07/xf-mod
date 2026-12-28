@@ -63,6 +63,16 @@ Close the game and make a fresh backup. In the game folder, double-click `XF mod
 
 The campaign you played last stays in the game. Your other campaigns, ghosts, save points and mod settings move to `XF mod - my data`. Keep that folder if you plan to delete the game.
 
+### Removing it by hand
+
+1. Close the game and make a fresh backup of your `.gs` files.
+2. In the game folder, make a new folder called `XF mod - my data`. Move these from the `BepInEx` folder into it, as far as they are there: `Campaigns`, `Ghosts`, `LapTimes`, `Sections`, `StoryDays`, and the file `local.xf.perffix.cfg` from `config`. They are your campaigns, laps and settings. If you install the mod again, it finds them there.
+3. Delete the folder `BepInEx` and the files `winhttp.dll`, `doorstop_config.ini` and `.doorstop_version`.
+4. Delete `xfup12.dll` in `XF ExtremeFormula_Data\Plugins\x86_64`.
+5. Delete `XF mod - licenses` and the files whose names start with `XF mod -`. Keep `XF mod - my data`.
+
+Don't delete anything else in `XF ExtremeFormula_Data`. That is the game itself, and your save is in there. If you use other BepInEx mods, keep the `BepInEx` folder and follow the [guide](docs/GUIDE.md#s11) instead.
+
 ## Report a problem
 
 Choose **MOD → Report a problem**. The mod creates a text file and opens the folder for you. Read it over, describe what happened at the top and attach it to a [new issue](../../issues).

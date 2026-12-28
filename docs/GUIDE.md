@@ -1039,7 +1039,7 @@ Close the game and make a fresh backup (section 1). Then copy the new version ov
 Close the game and rename `winhttp.dll` to `winhttp.off`. To turn the mod on again, close the game and change the name back. If you have other mods that use BepInEx, they are off then too. Without the mod you play the campaign you used last.
 
 **Remove**  
-Close the game and make a fresh backup. Then double-click `XF mod - UNINSTALL.cmd` in the game's folder, type `Y` and press Enter. This works on Windows only.
+Close the game and make a fresh backup. Then double-click `XF mod - UNINSTALL.cmd` in the game's folder, type `Y` and press Enter. This works on Windows only. For everything else, see "Remove it by hand" below.
 
 - It copies your save first. If that fails, it removes nothing.
 - It never changes the save in the game. The campaign you played last stays there.
@@ -1050,6 +1050,40 @@ Close the game and make a fresh backup. Then double-click `XF mod - UNINSTALL.cm
 > **Before you delete the whole game folder,** copy `XF mod - my data` somewhere else. Your other campaigns are only in there.
 
 Your graphics settings stay as well. High ones may run slower without the mod.
+
+### Remove it by hand
+
+You can do this if the uninstaller does not work for you, or on Linux.
+
+1. Close the game and make a fresh backup (section 1).
+2. Look into `BepInEx\Campaigns`. Is there a file called `switching.txt`? Then start the game once with the mod and close it again, so that it can finish changing the campaign.
+3. In the game's folder, make a new folder called `XF mod - my data`.
+4. Move these from the `BepInEx` folder into it. Some may not be there:
+   - `Campaigns`
+   - `Ghosts`
+   - `LapTimes`
+   - `Sections`
+   - `StoryDays`
+   - `local.xf.perffix.cfg`, from the folder `config`
+5. Delete the folder `BepInEx`.
+6. Delete these three files next to `XF ExtremeFormula.exe`:
+   - `winhttp.dll`
+   - `doorstop_config.ini`
+   - `.doorstop_version`
+7. Open `XF ExtremeFormula_Data\Plugins\x86_64` and delete `xfup12.dll`. Delete nothing else in there.
+8. Delete the folder `XF mod - licenses` and the files whose names start with `XF mod -`.
+
+Keep `XF mod - my data`. If you install the mod again, it finds your things there.
+
+> **Never delete `XF ExtremeFormula_Data`.** That is the game itself, and your save is in there.
+
+**Do you use other mods with BepInEx?** Then leave out steps 5 and 6, and delete only these:
+
+- In `BepInEx\plugins`: `XFPerfFix.dll`, `xfupscale.dll`, `xfstats.dll`, `xfmusic.dll`, `xflatency.dll`, `libxess.dll`, `libxess_dx11.dll`, `libxess_fg.dll`, `libxell.dll`, `amd_fidelityfx_loader_dx12.dll`, `amd_fidelityfx_upscaler_dx12.dll` and the two OpenDyslexic files in `fonts`
+- The NVIDIA files there too, if you added them: `nvngx_dlss.dll`, `nvngx_dlssg.dll` and the five that start with `sl.`
+- In `BepInEx\patchers`: `XFEarly.dll` and `xfframes.dll`
+- In `BepInEx\config`: `local.xf.gate.cfg`
+- In `BepInEx\cache`: the folder `cars`
 
 <a id="s12"></a>
 

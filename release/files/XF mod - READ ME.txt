@@ -56,6 +56,7 @@ It never changes the game's own save. It first copies the save, and keeps your c
 settings, in the folder "XF mod - my data". It deletes only files of this mod, each by its name, and leaves
 everything else where it is. It works only inside the game's folder, wherever that is.
 If you install the mod again later, it finds that folder by itself.
+How to remove the mod by hand is in "XF mod - GUIDE.html", section 11.
 
 Only want to play without the mod for a while? Rename "winhttp.dll" to "winhttp.off".
 
