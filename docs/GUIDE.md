@@ -380,7 +380,7 @@ NVIDIA's file is not part of the download.
 1. Set **GRAPHICS > DirectX version** to **DIRECTX 12**.
 2. Press **A** or **Enter** to restart the game.
 
-If the game does not start, start it once more. It then goes back to DirectX 11 by itself. NVIDIA Reflex works only with DirectX 11.
+If the game does not start, start it once more. It then goes back to DirectX 11 by itself. The **REFLEX** choice under Low latency works only with DirectX 11 so far. With DirectX 12 the mod uses ON instead. If you add NVIDIA's own frame generation (below), Reflex runs along with it.
 
 ### Frame generation (experimental)
 
@@ -1034,6 +1034,7 @@ Close the game and make a fresh backup. Then double-click `XF mod - UNINSTALL.cm
 - It copies your save first. If that fails, it removes nothing.
 - It never changes the save in the game. The campaign you played last stays there.
 - It deletes only files of this mod, each by its name.
+- Your problem reports stay in `XF mod reports`.
 - Your campaigns, save points, ghosts, sections and settings move to the folder `XF mod - my data` next to the game. If you install the mod again, it finds them there.
 
 > **Before you delete the whole game folder,** copy `XF mod - my data` somewhere else. Your other campaigns are only in there.

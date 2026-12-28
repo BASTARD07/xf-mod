@@ -17,7 +17,7 @@ public partial class XFPerfFix
     static void SetupDirectX(ConfigFile cfg)
     {
         DirectX = cfg.Bind("Look", "DirectXVersion", "", "Written by the mod: 11, 12, or empty to leave it to the way the game is started."); int at = rows.FindIndex(q => q.label == "Window mode");
-        rows.Insert(at + 1, new Row { page = 0, section = "SCREEN", label = "DirectX version", wholeNote = true, tag = Trial, origin = "Added by this mod.", defaultName = () => "DIRECTX 11", help = "How the game uses your graphics card. 12 can be much faster and is needed for Frame generation. NVIDIA Reflex only works with 11.",
+        rows.Insert(at + 1, new Row { page = 0, section = "SCREEN", label = "DirectX version", wholeNote = true, tag = Trial, origin = "Added by this mod.", defaultName = () => "DIRECTX 11", help = "How the game uses your graphics card. 12 can be much faster and is needed for Frame generation. The Reflex option only works with 11.",
             value = () => dxNames[Want12 ? 1 : 0] + (Want12 != Dx12 ? " (RESTART)" : ""), note = () => Want12 == Dx12 ? "Running now." : "Still running in " + DxNow + ". Press A or Enter to restart the game now.", change = d => PickDirectX(d > 0), list = () => dxNames, now = () => Want12 ? 1 : 0, pick = k => PickDirectX(k == 1), press = () => { if (Want12 == Dx12) return; Sure("DirectX version", () => I.StartCoroutine(I.RestartGame())); }, reset = () => PickDirectX(false) });
     }
     static void PickDirectX(bool to12)

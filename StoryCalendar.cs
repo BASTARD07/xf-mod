@@ -118,7 +118,8 @@ public partial class XFPerfFix
 
     IEnumerator CalendarTest()
     {
-        string data = Application.dataPath, save = Path.Combine(data, "Save.gs"), chal = Path.Combine(data, "ChalProgressSTORY.gs"), before = File.ReadAllText(save), beforeChal = File.ReadAllText(chal), fake = Path.Combine(DayFolder, "3000-02-05.gs");
+        if (!File.Exists(Path.Combine(Application.dataPath, "ChalProgressSTORY.gs"))) { OpenMenu(true); page = 3; OpenCalendar(); yield return new WaitForSecondsRealtime(0.5f); W("  CALENDARPAGE the story has not begun: opened=" + dayGrid + ", days to go back to " + keptDays.Count()); OpenMenu(false); yield break; }
+        string data = Application.dataPath, save = Path.Combine(data, "Save.gs"), chal = Path.Combine(data, "ChalProgressSTORY.gs"), before = File.ReadAllText(save), beforeChal = File.Exists(chal) ? File.ReadAllText(chal) : "", fake = Path.Combine(DayFolder, "3000-02-05.gs");
         page = 3; selected = rows.FindIndex(q => q.label == "Story calendar"); OpenMenu(true); OpenCalendar(); yield return new WaitForSecondsRealtime(0.3f); W("  CALENDARPAGE real day=" + realDay + " kept=" + string.Join(",", keptDays) + " days=" + monthDays.Sum()); ScreenCapture.CaptureScreenshot(Path.Combine(BepInEx.Paths.BepInExRootPath, "calendar.png")); yield return new WaitForSecondsRealtime(0.4f); OpenMenu(false);
         foreach (var t in new[] { new[] { 0, 1 }, new[] { 1, 3 }, new[] { 3, 1 } })   // the first day, a plain day, and the first of a month
         {

@@ -14,7 +14,7 @@ XF Mod is an unofficial mod for **XF Extreme Formula** by Feperd Games, adding p
 ## What It Does
 
 - Removes forced V-Sync (which caused timing jumps on some PCs) and fixes the FPS limit, resolution list sizes that had no effect, and options that did nothing. Each fix can be turned off.
-- Adds a live graphics menu, presets, an option cost test, low latency (including NVIDIA Reflex on DirectX 11), modified lighting options, and Intel XeSS upscaling (on Intel Arc, and on other newer cards with DirectX 12; RTX users can add NVIDIA's file for DLSS).
+- Adds a live graphics menu, presets, an option cost test, low latency (with NVIDIA Reflex in DirectX 11), modified lighting options, and Intel XeSS upscaling (on Intel Arc, and on other newer cards with DirectX 12; RTX users can add NVIDIA's file for DLSS).
 - Practice the tracks your story has reached with the cars you have unlocked, swap cars mid-run, rewind 30 seconds, loop sections, and race your ghosts. Practice and online play never change your story.
 - Keep multiple campaigns side by side, create manual save points, and use a story calendar (spoilers hidden by default).
 - Play game songs or your own files (`My Music`) with custom playlists, and assign keyboard or controller shortcuts.
@@ -48,7 +48,7 @@ To disable temporarily, rename `winhttp.dll` to `winhttp.off`.
 
 - Tested on two computers only. AMD graphics cards, Steam Deck, and Linux have not been tested.
 - Online play is experimental: tested only with two devices in one home and simulated lag, not over long distances or with 3 or 4 real players. Everyone needs the same mod version; rewind is off in online practice.
-- DirectX 12, AMD FSR, and frame generation are experimental (FSR and frame generation require DirectX 12; NVIDIA Reflex is DirectX 11 only). Upscaling pauses in split screen.
+- DirectX 12, AMD FSR, and frame generation are experimental (FSR and frame generation require DirectX 12; the mod's Reflex option works only in DirectX 11 so far). Upscaling pauses in split screen.
 - After a game update, the mod backs up your save and pauses itself until there is a new mod version or you choose to use it anyway.
 
 ## Reporting a Problem

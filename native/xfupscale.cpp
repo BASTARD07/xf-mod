@@ -36,7 +36,10 @@ static void Say(int state, const char* what, unsigned code = 1) {
     char b[256]; snprintf(b, sizeof b, "%s (0x%08X) frames=%u", what, code, g_frames);
     std::lock_guard<std::mutex> l(g_lock); g_state = state; g_status = b;
 }
+// Without an NVIDIA card nothing of DLSS is touched: a file of another program can be registered in its place, and starting that one ended in a crash.
+static bool Nvidia(ID3D11Device* d) { ComPtr<IDXGIDevice> x; ComPtr<IDXGIAdapter> a; DXGI_ADAPTER_DESC k{}; return SUCCEEDED(d->QueryInterface(IID_PPV_ARGS(&x))) && SUCCEEDED(x->GetAdapter(&a)) && SUCCEEDED(a->GetDesc(&k)) && k.VendorId == 0x10DE; }
 static bool Start(ID3D11Device* device) {
+    if (!Nvidia(device)) { Say(-1, "DLSS needs an NVIDIA graphics card"); return false; }
     if (g_params) return true;
     static const wchar_t* paths[1]; paths[0] = g_folder.c_str();
     NVSDK_NGX_FeatureCommonInfo info{}; info.PathListInfo.Path = const_cast<wchar_t const**>(paths); info.PathListInfo.Length = 1;

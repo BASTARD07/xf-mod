@@ -561,6 +561,9 @@ public partial class XFPerfFix : BaseUnityPlugin
                 if (a[0] == "counttest") { yield return CountTest(); continue; }
                 if (a[0] == "fighttest") { yield return FightTest(); continue; }
                 if (a[0] == "cupstest") { yield return CupsTest(); continue; }
+                if (a[0] == "sidetest") { yield return SideTest(); continue; }
+                if (a[0] == "fewtest") { yield return FewTest(); continue; }
+                if (a[0] == "alltest") { yield return AllTest(v); continue; }
                 if (a[0] == "unlocktest") { yield return UnlockTest(); continue; }
                 if (a[0] == "backuptest") { XFGate.BackupTest(q => W("  BACKUP " + q)); continue; }
                 if (a[0] == "netfix") { yield return NetFixTest(); continue; }

@@ -80,8 +80,10 @@ static void Pass(ID3D12Device* d, ID3D12GraphicsCommandList* c, ID3D12PipelineSt
 
 // ---------------------------------------------------------------- NVIDIA DLSS
 static NVSDK_NGX_Parameter* g_params; static NVSDK_NGX_Handle* g_feature; static Frame g_made{};
+// Without an NVIDIA card nothing of DLSS is touched: a file of another program can be registered in its place, and starting that one ended in a crash.
+static bool Nvidia(ID3D12Device* d) { ComPtr<IDXGIFactory4> f; ComPtr<IDXGIAdapter1> a; DXGI_ADAPTER_DESC1 k{}; return SUCCEEDED(CreateDXGIFactory1(IID_PPV_ARGS(&f))) && SUCCEEDED(f->EnumAdapterByLuid(d->GetAdapterLuid(), IID_PPV_ARGS(&a))) && SUCCEEDED(a->GetDesc1(&k)) && k.VendorId == 0x10DE; }
 static bool Start(ID3D12Device* device) {
-    if (g_params) return true; static const wchar_t* paths[1]; paths[0] = g_folder.c_str(); NVSDK_NGX_FeatureCommonInfo info{}; info.PathListInfo.Path = const_cast<wchar_t const**>(paths); info.PathListInfo.Length = 1;
+    if (!Nvidia(device)) { Say(-1, "DLSS needs an NVIDIA graphics card"); return false; } if (g_params) return true; static const wchar_t* paths[1]; paths[0] = g_folder.c_str(); NVSDK_NGX_FeatureCommonInfo info{}; info.PathListInfo.Path = const_cast<wchar_t const**>(paths); info.PathListInfo.Length = 1;
     auto r = NVSDK_NGX_D3D12_Init_with_ProjectID("5e1b7c52-6a0f-4c0e-9a7d-3f2f0d6b8c11", NVSDK_NGX_ENGINE_TYPE_CUSTOM, "1.0", g_logs.c_str(), device, &info); if (NVSDK_NGX_FAILED(r)) { Say(-1, "DLSS start failed", r); return false; }
     r = NVSDK_NGX_D3D12_GetCapabilityParameters(&g_params); if (NVSDK_NGX_FAILED(r) || !g_params) { g_params = nullptr; Say(-1, "DLSS capabilities failed", r); return false; }
     int available = 0, why = 0; g_params->Get(NVSDK_NGX_Parameter_SuperSampling_Available, &available); g_params->Get(NVSDK_NGX_Parameter_SuperSampling_FeatureInitResult, &why); if (!available) { NVSDK_NGX_D3D12_DestroyParameters(g_params); g_params = nullptr;   /* asked again next time, instead of taken for a yes */ Say(-1, "DLSS not available on this graphics card or driver", (unsigned)why); return false; } return true;

@@ -74,6 +74,7 @@ if exist "BepInEx\" echo The folder "BepInEx" still holds files that do not come
 echo.
 echo Done. The game now runs without the mod.
 echo Your data is in "XF mod - my data". Delete that folder only if you will never want it back.
+if exist "XF mod reports\" echo Your problem reports are still in "XF mod reports".
 if /I not "%~1"=="/yes" pause
 (goto) 2>nul & del "%~f0"
 :older
