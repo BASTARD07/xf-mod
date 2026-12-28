@@ -1,93 +1,90 @@
-MADE WITH AI: this mod was made completely with AI, the code, the texts and the guide. I have no personal coding
-experience whatsoever. Please keep that in mind, and back up your save.
+MADE WITH AI: This mod was made completely with AI: the code, the texts and the guide. I have no personal coding
+experience whatsoever. Please keep that in mind when you decide whether to use it, and back up your save.
 
 
-XF MOD (BETA), FOR XF EXTREME FORMULA
-=====================================
-
-An unofficial fan project. It is not made or supported by Feperd Games. You need the game itself.
-This is a beta: it has been tested on two computers only. Please expect faults.
-
-
-!!! BEFORE YOU START: BACK UP YOUR SAVE AND SETTINGS !!!
---------------------------------------------------------
-Do this before you copy anything into the game's folder.
-1. Close the game. In Steam: right-click XF Extreme Formula > Manage > Browse local files.
-2. Open the folder "XF ExtremeFormula_Data". Your progress, records and settings are the files that end in .gs
-   (Save, ChalProgress, ChalProgressSTORY, Records, Settings, GraphicSettings).
-3. Copy them to a place OUTSIDE the game's folder, for example a new folder in your Documents or a USB stick.
-To go back at any time: close the game and copy these files into "XF ExtremeFormula_Data" again.
-
-As a second safety net the mod makes its own copy before it does anything else: the first time it starts, and
-again after every update of the game or the mod. You find it in your Documents, in "XF mod save backups".
-If no copy can be made, the mod stays switched off. It never deletes these copies.
+XF MOD 0.90.0 BETA
+==================
+An unofficial mod for XF Extreme Formula. It isn't made or supported by Feperd Games. You need to own the game.
+This beta has only been tested on two PCs. Expect bugs.
 
 
-INSTALL
--------
-Everything you need is in this download, also BepInEx, the free program that loads the mod.
-You do not have to install anything else.
+BACK UP YOUR SAVE FIRST
+-----------------------
+Do this before you install the mod.
 
 1. Close the game.
-2. Copy everything from this download into the game's folder, next to "XF ExtremeFormula.exe".
-   Windows may ask whether to join folders: yes.
-3. Start the game from Steam. The main menu says "XF MOD 0.90.0 BETA" at the bottom right.
-   If it does not, "winhttp.dll" and the folder "BepInEx" are not right next to "XF ExtremeFormula.exe".
-4. F1, or both sticks pressed in, opens the mod's menu.
+2. In Steam, right-click XF Extreme Formula and select Manage > Browse local files. This opens the game folder.
+3. Open the "XF ExtremeFormula_Data" folder.
+4. Copy all the .gs files to a folder OUTSIDE the game folder, such as Documents or a USB drive.
 
-Only if you already have other mods for this game that use BepInEx 5: you can keep your BepInEx. Then copy only the
-folders "BepInEx\plugins", "BepInEx\patchers" and "XF ExtremeFormula_Data", and "XF mod - UNINSTALL.cmd".
+These files contain your progress, records and settings. To restore them, close the game and copy them back.
 
-Everything the mod can do is explained in "XF mod - GUIDE.html" (double-click it).
-If you have an NVIDIA RTX card and want DLSS, read "XF mod - ADD DLSS.txt".
-On a Steam Deck or with Linux, add this to the game's start options in Steam (not tested):
-    WINEDLLOVERRIDES="winhttp=n,b" %command%
+The mod also makes its own backups in Documents, in the "XF mod save backups" folder: the first time it runs, and
+after every update of the game or the mod. If it can't make a backup, it stays off. Don't rely on these alone.
 
 
-UPDATE
-------
-Copy the new version over the old one. Your campaigns, ghosts, lap times and settings stay.
-
-
-REMOVE
-------
-Close the game and double-click "XF mod - UNINSTALL.cmd" in the game's folder.
-It never changes the game's own save. It first copies the save, and keeps your campaigns, ghosts, lap times and
-settings, in the folder "XF mod - my data". It deletes only files of this mod, each by its name, and leaves
-everything else where it is. It works only inside the game's folder, wherever that is.
-If you install the mod again later, it finds that folder by itself.
-How to remove the mod by hand is in "XF mod - GUIDE.html", section 11.
-
-To play without the mod for a while, rename "winhttp.dll" to "winhttp.off".
-
-
-WHAT IS EXPERIMENTAL
---------------------
-- Online racing: tested with two devices in one home, not yet over long distances or with 3 or 4 players.
-- DirectX 12, FSR and frame generation: off unless you turn them on. Never tried on an AMD card.
-Everybody in an online room needs the same version of the mod.
-
-
-WHEN SOMETHING GOES WRONG
--------------------------
-- In the menu: MOD > Report a problem. It writes a text file into "XF mod reports" in the game's folder.
-  Names, folders and account numbers are left out. Nothing is sent: look through it, add what happened,
-  and send it yourself if you want to.
-- After an update of the game the mod pauses itself and says so in the main menu. It also copies your save first
-  (see above), because the game itself can delete a save from an older version.
-- If the game does not reach the main menu three times in a row, the mod stays out of the way for one start.
-- Upscaling says a part of Windows is missing: install "Microsoft Visual C++ 2015-2022 Redistributable (x64)"
-  from Microsoft and restart the game.
-- If the game does not start: rename "winhttp.dll" to "winhttp.off". Then it runs without the mod.
-
-
-GOOD TO KNOW
+INSTALLATION
 ------------
-- Practice and online races never change your story.
-- The first time you open the car list, the mod takes pictures of all cars from your own game. That takes about 10 seconds.
-- Online play runs through Steam. The mod has no server of its own, collects nothing and downloads nothing.
-- The story calendar and the track list hide what you have not reached yet ("Hide spoilers").
+Everything you need is included, even BepInEx, the mod loader. You don't need to install it separately.
 
-This mod is open source under the MIT License: you may use, change and share it, as long as the license text stays
-with it. It comes without any warranty. Source code: https://github.com/BASTARD07/xf-mod
-The licenses of the parts made by others are in "XF mod - licenses".
+1. Close the game.
+2. Copy everything from this download into the game folder, next to "XF ExtremeFormula.exe".
+   If Windows asks to merge folders, select Yes.
+3. Start the game from Steam. "XF MOD 0.90.0 BETA" should appear in the bottom right corner of the main menu.
+4. Press F1, or press both controller sticks in, to open the mod menu.
+
+If the version number doesn't appear, make sure "winhttp.dll" and the "BepInEx" folder are directly in the game
+folder, not inside another folder.
+
+For everything else, open "XF mod - GUIDE.html". It explains every option, and also covers Steam Deck, Linux and
+using other BepInEx mods. To set up DLSS on an NVIDIA RTX card, see "XF mod - ADD DLSS.txt".
+
+
+UPDATING
+--------
+Close the game and copy the new version over the old one. Your campaigns, ghosts, lap times and settings are kept.
+
+
+UNINSTALLING
+------------
+1. Close the game and back up your save.
+2. In the game folder, double-click "XF mod - UNINSTALL.cmd".
+3. Type Y and press Enter.
+
+The campaign you played last stays in the game. Your other campaigns, ghosts and settings are moved to the "XF mod - my data" folder.
+If you reinstall the mod, it will find them there. Only this mod's files are deleted.
+
+For manual removal, see section 11 of the guide.
+
+To disable the mod temporarily, rename "winhttp.dll" to "winhttp.off".
+
+
+KNOWN ISSUES
+------------
+- Online play is experimental. It has only been tested with two PCs on the same home network.
+  All players need the same version of the mod.
+- DirectX 12, FSR and frame generation are experimental and off by default.
+- AMD graphics cards, Steam Deck and Linux have not been tested.
+
+
+TROUBLESHOOTING
+---------------
+- The game doesn't start: rename "winhttp.dll" to "winhttp.off". The game will then run without the mod.
+- The mod is paused after a game update: your save has been backed up. Check for a new version of the mod.
+- A message says that a part of Windows is missing: install the "Microsoft Visual C++ 2015-2022 Redistributable (x64)"
+  from Microsoft and restart the game.
+- Anything else: in the mod menu, select MOD > Report a problem. This creates a text file in the "XF mod reports"
+  folder. Read through the file, describe what happened at the top and attach it to a new issue at
+  https://github.com/BASTARD07/xf-mod/issues
+  The file doesn't include names, folder paths or account numbers. Nothing is sent automatically.
+
+
+PRIVACY
+-------
+The mod doesn't collect any data or download anything. Online play goes through Steam.
+
+
+LICENSE
+-------
+Open source under the MIT License, without any warranty. Source code: https://github.com/BASTARD07/xf-mod
+Licenses for third-party components are in the "XF mod - licenses" folder.

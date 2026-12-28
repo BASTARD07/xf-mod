@@ -2,91 +2,115 @@
 
 # XF Mod
 
-An unofficial mod for **XF Extreme Formula** by Feperd Games.
+An unofficial mod for **XF Extreme Formula** by Feperd Games. It adds online racing with friends, practice tools, multiple campaigns, a music player and more graphics options.
 
-- **Online races with friends.** Race, drive cups or practice together with Steam friends. Online play is experimental.
-- **Practice tools.** Turn back time, repeat a section of a track, and race the ghost of your best lap.
-- **Several campaigns side by side.** Start the story again and keep your old save.
-- **Your own music.** Make playlists from the game's songs and your own files, and choose what plays on the final lap.
-
-Practice and online races leave your story alone. Computer drivers stay as the game made them unless you choose the modified ones.
-
-There are quieter changes too. The FPS limit now works, and so do some graphics settings that did nothing. New graphics options can help if the game runs slowly on your PC. And the mod keeps a spare copy of your save in case the game crashes while saving.
-
-[Download XF Mod](../../releases) · [Player's guide](docs/GUIDE.md)
+[Download](../../releases) · [Player's Guide](docs/GUIDE.md) · [Report a problem](../../issues)
 
 ![The XF Mod menu open in XF Extreme Formula](docs/menu.jpg)
 
-## What you need
+## Features
 
-- Windows and a copy of **XF Extreme Formula** on Steam.
-- **BepInEx 5** to load the mod. It's included in the download. You don't need to install it yourself.
+- **Online multiplayer:** race, play cups or practice with Steam friends, up to 4 players (experimental)
+- **Practice tools:** rewind, repeat sections of a track, and race the ghost of your best lap
+- **Multiple campaigns:** start a new campaign without losing your current save
+- **Music player:** make playlists from the game's songs and your own music, and choose what plays on the final lap
+- **Graphics options:** DLSS, XeSS, FSR and a working FPS limit. Some graphics settings that had no effect now work.
+- **Save protection:** automatic backups, plus a spare copy in case the game crashes while saving
 
-Feperd Games did not make or endorse this mod and does not provide support for it.
+Practice and online races don't affect your story. Computer drivers work the way they do in the original game unless you choose a modified driving style.
 
-## Back up your save first
+The [Player's Guide](docs/GUIDE.md) explains every option.
 
-> **Before you install anything, make your own copy of your save.**
+## Requirements
+
+- The Steam version of **XF Extreme Formula** on a Windows PC
+- **BepInEx 5**, the mod loader. It's included in the download, so you don't need to install it separately.
+
+## Back up your save
+
+> **Do this before you install the mod.**
 >
 > 1. Close the game.
-> 2. In your Steam library, right-click **XF Extreme Formula**. Choose **Manage**, then **Browse local files**.
-> 3. Open `XF ExtremeFormula_Data`.
-> 4. Copy **all the `.gs` files** to a folder **outside the game's folder**, somewhere like Documents.
+> 2. In Steam, right-click **XF Extreme Formula** and select **Manage > Browse local files**. This opens the game folder.
+> 3. Open the `XF ExtremeFormula_Data` folder.
+> 4. Copy all the `.gs` files to a folder **outside the game folder**, such as Documents.
 >
-> These files hold your progress, records and settings. The mod makes its own backup too, but please don't rely on that alone.
+> These files contain your progress, records and settings. The mod also makes its own backup, but don't rely on that alone.
 
-## Install XF Mod
+## Installation
 
-1. Go to [Releases](../../releases) and download **`XF-mod-0.90.0-beta.zip`**. Skip the files called “Source code”.
-2. Right-click the downloaded ZIP file and choose **Extract All**.
-3. Go back to the game folder you opened through Steam. If you're still inside `XF ExtremeFormula_Data`, go up one folder.
-4. Copy everything **inside** the extracted folder into the game folder. If Windows asks to merge folders, choose **Yes**.
-5. Start the game from Steam. Look for **XF MOD 0.90.0 BETA** at the bottom right of the main menu.
-6. Press **F1** or push **both controller sticks in** to open the mod menu.
+1. Download `XF-mod-0.90.0-beta.zip` from [Releases](../../releases). You don't need the "Source code" files.
+2. Extract the contents of the zip into the game folder, next to `XF ExtremeFormula.exe`. If Windows asks to merge folders, select **Yes**.
+3. Start the game from Steam. **XF MOD 0.90.0 BETA** should appear in the bottom right corner of the main menu.
+4. Press **F1**, or press both controller sticks in, to open the mod menu.
 
-**If you can't see the version number,** check that `winhttp.dll` and the `BepInEx` folder sit right next to `XF ExtremeFormula.exe`. It's easy to put them one folder too deep.
+**If the version number doesn't appear,** make sure `winhttp.dll` and the `BepInEx` folder are directly in the game folder, not inside another folder.
 
-The [guide](docs/GUIDE.md#s2) also covers adding NVIDIA DLSS and installing next to other mods.
+See the Player's Guide for [DLSS setup](docs/GUIDE.md#s8) and [using other BepInEx mods](docs/GUIDE.md#s2).
 
-## Known limits
+## Uninstalling
 
-This beta has been tested on just two computers.
+1. Close the game and back up your save.
+2. In the game folder, double-click `XF mod - UNINSTALL.cmd`.
+3. Type `Y` and press Enter.
 
-- AMD graphics cards, Steam Deck and Linux are untested.
-- Online racing is experimental. Testing took place in one home. Long distances and races with 3 or 4 players are untested. Everyone needs the same mod version.
-- DirectX 12, AMD FSR and frame generation are experimental.
+The campaign you played last stays in the game. Your other campaigns, save points, ghosts and mod settings are moved to a folder called `XF mod - my data`. If you reinstall the mod, it will find them there. If you plan to delete the whole game folder, copy `XF mod - my data` somewhere else first.
+
+### Manual removal
+
+If you use other BepInEx mods, follow the steps in the [Player's Guide](docs/GUIDE.md#s11) instead. The steps below would remove those mods too.
+
+1. Close the game and back up your save.
+2. If there is a file called `switching.txt` in `BepInEx\Campaigns`, start the game once with the mod and close it again. This finishes an interrupted campaign switch.
+3. To keep your campaigns, ghosts and mod settings, create a folder called `XF mod - my data` in the game folder. Then move these from the `BepInEx` folder into it. You may not have all of them:
+   - `Campaigns`
+   - `Ghosts`
+   - `LapTimes`
+   - `Sections`
+   - `StoryDays`
+   - `config\local.xf.perffix.cfg`
+4. Delete these from the game folder:
+   - `BepInEx` (folder)
+   - `XF mod - licenses` (folder)
+   - `winhttp.dll`
+   - `doorstop_config.ini`
+   - `.doorstop_version`
+   - all files that start with `XF mod -`
+5. Open `XF ExtremeFormula_Data\Plugins\x86_64` and delete `xfup12.dll`.
+
+**Don't delete anything else in `XF ExtremeFormula_Data`.** That folder contains the game and your save.
+
+## Known issues
+
+- This beta has only been tested on two PCs.
+- AMD graphics cards, Steam Deck and Linux have not been tested.
+- Online play has only been tested with two PCs on the same home network. Longer distances and races with 3 or 4 players have not been tested.
+- All players in an online room need the same version of the mod.
+- DirectX 12, FSR and frame generation are experimental.
 - After a game update, the mod backs up your save and pauses itself. Check [Releases](../../releases) for a new version.
 
-## Remove XF Mod
+## Reporting a problem
 
-Close the game and make a fresh backup. In the game folder, double-click `XF mod - UNINSTALL.cmd`, type `Y` and press Enter.
+1. In the mod menu, select **MOD > Report a problem**. This creates a text file and opens the folder it's in.
+2. Read through the file and describe what happened at the top.
+3. Attach the file to a [new issue](../../issues).
 
-The campaign you played last stays in the game. Your other campaigns, ghosts, save points and mod settings move to `XF mod - my data`. Keep that folder if you plan to delete the game.
-
-### Removing it by hand
-
-1. Close the game and make a fresh backup of your `.gs` files.
-2. In the game folder, make a new folder called `XF mod - my data`. Move these from the `BepInEx` folder into it, as far as they are there: `Campaigns`, `Ghosts`, `LapTimes`, `Sections`, `StoryDays`, and the file `local.xf.perffix.cfg` from `config`. They are your campaigns, laps and settings. If you install the mod again, it finds them there.
-3. Delete the folder `BepInEx` and the files `winhttp.dll`, `doorstop_config.ini` and `.doorstop_version`.
-4. Delete `xfup12.dll` in `XF ExtremeFormula_Data\Plugins\x86_64`.
-5. Delete `XF mod - licenses` and the files whose names start with `XF mod -`. Keep `XF mod - my data`.
-
-Don't delete anything else in `XF ExtremeFormula_Data`. That is the game itself, and your save is in there. If you use other BepInEx mods, keep the `BepInEx` folder and follow the [guide](docs/GUIDE.md#s11) instead.
-
-## Report a problem
-
-Choose **MOD → Report a problem**. The mod creates a text file and opens the folder for you. Read it over, describe what happened at the top and attach it to a [new issue](../../issues).
+Please don't report problems with the mod to Feperd Games. They didn't make it and don't support it.
 
 ## Privacy
 
-Nothing gets sent automatically. The mod collects no data, downloads nothing and has no server of its own. Online races use Steam's relay servers, which keep your IP address private from other players. Your music files stay on your computer.
+The mod doesn't collect any data or download anything, and it has no server of its own. Online races use Steam's relay servers, so other players can't see your IP address. Your music files are never shared.
 
-## For developers
+## Building from source
 
-Careful, the source names tracks, cars and songs from later in the game. `StoryTold.cs` is empty here, because its summaries give away the story.
+XF Mod is a BepInEx 5 plugin for Unity 6000.0.31f1 (Mono) with some C++ helper libraries.
 
-XF Mod is a BepInEx 5 plugin for Unity 6000.0.31f1 (Mono), with C++ helpers. Build with `build.sh` and the .NET SDK. Use `native/build*.cmd` with Visual Studio 2022 for the helpers and `release/make.sh` to package the mod.
+- `build.sh` builds the plugin (requires the .NET SDK)
+- `native/build*.cmd` builds the C++ libraries (requires Visual Studio 2022)
+- `release/make.sh` creates the release package
+
+**Spoiler warning:** the source code contains the names of tracks, cars and songs from later in the game. The story summaries have been left out, so `StoryTold.cs` is empty here.
 
 ## License
 
-XF Mod's own code is available under the [MIT License](LICENSE), without warranty. The game and its assets belong to Feperd Games. See [release/licenses](release/licenses) for the licenses of the parts made by others.
+XF Mod's own code is released under the [MIT License](LICENSE), without any warranty. XF Extreme Formula and its assets belong to Feperd Games. Licenses for third-party components are in [release/licenses](release/licenses).
