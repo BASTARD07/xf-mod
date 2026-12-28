@@ -1,0 +1,19 @@
+DLSS FOR NVIDIA RTX CARDS
+=========================
+
+NVIDIA's files are not part of this download. You can get them from NVIDIA yourself. Without them everything else works.
+
+DLSS (upscaling)
+1. Open NVIDIA's page:  https://github.com/NVIDIA/DLSS
+2. Go to the folder  lib > Windows_x86_64 > rel  and download  nvngx_dlss.dll
+3. Put that file into  BepInEx\plugins  in the game's folder.
+4. In the game: GRAPHICS > Upscaling > DLSS
+
+DLSS frame generation (RTX 40 and 50, experimental)
+1. Open NVIDIA's page:  https://github.com/NVIDIA-RTX/Streamline/releases
+   The mod was made with version 2.14.16. Download  streamline-sdk-v2.14.16.zip
+2. From its folder  bin\x64  (not "development") copy these six files into  BepInEx\plugins :
+      sl.interposer.dll   sl.common.dll   sl.dlss_g.dll
+      sl.reflex.dll       sl.pcl.dll      nvngx_dlssg.dll
+3. In the game: GRAPHICS > DirectX version > DIRECTX 12, restart, then turn on Upscaling and Frame generation.
+Without these six files, frame generation uses Intel's version, which also works on NVIDIA cards (2X only).

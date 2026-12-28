@@ -1,0 +1,82 @@
+XF MOD (BETA), FOR XF EXTREME FORMULA
+=====================================
+
+An unofficial fan project. It is not made or supported by Feperd Games. You need the game itself.
+This is a beta: it has been tested on two computers only. Please expect faults.
+
+
+!!! BEFORE YOU START: BACK UP YOUR SAVE AND SETTINGS !!!
+--------------------------------------------------------
+Do this before you copy anything into the game's folder.
+1. Close the game. In Steam: right-click XF Extreme Formula > Manage > Browse local files.
+2. Open the folder "XF ExtremeFormula_Data". Your progress, records and settings are the files that end in .gs
+   (Save, ChalProgress, ChalProgressSTORY, Records, Settings, GraphicSettings).
+3. Copy them to a place OUTSIDE the game's folder, for example a new folder in your Documents or a USB stick.
+To go back at any time: close the game and copy these files into "XF ExtremeFormula_Data" again.
+
+As a second safety net the mod makes its own copy before it does anything else: the first time it starts, and
+again after every update of the game or the mod. You find it in your Documents, in "XF mod save backups".
+If no copy can be made, the mod stays switched off. It never deletes these copies.
+
+
+INSTALL
+-------
+1. Close the game.
+2. Copy everything from this download into the game's folder, next to "XF ExtremeFormula.exe".
+   Windows may ask whether to join folders: yes.
+3. Start the game from Steam. F1, or both sticks pressed in, opens the mod's menu.
+
+You already use BepInEx 5 for this game? Then copy only the folders "BepInEx\plugins", "BepInEx\patchers" and
+"XF ExtremeFormula_Data" from this download.
+
+Everything the mod can do is explained in "XF mod - GUIDE.html" (double-click it).
+If you have an NVIDIA RTX card and want DLSS, read "XF mod - ADD DLSS.txt".
+On a Steam Deck or with Linux, add this to the game's start options in Steam (not tested):
+    WINEDLLOVERRIDES="winhttp=n,b" %command%
+
+
+UPDATE
+------
+Copy the new version over the old one. Your campaigns, ghosts, lap times and settings stay.
+
+
+REMOVE
+------
+Close the game and double-click "XF mod - UNINSTALL.cmd" in the game's folder.
+It never changes the game's own save. It first copies the save, and keeps your campaigns, ghosts, lap times and
+settings, in the folder "XF mod - my data". It deletes only files of this mod, each by its name, and leaves
+everything else where it is. It works only inside the game's folder, wherever that is.
+If you install the mod again later, it finds that folder by itself.
+
+Only want to play without the mod for a while? Rename "winhttp.dll" to "winhttp.off".
+
+
+WHAT IS EXPERIMENTAL
+--------------------
+- Online racing: tested with two devices in one home, not yet over long distances or with 3 or 4 players.
+- DirectX 12, FSR and frame generation: off unless you turn them on. Never tried on an AMD card.
+Everybody in an online room needs the same version of the mod.
+
+
+WHEN SOMETHING GOES WRONG
+-------------------------
+- In the menu: MOD > Report a problem. It writes a text file into "XF mod reports" in the game's folder.
+  Names, folders and account numbers are left out. Nothing is sent: look through it, add what happened,
+  and send it yourself if you want to.
+- After an update of the game the mod pauses itself and says so in the main menu. It also copies your save first
+  (see above), because the game itself can delete a save from an older version.
+- If the game does not reach the main menu three times in a row, the mod stays out of the way for one start.
+- Upscaling says a part of Windows is missing: install "Microsoft Visual C++ 2015-2022 Redistributable (x64)"
+  from Microsoft and restart the game.
+- If the game does not start: rename "winhttp.dll" to "winhttp.off". Then it runs without the mod.
+
+
+GOOD TO KNOW
+------------
+- Practice and online races never change your story.
+- The first time you open the car list, the mod takes pictures of all cars from your own game. That takes about 10 seconds.
+- Online play runs through Steam. The mod has no server of its own, collects nothing and downloads nothing.
+- The story calendar and the track list hide what you have not reached yet ("Hide spoilers").
+
+You may use this mod for free. Please do not sell it or upload it somewhere else.
+The licenses of the parts made by others are in "XF mod - licenses".

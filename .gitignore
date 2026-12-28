@@ -1,0 +1,20 @@
+# built files: made by build.sh and native/build*.cmd
+*.dll
+*.obj
+*.lib
+*.exp
+*.pdb
+# play logs and one-off test lists
+*.log
+/*_test.txt
+/dlss-before-after.png
+*.url
+# other companies' files are fetched, not stored here
+/native/xess/
+nvngx_*
+# never game files or saves
+*.gs
+*.unity3d
+*.assets
+/release/XF-mod-*
+/release/*.dll

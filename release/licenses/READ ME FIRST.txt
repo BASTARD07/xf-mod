@@ -1,0 +1,18 @@
+Parts of this mod that were made by others, and where to find them:
+
+BepInEx 5.4.23.5 (core)              LGPL 2.1, source: https://github.com/BepInEx/BepInEx
+Unity Doorstop 4.5.0 (winhttp.dll)   LGPL 2.1, source: https://github.com/NeighTools/UnityDoorstop
+HarmonyX and Harmony                 MIT, Copyright (c) 2017 Andreas Pardeike, (c) BepInEx, https://github.com/BepInEx/HarmonyX
+Mono.Cecil                           MIT, Copyright (c) 2008 - 2018 Jb Evain, https://github.com/jbevain/cecil
+MonoMod                              MIT, Copyright (c) 0x0ade, https://github.com/MonoMod/MonoMod
+Intel XeSS, XeSS-FG, XeLL            see "Intel XeSS.txt"
+AMD FSR                              see "AMD FSR.txt"
+NVIDIA NVAPI                         MIT, see "NVIDIA NVAPI.txt" (part of xflatency.dll)
+NVIDIA DLSS SDK, Streamline          see the two files (the connection to them is part of xfupscale.dll, xfup12.dll and xfframes.dll; NVIDIA's own files are not included). This software contains source code provided by NVIDIA Corporation.
+OpenDyslexic                         SIL Open Font License, see "OpenDyslexic-LICENSE.txt"
+Steamworks.NET                       MIT, comes with the game
+
+The MIT License:
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
