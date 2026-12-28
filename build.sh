@@ -3,6 +3,30 @@
 G="/c/Program Files (x86)/Steam/steamapps/common/XF Extreme Formula/XF ExtremeFormula_Data/Managed"
 cd "$(dirname "$0")"
 refs=(); for d in "$G"/*.dll; do case "$(basename "$d")" in Unity.VisualScripting*|AmplifyShader*) ;; *) refs+=("-r:$(cygpath -w "$d")");; esac; done
-dotnet "C:/Program Files/dotnet/sdk/10.0.401/Roslyn/bincore/csc.dll" -nologo -noconfig -nostdlib -target:library -optimize+ -langversion:latest -nowarn:0282,1701,1702,0618,0649 "${refs[@]}" "-r:$1/0Harmony.dll" "-r:$1/BepInEx.dll" ${RELEASE:+-define:RELEASE} -out:${OUT:-XFPerfFix.dll} XFPerfFix.cs ModMenu.cs ButtonIcons.cs Choices.cs MouseInput.cs GraphicsPage.cs RenderScale.cs IndoorShadows.cs Upscaler.cs PerfDisplay.cs PerfPanel.cs LowLatency.cs BugFixes.cs GameFixes.cs GameFaults.cs TrackPics.cs QuickMenu.cs TrackGrid.cs MenuLook.cs Shortcuts.cs PointBind.cs ColourWheel.cs CarPick.cs RacerPick.cs CarShots.cs CarSwap.cs RaceMusic.cs QuietScene.cs Jukebox.cs SongPairs.cs SongSpoilers.cs Playlists.cs OwnMusic.cs NowPlaying.cs Presets.cs StoryDays.cs StoryCalendar.cs Notices.cs CarTune.cs Unlocks.cs Bounds.cs Section.cs Ghost.cs NetRace.cs NetPlay.cs NetCar.cs NetLobby.cs NetCup.cs NetMusic.cs NetWatch.cs NetBots.cs NetLine.cs NetGround.cs Rivals.cs RivalTest.cs StutterTest.cs RoamTest.cs MonkeyTest.cs AllTest.cs GameFaultsTest.cs StyleTest.cs NavTest.cs HudTest.cs KeyIcons.cs KestrelStats.cs NetCount.cs MyCups.cs RoomCode.cs Release.cs FitCheck.cs LobbyCards.cs DuelTest.cs StoryRead.cs StoryTold.cs Roam.cs Kestrel.cs NetSteam.cs NetTest.cs Dx12Look.cs FrameGen.cs LookAround.cs Bubble.cs LapTimes.cs Search.cs Words.cs BestLook.cs LapState.cs GhostShelf.cs MenuOrder.cs Folders.cs MenuStyle.cs Soft.cs LapBoard.cs CostList.cs CpuTest.cs GpuTest.cs Haze.cs StoryNotes.cs InputShow.cs Campaigns.cs DirectX.cs Places.cs Probe.cs BandTest.cs FixTest.cs || exit 1
+# the order matters: values that are set at the start are set file by file
+mod=(
+  XFPerfFix ModMenu ButtonIcons Choices MouseInput GraphicsPage RenderScale IndoorShadows Upscaler PerfDisplay PerfPanel LowLatency
+  BugFixes GameFixes GameFaults TrackPics QuickMenu TrackGrid MenuLook Shortcuts PointBind ColourWheel CarPick RacerPick CarShots
+  CarSwap RaceMusic QuietScene Jukebox SongPairs SongSpoilers Playlists OwnMusic NowPlaying Presets StoryDays StoryCalendar Notices
+  CarTune Unlocks Bounds Section Ghost NetRace NetPlay NetCar NetLobby NetCup NetMusic NetWatch NetBots NetLine NetGround Rivals
+  KeyIcons KestrelStats NetCount MyCups RoomCode Release FitCheck LobbyCards StoryTold Roam Kestrel NetSteam Dx12Look
+  FrameGen LookAround Bubble LapTimes Search Words BestLook LapState GhostShelf MenuOrder Folders MenuStyle Soft LapBoard CostList
+  Haze StoryNotes InputShow Campaigns DirectX Places
+)
+# only in the test build
+tests=(
+  Dx12Look RivalTest StutterTest RoamTest MonkeyTest AllTest GameFaultsTest StyleTest NavTest HudTest DuelTest NetTest CpuTest GpuTest Probe
+  BandTest FixTest BoundsTests BubbleTests BugFixesTests ButtonIconsTests CampaignsTests CarPickTests CarShotsTests CarSwapTests
+  CarTuneTests ChoicesTests ColourWheelTests CostListTests Dx12LookTests FitCheckTests FrameGenTests GhostShelfTests
+  GraphicsPageTests HazeTests InputShowTests JukeboxTests KestrelStatsTests KeyIconsTests LapBoardTests LapStateTests LapTimesTests
+  LobbyCardsTests LookAroundTests LowLatencyTests MenuLookTests MenuOrderTests ModMenuTests MouseInputTests MyCupsTests
+  NetCountTests NetRaceTests NoticesTests NowPlayingTests OwnMusicTests PerfDisplayTests PlacesTests PlaylistsTests PointBindTests
+  PresetsTests QuickMenuTests QuietSceneTests RaceMusicTests RacerPickTests ReleaseTests RenderScaleTests RoomCodeTests SearchTests
+  SectionTests ShortcutsTests SongPairsTests SongSpoilersTests StoryCalendarTests StoryDaysTests StoryNotesTests StoryReadTests
+  TrackGridTests UnlocksTests UpscalerTests
+)
+[ -n "$RELEASE" ] && tests=()
+files=(); for n in "${mod[@]}"; do files+=("src/$n.cs"); done; for n in "${tests[@]}"; do files+=("src/tests/$n.cs"); done
+dotnet "C:/Program Files/dotnet/sdk/10.0.401/Roslyn/bincore/csc.dll" -nologo -noconfig -nostdlib -target:library -optimize+ -langversion:latest -nowarn:0282,1701,1702,0618,0649 "${refs[@]}" "-r:$1/0Harmony.dll" "-r:$1/BepInEx.dll" ${RELEASE:+-define:RELEASE} -out:${OUT:-XFPerfFix.dll} "${files[@]}" || exit 1
 # the small part that runs before the game's graphics start
-dotnet "C:/Program Files/dotnet/sdk/10.0.401/Roslyn/bincore/csc.dll" -nologo -noconfig -nostdlib -target:library -optimize+ "-r:$(cygpath -w "$G/mscorlib.dll")" "-r:$(cygpath -w "$G/netstandard.dll")" "-r:$(cygpath -w "$G/System.Core.dll")" "-r:$(cygpath -w "$G/System.dll")" "-r:$1/BepInEx.dll" "-r:$1/Mono.Cecil.dll" -out:early/XFEarly.dll early/XFEarly.cs
+dotnet "C:/Program Files/dotnet/sdk/10.0.401/Roslyn/bincore/csc.dll" -nologo -noconfig -nostdlib -target:library -optimize+ "-r:$(cygpath -w "$G/mscorlib.dll")" "-r:$(cygpath -w "$G/netstandard.dll")" "-r:$(cygpath -w "$G/System.Core.dll")" "-r:$(cygpath -w "$G/System.dll")" "-r:$1/BepInEx.dll" "-r:$1/Mono.Cecil.dll" -out:src/early/XFEarly.dll src/early/XFEarly.cs

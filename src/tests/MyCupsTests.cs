@@ -1,0 +1,19 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using BepInEx.Configuration;
+using UnityEngine;
+
+// Tests for MyCups.cs. Not part of the download.
+public partial class XFPerfFix
+{
+    IEnumerator CupsTest()
+    {
+        string store = CupStore.Value; Config.SaveOnConfigSet = false; ownCups.Clear(); testSpoil = false; bool spoil = HideSpoilers.Value; HideSpoilers.Value = false; NetBegin(1); netUnlock = true; yield return NetWait(8, () => netPlayers.Any(q => q.known)); OpenLobby(); yield return NetWait(20, () => gameCups.Count > 0 && trackPics.Count > 0); lobbyRow = LobbyShown().FindIndex(q => q.label == "Race or cup"); yield return new WaitForSecondsRealtime(0.4f); UpdateLobby(0, 0, true, false); W("  CUPS list opened by A=" + (lobbyPop != null) + ": " + (lobbyPop == null ? "" : string.Join(", ", lobbyPop.names.ToArray()))); yield return StyleShot("cups_list"); UpdateLobby(0, 0, false, true); W("  CUPS B closes only the list=" + (lobbyPop == null && netGrid));
+        OpenCupsPage(); yield return StyleShot("cups_empty"); UpdateCups(0, 0, true, false, false, false, false); W("  CUPS new one=" + (ownCups.Count == 1 && cupEdit && cupRight)); var c = ownCups[0]; foreach (int k in new[] { 0, 6, 12, 6 }) { cupPick = k; UpdateCups(0, 0, true, false, false, false, false); } var want = new[] { 0, 6, 12, 6 }.Select(k => NetTracks[k]).ToList(); W("  CUPS four added=" + c.tracks.SequenceEqual(want)); yield return StyleShot("cups_edit"); cupRight = false; cupRace = 3; UpdateCups(0, 0, true, false, false, false, false); MoveRace(-1); MoveRace(-1); yield return StyleShot("cups_move"); W("  CUPS moved up two=" + (c.tracks[1] == want[3] && c.tracks[2] == want[1] && cupRace == 1)); UpdateCups(0, 0, true, false, false, false, false); UpdateCups(0, 0, false, false, true, false, false); W("  CUPS taken out, left " + c.tracks.Count); c.name = FreeName(CupName("Sunday|Fun;"), c); SaveCups(); string text = CupStore.Value; LoadCups(); W("  CUPS read back the same=" + (ownCups.Count == 1 && ownCups[0].name == "SundayFun" && ownCups[0].tracks.SequenceEqual(new[] { want[0], want[1], want[2] })) + ", a second of that name would be " + FreeName("SundayFun", null) + ", one like the random cup " + FreeName("RANDOM CUP", null)); cupEdit = false; yield return StyleShot("cups_mine"); UpdateCups(0, 0, false, true, false, false, false); W("  CUPS B leads back to the room=" + (!cupGrid && netGrid));
+        OpenCupList(); int at = lobbyPop.names.IndexOf("SUNDAYFUN"); lobbyPop.at = at; UpdateLobbyList(0, true, false); W("  CUPS chosen for the room=" + (cup != null && cup.name == "SundayFun" && cup.tracks.Count == 3) + ", next track the first one=" + (NextTrack == want[0])); yield return StyleShot("cups_room"); PickCup(1); string right = cup == null ? "single race" : cup.name; PickCup(-1); W("  CUPS right leads to " + right + ", left back to " + (cup == null ? "single race" : cup.name)); foreach (var label in new[] { "Track", "Laps", "Computer drivers", "Finish timer", "Who can join" }) { TakeCup(null); lobbyOpen.Add("RACE RULES"); lobbyOpen.Add("PLAYERS"); lobbyRow = LobbyShown().FindIndex(q => q.label == label); if (lobbyRow < 0) { W("  CUPS no row " + label); continue; } UpdateLobby(0, 0, true, false); bool open = lobbyPop != null; int n = open ? lobbyPop.names.Count : 0, now = open ? lobbyPop.now : -1; if (label == "Track") yield return StyleShot("cups_tracks"); string v0 = LobbyShown()[lobbyRow].value; if (open) { lobbyPop.at = (now + 1) % n; UpdateLobbyList(0, true, false); } W("  CUPS " + label + ": list=" + open + " with " + n + ", from " + v0 + " to " + LobbyShown()[lobbyRow].value); } lobbyOpen.Clear();
+        NetEnd(); OpenMenu(false); CupStore.Value = store; LoadCups(); HideSpoilers.Value = spoil; Config.SaveOnConfigSet = true;
+    }
+}
