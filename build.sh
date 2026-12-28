@@ -9,7 +9,7 @@ mod=(
   BugFixes GameFixes GameFaults TrackPics QuickMenu TrackGrid MenuLook Shortcuts PointBind ColourWheel CarPick RacerPick CarShots
   CarSwap RaceMusic QuietScene Jukebox SongPairs SongSpoilers Playlists OwnMusic NowPlaying Presets StoryDays StoryCalendar Notices
   CarTune Unlocks Bounds Section Ghost NetRace NetPlay NetCar NetLobby NetCup NetMusic NetWatch NetBots NetLine NetGround Rivals
-  KeyIcons KestrelStats NetCount MyCups RoomCode Release FitCheck LobbyCards StoryTold Roam Kestrel NetSteam Dx12Look
+  KeyIcons KestrelStats NetCount MyCups RoomCode Release FitCheck LobbyCards StoryTold Roam Kestrel NetSteam 
   FrameGen LookAround Bubble LapTimes Search Words BestLook LapState GhostShelf MenuOrder Folders MenuStyle Soft LapBoard CostList
   Haze StoryNotes InputShow Campaigns DirectX Places
 )
