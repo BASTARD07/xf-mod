@@ -1,11 +1,12 @@
+MADE WITH AI: this mod was made completely with AI, the code, the texts and the guide. I have no personal coding
+experience whatsoever. Please keep that in mind, and back up your save.
+
+
 XF MOD (BETA), FOR XF EXTREME FORMULA
 =====================================
 
 An unofficial fan project. It is not made or supported by Feperd Games. You need the game itself.
 This is a beta: it has been tested on two computers only. Please expect faults.
-
-MADE WITH AI: this mod was made completely with AI, the code, the texts and the guide. I have no personal coding
-experience whatsoever. Please keep that in mind, and back up your save.
 
 
 !!! BEFORE YOU START: BACK UP YOUR SAVE AND SETTINGS !!!

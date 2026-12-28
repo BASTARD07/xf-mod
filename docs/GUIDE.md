@@ -1,3 +1,5 @@
+> **Made with AI.** This mod was made completely with AI: the code, the texts and the guide. I have no personal coding experience whatsoever. Please keep that in mind when you decide whether to use it, and back up your save.
+
 # XF Mod
 
 **An unofficial mod for XF Extreme Formula**
@@ -27,8 +29,6 @@
 **XF Mod** is an unofficial mod for **XF Extreme Formula** by Feperd Games. It is not made, endorsed, or supported by the game's developer. It contains none of the game's own files, so you must own and install the game first.
 
 This release is a **public beta (version 0.90.0)**. It has been tested on **two computers only**. Please expect rough edges and bugs.
-
-> **Made with AI.** This mod was made completely with AI: the code, the texts and this guide. The person behind it has no personal coding experience whatsoever. Please keep that in mind when you decide whether to use it, and back up your save.
 
 What the mod does:
 

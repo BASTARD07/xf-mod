@@ -1,8 +1,8 @@
+> **Made with AI.** This mod was made completely with AI: the code, the texts and the guide. I have no personal coding experience whatsoever. Please keep that in mind when you decide whether to use it, and back up your save.
+
 # XF Mod (beta)
 
 **An unofficial fan project for XF Extreme Formula by Feperd Games.** It changes how the game uses your PC, fixes options that did nothing, and adds practice tools, more save slots and online races with friends. You need the game itself. It is not made or supported by the developer.
-
-> **Made with AI.** This mod was made completely with AI: the code, the texts and the guide. I have no personal coding experience whatsoever. Please keep that in mind when you decide whether to use it, and back up your save.
 
 > ## Back up your save and settings first
 > This is a beta, tested on two computers only. **Before you install it**, copy all files ending in `.gs` from the folder `XF ExtremeFormula_Data` to a place **outside the game's folder**, for example your Documents. (Steam: right-click the game > Manage > Browse local files.)
