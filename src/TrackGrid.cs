@@ -36,12 +36,12 @@ public partial class XFPerfFix
         if (dy != 0) { int n = planets[gridX].Value.Count; int to = Mathf.Min(gridY, n - 1) + dy; if (to < 0 || to >= n) gridFoot = gridX * 4 / planets.Count; else gridY = to; sure = null; }   // past the last track are the four buttons
     }
     static void PressFoot() { if (gridFoot == 0) OpenCarGrid(); else if (gridFoot == 1) OpenRacers(); else if (gridFoot == 3) OpenShelf(); else ToggleRecords(); }
-    static void ToggleRecords() { PracticeSave.Value = !PracticeSave.Value; if (PracticeSave.Value && practice && MyCar != null) { carCheated = true; Toast("INFO", "Counts from the next start at the line."); } }   // OVERDRIVE was allowed until now
-    static void StartGridTrack() { string t = GridTrack; if (t == RoamTraining && TrackSecret(t)) { Bubble(Tell.No, "STILL LOCKED", RoamLock, 6f); return; } if (TrackSecret(t)) { Bubble(Tell.No, "NOT REACHED YET", "You have not unlocked this planet yet. Turn off Hide spoilers on the GO TO page to drive here anyway.", 5f); return; } Sure(t, () => Travel(t, null)); }
+    static void ToggleRecords() { PracticeSave.Value = !PracticeSave.Value; if (PracticeSave.Value && practice && MyCar != null) { carCheated = true; Toast("INFO", "Counts from the next time you start at the line."); } }   // OVERDRIVE was allowed until now
+    static void StartGridTrack() { string t = GridTrack; if (t == RoamTraining && TrackSecret(t)) { Bubble(Tell.No, "STILL LOCKED", RoamLock, 6f); return; } if (TrackSecret(t)) { Bubble(Tell.No, "NOT REACHED YET", "You haven't unlocked this planet yet. Turn off Hide spoilers on the GO TO page to drive here anyway.", 5f); return; } Sure(t, () => Travel(t, null)); }
 
     static void SetupPractice(BepInEx.Configuration.ConfigFile cfg, HarmonyLib.Harmony h)
     {
-        PracticeRacers = cfg.Bind("Practice", "OtherRacers", 0, new BepInEx.Configuration.ConfigDescription("How many other racers join you in practice.", new BepInEx.Configuration.AcceptableValueRange<int>(0, 29)));
+        PracticeRacers = cfg.Bind("Practice", "OtherRacers", 0, new BepInEx.Configuration.ConfigDescription("The number of opponents in practice.", new BepInEx.Configuration.AcceptableValueRange<int>(0, 29)));
         LapBars = cfg.Bind("Bug fixes", "LapTimeBars", true, "Shows your last and best lap in time trials and practice. The original left both bars empty there.");
         PracticeSave = cfg.Bind("Practice", "SaveLapRecords", false, "Saves lap records set in practice, when alone and without any car cheats.");
         SetupRacers(cfg);
@@ -66,7 +66,7 @@ public partial class XFPerfFix
     static bool NoPracticeRecord(LapRecords.RecordList.Record __0) { LapForBars(__0); return RecordAllowed; }
     static bool RecordAllowed { get { return !carCheated && !wentBack && !lapSynced && (!practice || PracticeCounts); } }
     static string PracticeKind { get { return PracticeSave.Value && PracticeRacers.Value == 0 ? "SAVED" : "NOT SAVED"; } }
-    static string PracticeText { get { return !PracticeSave.Value ? "Practice never changes your progress or lap records." : PracticeRacers.Value > 0 ? "Nothing is saved: lap records only count when you are alone." : "Lap records are saved, so overdrive is off, as in a time trial. Story and unlocks never change."; } }
+    static string PracticeText { get { return !PracticeSave.Value ? "Practice never changes your progress or lap records." : PracticeRacers.Value > 0 ? "Nothing is saved: lap records only count when you're alone." : "Lap records are saved, so Overdrive is disabled, as in time trials. Your story and unlocks never change."; } }
     static void TrimLineup(List<RaceDataContainer.Racer> all)
     {
         var me = all.FirstOrDefault(q => !q.Is_AI); if (me == null) return; var others = all.Where(q => q.Is_AI).Take(DriversHere).ToList(); DressRacers(others); othersNow = others.Count; all.Clear(); all.AddRange(others); all.Add(me);
@@ -93,7 +93,7 @@ public partial class XFPerfFix
             }
         }
         float fy = top + h - 196 * u, picW = 330 * u; Fill(new Rect(left + 24 * u, fy, w - 48 * u, 1 * u), new Color(1, 1, 1, 0.25f)); { var pr = new Rect(left + w - 24 * u - picW, fy + 10 * u, picW, 174 * u); if (TrackSecret(picked)) { Fill(pr, new Color(1, 1, 1, 0.05f)); Draw(pr, "?", dim, TextAnchor.MiddleCenter, 60 * u, true); } else DrawTrackPic(pr, picked); }
-        Draw(new Rect(left + 24 * u, fy + 22 * u, w - 72 * u - picW, 26 * u), asking ? "Press again to leave and go to " + TrackName(picked) + "." : TrackSecret(picked) ? picked == RoamTraining ? TrackName(picked) + ", locked. " + RoamLock : planets[gridX].Key + ": you have not opened this planet yet." : IsRoam(picked) ? TrackName(picked) + ": drive wherever you like. No laps, no rivals, always enough fuel." : planets[gridX].Key + ": " + TrackName(picked) + ". Practice for as long as you like." + ShelfBest(picked), asking ? accent : Color.white, TextAnchor.MiddleLeft, 17 * u, asking);
+        Draw(new Rect(left + 24 * u, fy + 22 * u, w - 72 * u - picW, 26 * u), asking ? "Press again to leave and go to " + TrackName(picked) + "." : TrackSecret(picked) ? picked == RoamTraining ? TrackName(picked) + ", locked. " + RoamLock : planets[gridX].Key + ": you haven't unlocked this planet yet." : IsRoam(picked) ? TrackName(picked) + ": drive wherever you like. No laps, no opponents, unlimited fuel." : planets[gridX].Key + ": " + TrackName(picked) + ". Practice for as long as you like." + ShelfBest(picked), asking ? accent : Color.white, TextAnchor.MiddleLeft, 17 * u, asking);
         var keys = new[] { "X / C", "Y / R", "R2 / F", "L2 / G" }; var names = new[] { "CAR", "RACERS", "SAVE LAP RECORDS", "MY GHOSTS" }; var now = new[] { PickedCarText, RacersText, PracticeSave.Value ? PracticeRacers.Value > 0 ? "ONLY ALONE" : "YES" : "NO", shelf.Count.ToString() }; var wide = new[] { 1.05f, 1.1f, 1.08f, 0.77f }; float bx = left + 24 * u;
         for (int k = 0; k < 4; k++)
         {
@@ -104,6 +104,5 @@ public partial class XFPerfFix
         Keys(new Rect(left + 24 * u, fy + 130 * u, w - 48 * u, 24 * u), gridFoot < 0 ? "A / Enter: start    B / Esc: back" : gridFoot == 1 ? "A / Enter: choose racers and difficulty    Y / R: how many    B / Esc: back" : gridFoot == 3 ? "A / Enter: see, race against or delete your best laps    B / Esc: back" : "A / Enter: change    B / Esc: back", dim, TextAnchor.MiddleLeft, 14 * u);
     }
 
-    // What makes character outlines step at lower resolutions? One change at a time.
-    static bool testNoBias, testNoMotion;
+    static bool testNoBias, testNoMotion;   // switches for the private tests
 }

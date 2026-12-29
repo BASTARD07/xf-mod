@@ -32,28 +32,28 @@ public partial class XFPerfFix
         EdgeDarkening = cfg.Bind("Look", "EdgeDarkening", true, "Darker screen edges.");
         ColourFringes = cfg.Bind("Look", "ColourFringes", true, "Slight color splitting near the screen edges.");
 
-        rows.Add(new Row { page = 0, section = "SCREEN", label = "Aspect ratio", help = "The shape of the picture. Any shape other than your monitor's leaves black bars or looks stretched.", wholeNote = true,
+        rows.Add(new Row { page = 0, section = "SCREEN", label = "Aspect ratio", help = "The shape of the picture. If it doesn't match your monitor, you'll see black bars or a stretched picture.", wholeNote = true,
             value = () => { string sh = ShapeOf(ShownSize()); return sh == ShapeOf(0) ? sh + " (MONITOR)" : sh; }, note = SizeNote,
             change = d => { var all = Shapes(); int k = Mathf.Clamp(all.IndexOf(ShapeOf(ShownSize())) + d, 0, all.Count - 1); if (all[k] != ShapeOf(ShownSize())) PickSize(SizesIn(all[k])[0]); }, reset = () => PickSize(0) });
-        rows.Add(new Row { page = 0, section = "SCREEN", label = "Screen resolution", help = "The size of the whole picture, menus and text included. Best left at your monitor's own size. For more speed, lower 3D resolution instead.", wholeNote = true,
+        rows.Add(new Row { page = 0, section = "SCREEN", label = "Screen resolution", help = "The resolution of the whole game, including menus and text. Best left at your monitor's resolution. For more speed, lower 3D resolution instead.", wholeNote = true,
             value = () => { var v = SizeOf(ShownSize()); if (OwnScale < 1f) return Mathf.FloorToInt(v.x * OwnScale) + " x " + Mathf.FloorToInt(v.y * OwnScale) + " (" + Mathf.RoundToInt(OwnScale * 100) + "%)"; return v.x + " x " + v.y + (v == SizeOf(0) ? " (MONITOR)" : ""); }, note = SizeNote,
             change = d => { if (d > 0 && OwnScale < 1f) { PickSize(ShownSize()); return; } var all = SizesIn(ShapeOf(ShownSize())); int k = Mathf.Clamp(all.FindIndex(i => SizeOf(i) == SizeOf(ShownSize())) - d, 0, all.Count - 1); if (SizeOf(all[k]) != SizeOf(ShownSize())) PickSize(all[k]); }, reset = () => PickSize(0) });
-        Option("SCREEN", "Window mode", "Full screen, or a normal window you can move.", s => s.FullScreen == FullScreenMode.Windowed ? 0 : 1, (ref GS s, float v) => { s.FullScreen = v == 0 ? FullScreenMode.Windowed : FullScreenMode.FullScreenWindow; },
+        Option("SCREEN", "Window mode", "Full screen, or a window you can move.", s => s.FullScreen == FullScreenMode.Windowed ? 0 : 1, (ref GS s, float v) => { s.FullScreen = v == 0 ? FullScreenMode.Windowed : FullScreenMode.FullScreenWindow; },
             new Level(0, "WINDOW"), new Level(1, "FULL SCREEN"));
         rows[rows.Count - 1].lowest = null;
         SetupRenderScale(cfg); WorldRow(cfg); UpscalerRows();
-        rows.Add(new Row { page = 0, section = "SCREEN", label = "FPS limit", help = "The highest FPS the game may reach. Going above your monitor's refresh rate helps very little.", value = () => GraphicsEditor.CurrentSettings.FPS_Target.ToString(), change = d => Change((ref GS s) => s.FPS_Target = Mathf.Clamp(Mathf.RoundToInt(s.FPS_Target / 10f) * 10 + d * 10, 30, 1000)), reset = () => Change((ref GS s) => s.FPS_Target = Defaults().FPS_Target) });
+        rows.Add(new Row { page = 0, section = "SCREEN", label = "FPS limit", help = "The maximum FPS. Going above your monitor's refresh rate has little benefit.", value = () => GraphicsEditor.CurrentSettings.FPS_Target.ToString(), change = d => Change((ref GS s) => s.FPS_Target = Mathf.Clamp(Mathf.RoundToInt(s.FPS_Target / 10f) * 10 + d * 10, 30, 1000)), reset = () => Change((ref GS s) => s.FPS_Target = Defaults().FPS_Target) });
         SetupLatency(cfg);
 
-        Option("LIGHT", "Bounced light", "Bright things light up what is near them, like engine glow on a car. Also called global illumination.", s => s.GI_Quality, (ref GS s, float v) => s.GI_Quality = (int)v,
-            new Level(0, "OFF"), new Level(1, "GOOD", "Only light from close by."), new Level(2, "ULTRA", "Light from further away too."), new Level(3, "OVERKILL", "Reaches furthest. This mod makes it far faster."));
-        Percent("Bounced light strength", LightStrength, "How strong the bounced light is. 100% is the game's own look.");
+        Option("LIGHT", "Bounced light", "Bright objects light up their surroundings, like engine glow on a car. Also called global illumination.", s => s.GI_Quality, (ref GS s, float v) => s.GI_Quality = (int)v,
+            new Level(0, "OFF"), new Level(1, "GOOD", "Only light from close by."), new Level(2, "ULTRA", "Light from further away too."), new Level(3, "OVERKILL", "Reaches the furthest. This mod makes it much faster."));
+        Percent("Bounced light strength", LightStrength, "How strong the bounced light is. 100% matches the original game.");
         Option("LIGHT", "Reflections", "Reflections on shiny surfaces such as metal and wet roads.", s => s.SSR_Quality, (ref GS s, float v) => s.SSR_Quality = (int)v,
             new Level(0, "OFF"), new Level(1, "NORMAL", "Half resolution."), new Level(2, "ULTRA", "Full resolution."), new Level(3, "OVERKILL", "Double resolution: slightly cleaner, costs the most."));
-        Option("LIGHT", "Corner shading", "Soft shadows where things touch, such as under cars and in corners. Also called ambient occlusion.", s => s.AO_Quality, (ref GS s, float v) => s.AO_Quality = (int)v,
-            new Level(0, "OFF"), new Level(1, "LOW", "Faster, a little rougher."), new Level(2, "HIGH", "Finer. This level did nothing in the original game."));
-        Percent("Corner shading strength", CornerStrength, "How dark the corner shading is. 100% is the game's own look.");
-        Option("LIGHT", "Light haze", "Light glowing in the air. Also called volumetrics.", s => HazeLevel(s), SetHaze, new Level(0, "OFF"), new Level(1, "FAST", "Looks nearly the same as FULL and costs far less."), new Level(2, "FULL", "As fine as in the original game."));
+        Option("LIGHT", "Corner shading", "Soft shadows where objects meet, such as under cars and in corners. Also called ambient occlusion.", s => s.AO_Quality, (ref GS s, float v) => s.AO_Quality = (int)v,
+            new Level(0, "OFF"), new Level(1, "LOW", "Faster, a little rougher."), new Level(2, "HIGH", "Finer. This level had no effect in the original game."));
+        Percent("Corner shading strength", CornerStrength, "How dark the corner shading is. 100% matches the original game.");
+        Option("LIGHT", "Light haze", "Light glowing in the air. Also called volumetrics.", s => HazeLevel(s), SetHaze, new Level(0, "OFF"), new Level(1, "FAST", "Looks almost the same as FULL and runs much faster."), new Level(2, "FULL", "The same as in the original game."));
         rows[rows.Count - 1].defaultName = () => "FAST"; rows[rows.Count - 1].reset = () => { if (HazeLevel(GraphicsEditor.CurrentSettings) != 1) Change((ref GS s) => SetHaze(ref s, 1)); };
 
         Option("SHADOWS", "Shadows", "Shadows from the sun.", s => (int)s.Shadowquality, (ref GS s, float v) => s.Shadowquality = (ShadowQuality)(int)v,
@@ -61,36 +61,36 @@ public partial class XFPerfFix
         Option("SHADOWS", "Shadow sharpness", "How detailed the shadows are.", s => (int)s.ShadowRes, (ref GS s, float v) => s.ShadowRes = (ShadowResolution)(int)v,
             new Level(0, "LOWEST"), new Level(1, "LOW"), new Level(2, "MEDIUM"), new Level(3, "HIGH"));
 
-        Option("SHADOWS", "Indoor shadows", "The nearest lamps cast real shadows. Rooms may look a little different. Needs Shadows to be on.", s => LampShadows.Value, (ref GS s, float v) => { LampShadows.Value = (int)v; },
+        Option("SHADOWS", "Indoor shadows", "The nearest lights cast real shadows. Rooms may look a little different. Requires Shadows to be on.", s => LampShadows.Value, (ref GS s, float v) => { LampShadows.Value = (int)v; },
             new Level(0, "OFF"), new Level(1, "1 LAMP"), new Level(2, "2 LAMPS"));
         var lamps = rows[rows.Count - 1]; lamps.reset = () => { StartCost(); LampShadows.Value = 0; UpdateLamps(true); };
         lamps.lowest = () => { if (LampShadows.Value == 0) return null; comparingLamps = true; UpdateLamps(true); return () => { comparingLamps = false; UpdateLamps(true); }; };
 
-        Option("DETAIL", "Textures", "How sharp all surfaces are. Higher uses more graphics memory.", s => -s.TextureQuality, (ref GS s, float v) => s.TextureQuality = -(int)v,
+        Option("DETAIL", "Textures", "How sharp surfaces look. Higher settings use more video memory.", s => -s.TextureQuality, (ref GS s, float v) => s.TextureQuality = -(int)v,
             new Level(-4, "LOWEST"), new Level(-3, "LOW"), new Level(-2, "MEDIUM"), new Level(-1, "HIGH"), new Level(0, "BEST"));
         // Changing textures makes the game load them all again, which stops the picture for a moment. Wait until the player settles on a level, so that happens once.
         var tex = rows[rows.Count - 1]; string[] texNames = { "LOWEST", "LOW", "MEDIUM", "HIGH", "BEST" }; Func<int> texNow = () => pickedTex >= 0 ? pickedTex : Mathf.Clamp(4 - GraphicsEditor.CurrentSettings.TextureQuality, 0, 4);
-        tex.at = texNow; tex.value = () => texNames[texNow()]; tex.wholeNote = true; tex.note = () => pickedTex >= 0 ? "Loading in a moment..." : "The game stops for a moment while textures load again.";
+        tex.at = texNow; tex.value = () => texNames[texNow()]; tex.wholeNote = true; tex.note = () => pickedTex >= 0 ? "Loading in a moment..." : "The game freezes briefly while textures load again.";
         tex.change = d => { pickedTex = Mathf.Clamp(texNow() + d, 0, 4); pickedTexAt = Time.unscaledTime; }; tex.reset = () => { pickedTex = Mathf.Clamp(4 - Defaults().TextureQuality, 0, 4); pickedTexAt = Time.unscaledTime; };
         Option("DETAIL", "Texture filtering", "Keeps roads and floors sharp into the distance. Also called anisotropic filtering.", s => s.AnisoQuality == AnisotropicFiltering.Disable ? 0 : s.AnisoQuality == AnisotropicFiltering.Enable ? 1 : FilterLevel.Value,
             (ref GS s, float v) => { s.AnisoQuality = v == 0 ? AnisotropicFiltering.Disable : v == 1 ? AnisotropicFiltering.Enable : AnisotropicFiltering.ForceEnable; if (v > 1) FilterLevel.Value = (int)v; },
-            new Level(0, "OFF"), new Level(1, "PER SURFACE", "Each surface uses what the game's makers chose."), new Level(2, "2x"), new Level(4, "4x"), new Level(8, "8x"), new Level(16, "16x"));
+            new Level(0, "OFF"), new Level(1, "PER SURFACE", "Each surface uses the setting the game's makers chose."), new Level(2, "2x"), new Level(4, "4x"), new Level(8, "8x"), new Level(16, "16x"));
         rows[rows.Count - 1].reset = () => Change((ref GS s) => { s.AnisoQuality = Defaults().AnisoQuality; FilterLevel.Value = 16; });
-        Option("DETAIL", "Distant detail", "How far away things keep their full detail.", s => s.LOD_Bias, (ref GS s, float v) => s.LOD_Bias = v,
+        Option("DETAIL", "Distant detail", "How far away objects keep their full detail.", s => s.LOD_Bias, (ref GS s, float v) => s.LOD_Bias = v,
             new Level(1, "NORMAL"), new Level(1.5f, "FAR"), new Level(2.5f, "FURTHER"), new Level(5, "VERY FAR"), new Level(7, "MAXIMUM"));
         float vram = SystemInfo.graphicsMemorySize / 1024f; Func<float, string> num = g => g < 10 && Mathf.Abs(g - Mathf.Round(g)) > 0.09f ? g.ToString("F1") : Mathf.RoundToInt(g).ToString();
         Func<float, string> of = part => Mathf.RoundToInt(part * 100) + "% (" + num(vram * part) + " GB)";
-        Option("DETAIL", "Texture memory limit", "How much graphics memory (VRAM) textures may use. If it runs out, some get blurry.", s => s.TextureStreaming, (ref GS s, float v) => s.TextureStreaming = (int)v,
+        Option("DETAIL", "Texture memory limit", "How much video memory (VRAM) textures can use. If it runs out, some get blurry.", s => s.TextureStreaming, (ref GS s, float v) => s.TextureStreaming = (int)v,
             new Level(0, of(0.25f)), new Level(1, of(0.4f)), new Level(2, of(0.7f)), new Level(3, "NO LIMIT"));
         rows[rows.Count - 1].wholeNote = true;
         rows[rows.Count - 1].note = () => "Textures are using " + (Texture.currentTextureMemory / 1073741824f).ToString("F1") + " GB right now.";
 
-        Option("PICTURE", "Edge smoothing", "Removes jagged edges. Also called anti-aliasing.", s => s.AntiAliasing, (ref GS s, float v) => s.AntiAliasing = (int)v,
+        Option("PICTURE", "Edge smoothing", "Smooths jagged edges. Also called anti-aliasing.", s => s.AntiAliasing, (ref GS s, float v) => s.AntiAliasing = (int)v,
             new Level(0, "OFF"), new Level(1, "FXAA", "Fast, a little blurry."), new Level(2, "SMAA", "Sharp, but edges can still flicker."), new Level(3, "TAA", "Blends frames. Least flicker."));
         var edges = rows[rows.Count - 1]; var edgeValue = edges.value; var edgeNote = edges.note;
         edges.value = () => UpscalerOn ? "DONE BY UPSCALING" : edgeValue(); edges.note = () => UpscalerOn ? "Upscaling does this now. Your setting (" + edgeValue() + ") returns when it is off." : edgeValue() + (edgeNote() == null ? "" : ": " + edgeNote()); edges.wholeNote = true;
         Option("PICTURE", "Bloom", "Glow around bright lights.", s => s.BloomQuality, (ref GS s, float v) => s.BloomQuality = (int)v, new Level(0, "OFF"), new Level(1, "SUBTLE"), new Level(2, "FULL"));
-        Percent("Bloom strength", BloomStrength, "How strong the glow is. 100% is the game's own look.");
+        Percent("Bloom strength", BloomStrength, "How strong the glow is. 100% matches the original game.");
         Option("PICTURE", "Motion blur", "Blurs fast movement. You only see it while driving.", s => s.BlurQuality, (ref GS s, float v) => s.BlurQuality = (int)v, new Level(0, "OFF"), new Level(1, "ON"), new Level(2, "SMOOTHER"));
         LookSwitch("Dark screen edges", EdgeDarkening, "Darkens the edges of the picture. Also called vignette.");
         LookSwitch("Color fringes", ColourFringes, "Slight color edges near the sides of the screen, also called chromatic aberration.");
@@ -141,11 +141,11 @@ public partial class XFPerfFix
         Action<string, string, string> mark = (label, tag, text) => { var r = rows.First(q => q.label == label); r.tag = tag; r.origin = text; };
         mark("Aspect ratio", "NEW", "Added by this mod."); mark("Screen resolution", "CHANGED", "The original list had sizes, such as 8K, that did nothing.");
         mark("Render scale", "CHANGED", "The original blurred the menus and stopped at 100%."); mark("FPS limit", "CHANGED", "The original limit had no effect. Now it works.");
-        mark("Bounced light", "CHANGED", "OVERKILL is worked out differently and about 3x faster. Others are original."); mark("Bounced light strength", "NEW", "Added by this mod. 100% is the original look.");
-        mark("Reflections", "", ""); mark("Light haze", "CHANGED", "FAST is new. FULL is what the original calls ON."); mark("Corner shading", "CHANGED", "HIGH did nothing in the original. Now it works."); mark("Corner shading strength", "NEW", "Added by this mod. 100% is the original look.");
-        mark("Shadows", "CHANGED", "The original menu could not switch shadows off."); mark("Shadow sharpness", "CHANGED", "Every level is now different, and close shadows are much sharper."); mark("Indoor shadows", "NEW", "Added by this mod. OFF is the original look.");
-        mark("Texture filtering", "CHANGED", "The original only had off, per surface and on."); mark("Bloom strength", "NEW", "Added by this mod. 100% is the original look.");
-        mark("Dark screen edges", "NEW", "New switch. ON is the original look."); mark("Color fringes", "NEW", "New switch. ON is the original look.");
+        mark("Bounced light", "CHANGED", "OVERKILL works differently and is about 3x faster. Others are original."); mark("Bounced light strength", "NEW", "Added by this mod. 100% matches the original game.");
+        mark("Reflections", "", ""); mark("Light haze", "CHANGED", "FAST is new. FULL is what the original calls ON."); mark("Corner shading", "CHANGED", "HIGH had no effect in the original. Now it works."); mark("Corner shading strength", "NEW", "Added by this mod. 100% matches the original game.");
+        mark("Shadows", "CHANGED", "The original menu couldn't turn shadows off."); mark("Shadow sharpness", "CHANGED", "Every level now looks different, and close shadows are much sharper."); mark("Indoor shadows", "NEW", "Added by this mod. OFF matches the original game.");
+        mark("Texture filtering", "CHANGED", "The original only had off, per surface and on."); mark("Bloom strength", "NEW", "Added by this mod. 100% matches the original game.");
+        mark("Dark screen edges", "NEW", "New switch. ON matches the original game."); mark("Color fringes", "NEW", "New switch. ON matches the original game.");
         foreach (var r in rows.Where(q => q.page == 0 && q.defaultName == null))
             r.defaultName = r.label == "FPS limit" ? (Func<string>)(() => Defaults().FPS_Target.ToString()) : r.label == "Aspect ratio" || r.label == "Screen resolution" ? (Func<string>)(() => "your monitor's own") : r.label.Contains("strength") || r.label == "Render scale" ? (Func<string>)(() => "100%") : (Func<string>)(() => "ON");
         rows.First(q => q.label == "Indoor shadows").defaultName = () => "OFF";
@@ -251,7 +251,7 @@ public partial class XFPerfFix
         samples.Add(ms); if (samples.Count > 90) samples.RemoveAt(0);
         if (!measuring || t < 1.6f || samples.Count < 20) return;
         float after = Middle(samples), d = after - settled; measuring = false;
-        costText = Mathf.Abs(d) < 0.2f ? "Last change: no real difference in speed" : "Last change: " + (d > 0 ? "+" : "") + d.ToString("F1") + " ms per frame (about " + (1000 / settled).ToString("F0") + " FPS before, " + (1000 / after).ToString("F0") + " now)";
+        costText = Mathf.Abs(d) < 0.2f ? "Last change: no real difference in performance" : "Last change: " + (d > 0 ? "+" : "") + d.ToString("F1") + " ms per frame (about " + (1000 / settled).ToString("F0") + " FPS before, " + (1000 / after).ToString("F0") + " now)";
         AutoCost(settled, after); settled = after;
     }
 

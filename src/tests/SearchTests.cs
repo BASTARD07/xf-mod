@@ -8,6 +8,7 @@ using UnityEngine;
 // Tests for Search.cs. Not part of the download.
 public partial class XFPerfFix
 {
+    [System.Runtime.InteropServices.DllImport("user32")] static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra); [System.Runtime.InteropServices.DllImport("user32")] static extern uint MapVirtualKeyW(uint key, uint kind);
     static IEnumerator RealKey(byte key, int times) { if (!Application.isFocused) { I.W("  KEYS the game is not in front, nothing sent"); yield break; } for (int i = 0; i < times && Application.isFocused; i++) { keybd_event(key, (byte)MapVirtualKeyW(key, 0), 0, UIntPtr.Zero); yield return new WaitForSecondsRealtime(0.05f); } keybd_event(key, (byte)MapVirtualKeyW(key, 0), 2, UIntPtr.Zero); yield return new WaitForSecondsRealtime(0.08f); }
     IEnumerator SearchKeys(string where)
     {

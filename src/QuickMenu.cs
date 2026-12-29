@@ -24,10 +24,10 @@ public partial class XFPerfFix
         Go("MODES", "Single race", "Pick a car and a track, then race.", () => Travel("MENU - SINGLE RACE", SingleRaceMenu.Type.SingleRace));
         Go("MODES", "Time trial", "Race the clock and set records.", () => Travel("MENU - SINGLE RACE", SingleRaceMenu.Type.TimeTrial));
         Go("MODES", "Cups", "Pick a cup.", () => Travel("MENU - CUP SELECT", SingleRaceMenu.Type.Tournament));
-        Go("PRACTICE", "Proving grounds", "Walk and drive around freely. Nothing here changes your story.", () => Travel("NOMAD - ProvingGrounds Outside", null));
-        rows.Add(new Row { page = 3, section = "PRACTICE", label = "Pick a track", help = "Practice on any track for as long as you like, with any car and other racers if you want them.", value = () => { LoadPlanets(false); return planetTracks.Count + (planetTracks.Count == 1 ? " track" : " TRACKS"); }, press = OpenGrid });
+        Go("PRACTICE", "Proving grounds", "Walk and drive around freely. Your story isn't changed.", () => Travel("NOMAD - ProvingGrounds Outside", null));
+        rows.Add(new Row { page = 3, section = "PRACTICE", label = "Pick a track", help = "Practice on any track for as long as you like, with any car and optional opponents.", value = () => { LoadPlanets(false); return planetTracks.Count + (planetTracks.Count == 1 ? " track" : " TRACKS"); }, press = OpenGrid });
         rows.Add(new Row { page = 3, section = "PRACTICE", label = "Start practice", help = "Pick a track, a car and other racers, then practice for as long as you like.", value = () => "PICK A TRACK", press = OpenGrid });
-        Go("CURRENT GAME", "Restart", "Loads the current race or area again.", () => { if (netRace) { Toast("NOT POSSIBLE", "Not available in an online race: the others keep driving."); return; } I.OpenMenu(false); SceneController.LoadStageLoading(SceneManager.GetActiveScene().name); });
+        Go("CURRENT GAME", "Restart", "Restarts the current race or area.", () => { if (netRace) { Toast("NOT POSSIBLE", "Not available in an online race: the others keep driving."); return; } I.OpenMenu(false); SceneController.LoadStageLoading(SceneManager.GetActiveScene().name); });
         Go("CURRENT GAME", "Quit to main menu", "Goes back to the main menu.", () => Travel("MENU - MAIN MENU", null));
     }
     static void Go(string section, string label, string help, Action go) { rows.Add(new Row { page = 3, section = section, label = label, help = help, value = () => sure == label && Time.unscaledTime - sureAt < 4f ? "PRESS AGAIN TO LEAVE" : "", press = () => Sure(label, go) }); }
@@ -41,7 +41,7 @@ public partial class XFPerfFix
     static int travelTrip;
     IEnumerator TravelNow(string scene, SingleRaceMenu.Type? type)
     {
-        if (!SavesHeld && !scene.StartsWith("MENU")) { Toast("NOT POSSIBLE", "Practice is off to protect your story. The game is newer than this mod."); yield break; }
+        if (!SavesHeld && !scene.StartsWith("MENU")) { Toast("NOT POSSIBLE", "Practice is off to protect your story. The game is newer than this version of the mod."); yield break; }
         int trip = ++travelTrip; for (float w = Time.unscaledTime; (sceneBusy || travelling) && trip == travelTrip && Time.unscaledTime - w < 25f;) yield return null; if (trip != travelTrip) yield break; /* the newest wish counts: who leaves a room while its track loads must not end up on that track */ if (sceneBusy || travelling) { W("travel: still busy, not going to " + scene); Toast("NOT NOW", "The game is still loading. Try again in a moment."); yield break; } travelling = true; try { W("TRAVEL to " + scene); const string main = "MENU - MAIN MENU";
         // By way of the main menu: that is where the game itself leaves story mode and loads the right progress.
         if (SceneManager.GetActiveScene().name != main) { SceneController.LoadStageLoading(main); float t = Time.unscaledTime; while (SceneManager.GetActiveScene().name != main && Time.unscaledTime - t < 60f) yield return null; if (SceneManager.GetActiveScene().name != main) { W("travel: the main menu did not come"); yield break; } }

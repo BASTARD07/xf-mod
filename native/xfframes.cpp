@@ -18,7 +18,7 @@
 #include "xess_fg/xefg_swapchain_debug.h"
 using Microsoft::WRL::ComPtr;
 
-static FILE* g_log; static LARGE_INTEGER g_t0, g_hz; static std::mutex g_lock; static std::wstring g_folder; static int g_lines = 0;
+static FILE* g_log; static LARGE_INTEGER g_t0, g_hz; static std::mutex& g_lock = *new std::mutex;   /* never taken away: others may still write while the game closes */ static std::wstring g_folder; static int g_lines = 0;
 static void Log(const char* f, ...) { std::lock_guard<std::mutex> l(g_lock); if (!g_log || g_lines++ > 400) return; LARGE_INTEGER n; QueryPerformanceCounter(&n); fprintf(g_log, "%.3f ", double(n.QuadPart - g_t0.QuadPart) / g_hz.QuadPart); va_list a; va_start(a, f); vfprintf(g_log, f, a); va_end(a); fputc('\n', g_log); fflush(g_log); }
 
 #define FN(n) static decltype(&n) p_##n
@@ -77,14 +77,14 @@ static bool Take(IDXGIFactory2* factory, ID3D12CommandQueue* queue, HWND w, cons
     void** v = *(void***)s3.Get(); g_chain = s3.Get(); Put(&v[8], (void*)Show, (void**)&g_present); Put(&v[22], (void*)Show1, (void**)&g_present1); Put(&v[13], (void*)Resize, (void**)&g_size); if (d->Flags & Waits) Put(&v[33], (void*)Waitable, (void**)&g_wait); Put(&v[39], (void*)Resize1, (void**)&g_size1); g_window = w; Measure(g_chain); *out = s.Detach(); g_state = 1; return true;
 }
 static HRESULT __stdcall Make(IDXGIFactory2* s, IUnknown* d, HWND w, const DXGI_SWAP_CHAIN_DESC1* c, const DXGI_SWAP_CHAIN_FULLSCREEN_DESC* fs, IDXGIOutput* o, IDXGISwapChain1** out) {
-    if (!g_inside && g_state == 1 && w == g_window) { Log("the game connects anew: no frame generation until the next start"); g_chain = nullptr; nv::raw = nullptr; g_wide = g_high = 0; g_state = -1; }   /* a window has one connection, so the old one is gone */ ComPtr<ID3D12CommandQueue> q; if (g_inside || g_state != 0 || !d || !c || !out || FAILED(d->QueryInterface(IID_PPV_ARGS(&q))) || c->Width < 320) return g_make(s, d, w, c, fs, o, out); wchar_t n[64] = L""; GetClassNameW(w, n, 64); if (wcscmp(n, L"UnityWndClass")) return g_make(s, d, w, c, fs, o, out);
+    ComPtr<ID3D12CommandQueue> q; if (!g_inside && g_state == 1 && w == g_window && d && c && c->Width >= 320 && SUCCEEDED(d->QueryInterface(IID_PPV_ARGS(&q)))) { Log("the game connects anew: no frame generation until the next start"); g_state = -1; g_chain = nullptr; nv::raw = nullptr; g_wide = g_high = 0; }   /* a window has one connection, so the old one is gone. Small ones belong to other programs that only look how things are done */ q.Reset(); if (g_inside || g_state != 0 || !d || !c || !out || FAILED(d->QueryInterface(IID_PPV_ARGS(&q))) || c->Width < 320) return g_make(s, d, w, c, fs, o, out); wchar_t n[64] = L""; GetClassNameW(w, n, 64); if (wcscmp(n, L"UnityWndClass")) return g_make(s, d, w, c, fs, o, out);
     Log("the game connects to the screen: %ux%u format=%d buffers=%u flags=0x%X", c->Width, c->Height, (int)c->Format, c->BufferCount, c->Flags); g_inside = true; bool ok = Take(s, q.Get(), w, c, fs, out); g_inside = false; if (ok) return S_OK; Log("using the normal connection"); return g_make(s, d, w, c, fs, o, out);
 }
 
 // The game can draw smaller than the screen's own buffers. Intel's part only takes the picture without the display when both have the same size.
 static bool Fits(unsigned w, unsigned h) { return w && g_wide == w && g_high == h; }
 struct Tag { ID3D12Resource *depth, *motion; int w, h; float view[16], proj[16], jx, jy, mx, my, ms; int reset; unsigned id; int pad; float nearZ, farZ, fov, aspect; };   // must match FrameTag in FrameGen.cs
-static void __stdcall OnBegin(int id) { g_id = (unsigned)id; if (id < 7) Log("frame %d: drawing begins", id); if (g_nv) { nv::Mark((unsigned)id, sl::PCLMarker::eRenderSubmitStart); return; } if (g_xell) p_xellAddMarkerData(g_xell, (unsigned)id, XELL_RENDERSUBMIT_START); }
+static void __stdcall OnBegin(int id) { g_id = (unsigned)id; if (id < 7) Log("frame %d: drawing begins", id); if (g_state != 1) return; if (g_nv) { nv::Mark((unsigned)id, sl::PCLMarker::eRenderSubmitStart); return; } if (g_xell) p_xellAddMarkerData(g_xell, (unsigned)id, XELL_RENDERSUBMIT_START); }
 static void __stdcall OnTag(int, void* data) {
     if (g_state != 1 || !data) return; Tag t = *(Tag*)data; if (!t.depth || !t.motion) return; typedef ID3D12Resource* (*BareFn)(); static BareFn bare = nullptr; static bool looked = false; if (!looked) { looked = true; if (auto h = GetModuleHandleW(L"xfup12.dll")) bare = (BareFn)GetProcAddress(h, "XF_Bare"); }
     if (g_nv) { ID3D12Resource* hud = nv::hudless && bare ? bare() : nullptr; if (hud) { auto e = hud->GetDesc(); if (!Fits((unsigned)e.Width, e.Height)) hud = nullptr; } nv::OnTag(t, hud); return; }

@@ -23,7 +23,7 @@ public partial class XFPerfFix
     static void SetupOwnMusic()
     {
         gameSongs = songs; try { Directory.CreateDirectory(OwnFolder); } catch (Exception e) { I.Logger.LogError("My Music folder: " + e.Message); } ScanMusic();
-        rows.Insert(rows.FindIndex(q => q.label == "Music source"), new Row { page = MusicPage, section = "SONGS", label = "My music folder", help = "Put your own music in this folder and it appears in the song list. MP3, M4A, FLAC, WMA, WAV or OGG, up to 20 minutes each.", value = () => { int n = songs.Length - gameSongs.Length; return (n == 0 ? "EMPTY" : n == 1 ? "1 SONG" : n + " SONGS") + (ownIgnored > 0 ? ", " + ownIgnored + " NOT USABLE" : ""); }, press = () => { try { Directory.CreateDirectory(OwnFolder); System.Diagnostics.Process.Start("explorer.exe", "\"" + OwnFolder + "\""); } catch (Exception e) { I.Logger.LogError("My Music folder: " + e.Message); } } });
+        rows.Insert(rows.FindIndex(q => q.label == "Music source"), new Row { page = MusicPage, section = "SONGS", label = "My music folder", help = "Opens the folder for your own music. Songs you add appear in the song list. MP3, M4A, AAC, FLAC, WMA, WAV or OGG, up to 20 minutes each.", value = () => { int n = songs.Length - gameSongs.Length; return (n == 0 ? "EMPTY" : n == 1 ? "1 SONG" : n + " SONGS") + (ownIgnored > 0 ? ", " + ownIgnored + " NOT USABLE" : ""); }, press = () => { try { Directory.CreateDirectory(OwnFolder); System.Diagnostics.Process.Start("explorer.exe", "\"" + OwnFolder + "\""); } catch (Exception e) { I.Logger.LogError("My Music folder: " + e.Message); } } });
     }
     // Looks at the folder again. Songs that are still there stay the same, so nothing that is playing is disturbed.
     static readonly Dictionary<string, string> ownStamp = new Dictionary<string, string>();
@@ -66,7 +66,7 @@ public partial class XFPerfFix
                 ((DownloadHandlerAudioClip)r.downloadHandler).compressed = true; yield return r.SendWebRequest(); if (r.result == UnityWebRequest.Result.Success) try { clip = DownloadHandlerAudioClip.GetContent(r); if (clip != null && clip.samples < 1000) clip = null; else if (clip != null && clip.length > LongestSong) { Destroy(clip); clip = null; why = "is longer than 20 minutes"; } } catch (Exception e) { why = e.Message; }
             }
         }
-        if (clip == null) { s.missing = true; W("own music: " + s.title + " " + why); yield break; } clip.hideFlags = HideFlags.DontUnloadUnusedAsset; s.b = clip; s.a = null; s.loud = Mathf.Clamp(loud, -40f, 0f); ownReady.Remove(s); ownReady.Add(s);
+        if (clip == null) { s.missing = true; W("own music: a song " + why); yield break; } clip.hideFlags = HideFlags.DontUnloadUnusedAsset; s.b = clip; s.a = null; s.loud = Mathf.Clamp(loud, -40f, 0f); ownReady.Remove(s); ownReady.Add(s);
         // A whole song takes a lot of memory, so only the last few stay.
         for (int i = 0; i < ownReady.Count && ownReady.Count > OwnKept; i++) { var o = ownReady[i]; if (o == s || o == nowSong || o == tail || juke.Any(q => q != null && q.clip == o.b && q.isPlaying)) continue; foreach (var q in juke) if (q != null && q.clip == o.b) q.clip = null; Destroy(o.b); o.b = null; ownReady.RemoveAt(i--); }
     }

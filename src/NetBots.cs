@@ -62,7 +62,7 @@ public partial class XFPerfFix
         b.building = true; yield return FetchPrefabs(bots.Select(q => q.dress.key).Distinct().ToList()); GameObject pre; if (no != raceNo || !netRace || b.body != null || !bots.Contains(b)) { b.building = false; yield break; } if (!netPrefabs.TryGetValue(b.dress.key, out pre) || pre == null) { yield return new WaitForSecondsRealtime(1f); b.building = false; yield break; } b.body = NetCar.Of(pre, b.now, b.dress); b.building = false; if (b.body == null) { W("online: a computer driver's car could not be built"); b.building = true; }
     }
     // The place among everybody, computer drivers included, at the moment somebody came in.
-    static int Overall(float finish) { return 1 + netPlayers.Count(q => q.Racing && q.finish > 0 && q.finish < finish) + (myFinish > 0 && myFinish < finish ? 1 : 0) + bots.Count(q => q.finish > 0 && q.finish < finish); }
+    static int Overall(float finish) { return 1 + netPlayers.Count(q => q.Racing && q.finish > 0 && q.finish < finish) + goneTimes.Count(q => q < finish) + (myFinish > 0 && myFinish < finish ? 1 : 0) + bots.Count(q => q.finish > 0 && q.finish < finish); }
     static string PlaceWord(int n) { return n + (n % 100 >= 11 && n % 100 <= 13 ? "TH" : n % 10 == 1 ? "ST" : n % 10 == 2 ? "ND" : n % 10 == 3 ? "RD" : "TH"); }
 
     // ------------------------------------------------------------ handing over the room

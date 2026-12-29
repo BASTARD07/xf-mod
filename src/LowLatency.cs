@@ -12,7 +12,8 @@ public partial class XFPerfFix
 {
     // How long this thread has really worked, in milliseconds.
     [System.Runtime.InteropServices.DllImport("kernel32")] static extern IntPtr GetCurrentThread(); [System.Runtime.InteropServices.DllImport("kernel32")] static extern bool QueryThreadCycleTime(IntPtr thread, out ulong ticks); static double ticksPerMs;
-    static double Busy() { ulong t; QueryThreadCycleTime(GetCurrentThread(), out t); if (ticksPerMs <= 0) { ulong a, b; var w = System.Diagnostics.Stopwatch.StartNew(); QueryThreadCycleTime(GetCurrentThread(), out a); while (w.Elapsed.TotalMilliseconds < 20) { } double ms = w.Elapsed.TotalMilliseconds; QueryThreadCycleTime(GetCurrentThread(), out b); ticksPerMs = (b - a) / ms; QueryThreadCycleTime(GetCurrentThread(), out t); } return t / ticksPerMs; }
+    static bool noBusy;   // some systems, such as Proton on Linux, do not count this
+    static double Busy() { ulong t; if (noBusy) return 0; if (!QueryThreadCycleTime(GetCurrentThread(), out t)) { noBusy = true; return 0; } if (ticksPerMs <= 0) { ulong a, b; var w = System.Diagnostics.Stopwatch.StartNew(); QueryThreadCycleTime(GetCurrentThread(), out a); while (w.Elapsed.TotalMilliseconds < 20) { } double ms = w.Elapsed.TotalMilliseconds; QueryThreadCycleTime(GetCurrentThread(), out b); if (b <= a) { noBusy = true; return 0; } ticksPerMs = (b - a) / ms; QueryThreadCycleTime(GetCurrentThread(), out t); } return t / ticksPerMs; }
     internal static ConfigEntry<int> LatencyMode;   // 0 off, 1 short queue, 2 Reflex, 3 Reflex + Boost
     [DllImport("xflatency")] static extern int XF_LatencyStart(IntPtr anyTexture);
     [DllImport("xflatency")] static extern int XF_LatencyMode(int on, int boost, int minIntervalUs);
@@ -30,10 +31,10 @@ public partial class XFPerfFix
     static void SetupLatency(ConfigFile cfg)
     {
         LatencyMode = cfg.Bind("Look", "LowLatency", 0, new ConfigDescription("0 off, 1 any graphics card, 2 NVIDIA Reflex, 3 Reflex with Boost.", new AcceptableValueRange<int>(0, 3)));
-        string[] notes = { "Off, as in the original.", "Works on every card. Helps most when the graphics card is the limit.", "NVIDIA only. Best when the graphics card is at its limit.", "Like REFLEX, and keeps the card at high speed. Uses more power." };
+        string[] notes = { "Off, as in the original.", "Works on every card. Helps most when the graphics card is the limit.", "NVIDIA only. Best when the graphics card is at its limit.", "Like REFLEX, but keeps the card at high speed. Uses more power." };
         rows.Add(new Row { page = 0, section = "SCREEN", label = "Low latency", count = 4, at = () => LatencyMode.Value, lowestName = "OFF", wholeNote = true, tag = "NEW", origin = "Added by this mod.", defaultName = () => "OFF",
-            help = "Makes the game react faster to your buttons. Costs almost no FPS.", value = () => latencyNames[LatencyMode.Value],
-            note = () => (LatencyMode.Value >= 2 && reflexState < 0 ? "Reflex is not available here. Using ON instead." : notes[LatencyMode.Value]) + (latencyMs > 0 ? "  Delay now: " + latencyMs.ToString("F1") + " ms." : ""),
+            help = "Reduces input lag. Costs almost no FPS.", value = () => latencyNames[LatencyMode.Value],
+            note = () => (LatencyMode.Value >= 2 && reflexState < 0 ? "Reflex isn't available here. Using ON instead." : notes[LatencyMode.Value]) + (latencyMs > 0 ? "  Delay now: " + latencyMs.ToString("F1") + " ms." : ""),
             change = d => { StartCost(); LatencyMode.Value = Mathf.Clamp(LatencyMode.Value + d, 0, 3); }, reset = () => LatencyMode.Value = 0 });
         // Reflex must hold the frame back before the game reads any input, so hook the very start of Unity's frame.
         var loop = PlayerLoop.GetCurrentPlayerLoop();
@@ -69,7 +70,7 @@ public partial class XFPerfFix
         }
         catch (Exception e) { reflexState = -1; I.Logger.LogError("Low latency: " + e.Message); }
     }
-    // ON: a queue of one picture (what this did up to 0.59) makes the processor stand still while the graphics card draws, so both work one after the other: that cost 4 of 10 FPS, and the picture came later, not sooner.
+    // ON: a queue of one picture makes the processor stand still while the graphics card draws, so both work one after the other: that cost 4 of 10 FPS, and the picture came later, not sooner.
     // Instead every frame starts a little later, by most of the time the processor would only have waited anyway. Input is read after that, so it is fresher, and nobody stands still.
     static bool oldQueue; static float paceMs, paceWait, paceGpu; static double paceAt; static readonly FrameTiming[] paceFt = new FrameTiming[1]; static IntPtr paceTimer;
     [DllImport("kernel32")] static extern IntPtr CreateWaitableTimerExW(IntPtr sec, IntPtr name, uint flags, uint access); [DllImport("kernel32")] static extern bool SetWaitableTimer(IntPtr t, ref long due, int period, IntPtr done, IntPtr arg, bool resume); [DllImport("kernel32")] static extern uint WaitForSingleObject(IntPtr h, uint ms);

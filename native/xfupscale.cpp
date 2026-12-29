@@ -107,13 +107,13 @@ static int g_kind = 0;
 static void Drop() { if (g_feature) { NVSDK_NGX_D3D11_ReleaseFeature(g_feature); g_feature = nullptr; } }
 
 static void __stdcall Run(int, void* data) {
-    if (!data || g_state < 0) return;
-    Frame f = *static_cast<Frame*>(data);
+    if (!data) return;
+    Frame f = *static_cast<Frame*>(data); { std::lock_guard<std::mutex> l(g_lock); if (g_state < 0 && f.kind != g_kind) { g_state = 0; g_status = "not started"; } if (g_state < 0) return; }   // that one failed, not this one
     auto* color = static_cast<ID3D11Resource*>(f.color); auto* output = static_cast<ID3D11Resource*>(f.output);
     if (!color || !output || !f.depth || !f.motion) return;
     ComPtr<ID3D11Device> device; color->GetDevice(&device);
     ComPtr<ID3D11DeviceContext> context; device->GetImmediateContext(&context);
-    if (g_device && g_device != device) { g_feature = nullptr; g_params = nullptr; xess::Free(); g_in = {}; g_out = {}; g_before.Reset(); g_after.Reset(); g_consts.Reset(); g_made = {}; g_device.Reset(); }   // the graphics card was restarted: everything old is worthless
+    if (g_device && g_device != device) { g_feature = nullptr; g_params = nullptr; xess::context = nullptr; xess::made = {}; g_in = {}; g_out = {}; g_before.Reset(); g_after.Reset(); g_consts.Reset(); g_made = {}; g_device.Reset(); }   // the graphics card was restarted: everything old is worthless
     if (f.kind != g_kind) { Drop(); xess::Free(); g_made = {}; g_kind = f.kind; }
     if (f.kind == 1) {
         g_device = device;   // XeSS has to notice a restarted graphics card too

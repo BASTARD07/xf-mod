@@ -19,7 +19,7 @@ public partial class XFPerfFix
     }
     static Quick MakeRowQuick(Row r)
     {
-        var me = new Quick { id = RowId(r), label = r.label.Trim(), help = r.help, why = () => r.hide != null && r.hide() ? "This option is not available right now." : null, go = () => UseRow(r) }; quicks.Add(me);
+        var me = new Quick { id = RowId(r), label = r.label.Trim(), help = r.help, why = () => r.hide != null && r.hide() ? "This option isn't available right now." : null, go = () => UseRow(r) }; quicks.Add(me);
         me.row = new Row { page = ShortPage, section = "FROM THE MENU", label = me.label, help = "You added this one yourself. Add more by selecting any option and pressing a free key.", hide = () => me.key == KeyCode.None && me.pad == "" && binding != me, value = () => binding == me ? "PRESS IT NOW..." : ShortText(me), press = () => { binding = me; bindSaid = null; }, reset = () => { me.key = KeyCode.None; me.pad = ""; SaveShortcuts(); } }; rows.Add(me.row); return me;
     }
     static bool IsSwitch(Row r) { if (r.change == null) return false; string v = r.value(); return v == "ON" || v == "OFF"; }
@@ -45,7 +45,7 @@ public partial class XFPerfFix
     {
         string name = pad == null ? KeyWord(k) : PadText(pad); if (k != KeyCode.None && q.key == k || pad != null && q.pad == pad) { if (pad == null) q.key = KeyCode.None; else q.pad = ""; SaveShortcuts(); SayBind(name + " no longer does \"" + q.label + "\".", Tell.Done, "KEY REMOVED"); return true; }
         var other = quicks.FirstOrDefault(z => z != q && (k != KeyCode.None ? z.key == k : z.pad == pad)); if (other != null && !(Time.unscaledTime < moveUntil && moveKey == k && movePad == pad && moveFor == ChosenPlace)) { moveKey = k; movePad = pad; moveFor = ChosenPlace; moveUntil = Time.unscaledTime + 6f; SayBind(name + " already does \"" + other.label + "\". Press it again to move it here.", Tell.Ask, "ALREADY IN USE"); return true; }
-        if (other != null) { if (pad == null) other.key = KeyCode.None; else other.pad = ""; } moveUntil = 0; if (pad == null) q.key = k; else q.pad = pad; SaveShortcuts(); SayBind(name + " now does \"" + q.label + "\". Press it here again to take it away."); return true;
+        if (other != null) { if (pad == null) other.key = KeyCode.None; else other.pad = ""; } moveUntil = 0; if (pad == null) q.key = k; else q.pad = pad; SaveShortcuts(); SayBind(name + " now does \"" + q.label + "\". Press it here again to remove it."); return true;
     }
     static string KeyTag(Quick q) { return q == null || q.key == KeyCode.None && q.pad == "" ? null : padNow && q.pad != "" ? PadText(q.pad) : q.key != KeyCode.None ? KeyWord(q.key) : null; }
 
@@ -53,8 +53,8 @@ public partial class XFPerfFix
     static Quick CarQuick(int x, int y, bool make)
     {
         string id = "car:" + x + "." + y; var q = quicks.FirstOrDefault(z => z.id == id); if (q != null || !make || x < 0 || x >= carNames.Length || y < 0 || y >= carNames[x].Length) return q; string key = x + "," + y, name = x == 0 && y == 5 ? "Your story car" : CarPart(x, y, 0) + ", " + CarPart(x, y, 1);
-        var me = new Quick { id = id, label = name, help = "Changes to this car at once. Works in practice.", why = () => !CarOpen(x) ? "This car is still locked." : CanSwap ? null : "Changing cars works in practice only." }; me.go = () => { PracticeCar.Value = key; I.StartCoroutine(I.SwapCar()); }; quicks.Add(me);
-        me.row = new Row { page = ShortPage, section = "CARS", label = name, help = me.help + " To add more, point at a car in the car list and press a key.", hide = () => me.key == KeyCode.None && me.pad == "" && binding != me, value = () => binding == me ? "PRESS IT NOW..." : ShortText(me), press = () => { binding = me; bindSaid = null; }, reset = () => { me.key = KeyCode.None; me.pad = ""; SaveShortcuts(); } }; rows.Add(me.row); return me;
+        var me = new Quick { id = id, label = name, help = "Switches to this car right away. Only works in practice.", why = () => !CarOpen(x) ? "This car is still locked." : CanSwap ? null : "You can only change cars in practice." }; me.go = () => { PracticeCar.Value = key; I.StartCoroutine(I.SwapCar()); }; quicks.Add(me);
+        me.row = new Row { page = ShortPage, section = "CARS", label = name, help = me.help + " To add more, select a car in the car list and press a key.", hide = () => me.key == KeyCode.None && me.pad == "" && binding != me, value = () => binding == me ? "PRESS IT NOW..." : ShortText(me), press = () => { binding = me; bindSaid = null; }, reset = () => { me.key = KeyCode.None; me.pad = ""; SaveShortcuts(); } }; rows.Add(me.row); return me;
     }
     static bool PointCar(string pad) { KeyCode k; if (!FreeKey(pad, out k) || k != KeyCode.None && k == openKey) return false; if (GameKey(k)) return true; int x = CarsInReach()[carX]; var q = CarQuick(x, carY, true); return q != null && GiveKey(q, k, pad); }
 

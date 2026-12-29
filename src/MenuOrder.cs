@@ -67,7 +67,7 @@ public partial class XFPerfFix
             }
         }
         foreach (var r in left) { orderFaults.Add("no place for " + r.label + " (" + r.section + ")"); int at = sorted.FindLastIndex(q => q.page == r.page); sorted.Insert(at < 0 ? sorted.Count : at + 1, r); }   // never lost: at the end of its page
-        foreach (var r in sorted.Where(q => q.section == "GHOST")) { var hid = r.hide; r.hide = () => roamOn || hid != null && hid(); }   // free roam has no laps
+        foreach (var r in sorted.Where(q => q.section == "GHOST" || q.section == "LAP TIMES")) { var hid = r.hide; r.hide = () => roamOn || hid != null && hid(); }   // free roam has no laps
         MakeFolders(sorted, closed);
         rows.RemoveAll(q => TopPage(q.page)); rows.InsertRange(0, sorted);
         // every entry of the graphics page says where it comes from

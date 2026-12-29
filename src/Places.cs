@@ -12,7 +12,7 @@ public partial class XFPerfFix
 {
     static ConfigEntry<bool> PlaceOn; static ConfigEntry<string> PlaceStore; static int placeBefore; static bool placeTest, upGrid; static int upX, upY;
     const string Foot = "on foot", Races = "races";
-    // A choice is one number: 0 is off, 1 and up is a DLSS quality.
+    // A choice is one number: 0 is off, 1 and up is a quality.
     static string[] UpNames { get { return new[] { "OFF" }.Concat(modeNames.Select(q => q.ToUpper())).ToArray(); } }
     static int UpNow { get { return UpscalerKind.Value == 0 ? 0 : UpscalerMode.Value + 1; } }
     static void UseUp(int k) { if (k == UpNow) return; UpscalerKind.Value = k == 0 ? 0 : UpFav.Value; if (k > 0) UpscalerMode.Value = k - 1; UpdateRenderScale(); }
@@ -22,14 +22,14 @@ public partial class XFPerfFix
     static Dictionary<string, int> AllPlaces { get { if (places == null) { places = new Dictionary<string, int>(); int v; foreach (var p in PlaceStore.Value.Split('|').Select(q => q.Split('=')).Where(q => q.Length == 2)) if (int.TryParse(p[1], out v) && v >= 0 && v <= modeNames.Length) places[p[0]] = v; } return places; } }
     static int PlaceChoice(string key) { int v; return AllPlaces.TryGetValue(key, out v) ? v : -1; }
     static void SetPlace(string key, int v) { if (v < 0) AllPlaces.Remove(key); else AllPlaces[key] = v; PlaceStore.Value = string.Join("|", AllPlaces.Select(q => q.Key + "=" + q.Value)); EnterPlace(SceneManager.GetActiveScene().name); }
-    static int TracksSet { get { return AllPlaces.Keys.Count(q => tracks.Contains(q)); } }
-    static string PlaceKey(string scene) { return tracks.Contains(scene) && PlaceChoice(scene) >= 0 ? scene : Place(scene); }   // the track's own choice, or the one for all races
+    static int TracksSet { get { return AllPlaces.Keys.Count(q => tracks.Contains(q) || IsRoam(q)); } }
+    static string PlaceKey(string scene) { return (tracks.Contains(scene) || IsRoam(scene) && (practice || netRace)) && PlaceChoice(scene) >= 0 ? scene : Place(scene); }   // the track's own choice, or the one for all races
 
     static void SetupPlaces(ConfigFile cfg)
     {
         PlaceOn = cfg.Bind("Upscaler", "ByPlace", false, "Separate upscaling for on foot, races and single tracks."); PlaceStore = cfg.Bind("Upscaler", "Places", "", "Written by the mod: the upscaling chosen for each place.");
         var list = new List<Row>(); Action<Row> add = r => { r.page = 0; r.section = "SCREEN"; r.wholeNote = true; r.tag = "NEW"; r.origin = "Added by this mod."; list.Add(r); };
-        add(new Row { label = "Upscaling by place", help = "Lets you use different upscaling on foot, in races and on single tracks.", value = () => PlaceOn.Value ? "ON" : "OFF", note = () => PlaceOn.Value ? "Set each one just below. It switches by itself." : "Off: the same upscaling everywhere.", change = d => SwitchPlaces(d > 0), press = () => SwitchPlaces(!PlaceOn.Value), reset = () => SwitchPlaces(false), defaultName = () => "OFF" });
+        add(new Row { label = "Upscaling by place", help = "Lets you use different upscaling on foot, in races and on single tracks.", value = () => PlaceOn.Value ? "ON" : "OFF", note = () => PlaceOn.Value ? "Set each one below. It switches automatically." : "Off: the same upscaling everywhere.", change = d => SwitchPlaces(d > 0), press = () => SwitchPlaces(!PlaceOn.Value), reset = () => SwitchPlaces(false), defaultName = () => "OFF" });
         foreach (var k in new[] { Foot, Races })
         {
             var key = k; add(new Row { label = k == Foot ? "   On foot" : "   In races", hide = () => !PlaceOn.Value, help = k == Foot ? "Used whenever you are on foot." : "Used on every track without its own setting.", value = () => UpNames[Mathf.Max(0, PlaceChoice(key))], note = () => Place(SceneManager.GetActiveScene().name) == key && PlaceKey(SceneManager.GetActiveScene().name) == key ? "In use right now." : "Not in use where you are now.",
@@ -89,7 +89,7 @@ public partial class XFPerfFix
                 int hx = x, hy = y; if (popRow == null) Hot(r, () => { upX = hx; upY = hy; }, OpenUpChoices);
             }
         }
-        float fy = top + h - 70 * u; Fill(new Rect(left + 24 * u, fy, w - 48 * u, 1 * u), new Color(1, 1, 1, 0.25f)); Draw(new Rect(left + 24 * u, fy + 8 * u, w - 48 * u, 26 * u), "Lower qualities are faster. Your choice is used every time you drive that track.", Color.white, TextAnchor.MiddleLeft, 15 * u); Keys(new Rect(left + 24 * u, fy + 38 * u, w - 48 * u, 24 * u), "A / Enter: choose    Y / R: same as races    B / Esc: back", dim, TextAnchor.MiddleLeft, 14 * u);
+        float fy = top + h - 70 * u; Fill(new Rect(left + 24 * u, fy, w - 48 * u, 1 * u), new Color(1, 1, 1, 0.25f)); Draw(new Rect(left + 24 * u, fy + 8 * u, w - 48 * u, 26 * u), "Lower quality is faster. Your choice is used every time you drive on that track.", Color.white, TextAnchor.MiddleLeft, 15 * u); Keys(new Rect(left + 24 * u, fy + 38 * u, w - 48 * u, 24 * u), "A / Enter: choose    Y / R: same as races    B / Esc: back", dim, TextAnchor.MiddleLeft, 14 * u);
         if (popRow == upRow) { upRow.valueAt = at; DrawChoices(at.x, at.width, u, accent, dim); }
     }
 }

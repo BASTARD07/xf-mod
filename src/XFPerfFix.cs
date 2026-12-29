@@ -14,13 +14,16 @@ using UnityEngine;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.SceneManagement;
 
-// Performance fixes for XF Extreme Formula. Gameplay is unchanged unless infinite jump is switched on (F6, off by default).
+// XF Mod for XF Extreme Formula: the start of the mod, its settings and the changes to the game's light, shadows and frame rate.
 [BepInDependency("local.xf.gate")]
-[BepInPlugin("local.xf.perffix", "XF Performance Fix", XFPerfFix.Version)]
+[BepInPlugin("local.xf.perffix", "XF Mod", XFPerfFix.Version)]
 public partial class XFPerfFix : BaseUnityPlugin
 {
     internal static XFPerfFix I;
-    internal static ConfigEntry<bool> ReuseTexture, HonorFpsLimit, SkipUnusedGI, FastOverkill, FastReflections, FixAO, ShadowsOff, RealShadowSizes, RealResolutions, FastMenus, Record, ProfileScripts, AutoCompare;
+    internal static ConfigEntry<bool> ReuseTexture, HonorFpsLimit, SkipUnusedGI, FastOverkill, FastReflections, FixAO, ShadowsOff, RealShadowSizes, RealResolutions, FastMenus, Record;
+#if !RELEASE
+    internal static ConfigEntry<bool> ProfileScripts, AutoCompare;
+#endif
     internal static ConfigEntry<KeyCode> ToggleKey;
     internal static ConfigEntry<KeyCode> LightKey, JumpKey;
     internal static ConfigEntry<int> OverkillRays, OverkillSteps, OverkillSmoothing;
@@ -55,9 +58,11 @@ public partial class XFPerfFix : BaseUnityPlugin
         LightKey = Config.Bind("Testing", "LightSwapKey", KeyCode.F7, "Swaps the lighting while playing: clean / original overkill / off. Needs Global Illumination on OVERKILL.");
         JumpKey = Config.Bind("Extras", "InfiniteJumpKey", KeyCode.F6, "Turns infinite jump on/off while walking around. Always starts off.");
         ToggleKey = Config.Bind("Testing", "ToggleKey", KeyCode.F8, "Turns every fix on/off while playing, for comparing.");
-        Record = Config.Bind("Testing", "RecordPerformance", false, "For testing. Writes performance numbers to BepInEx/XFPerf.log.");
+        Record = Config.Bind("Testing", "RecordPerformance", false, "For troubleshooting. Writes performance numbers to BepInEx/XFPerf.log.");
+#if !RELEASE
         ProfileScripts = Config.Bind("Testing", "ProfileScripts", false, "Time every game script. Costs some speed; for diagnosis only.");
         AutoCompare = Config.Bind("Testing", "AutoCompare", false, "Swap the fixes on/off every 10 seconds, for testing.");
+#endif
 
         var h = new Harmony("local.xf.perffix");
         Patch(h, typeof(SeeaviewTexture), "LateUpdate", nameof(SeeaviewPrefix), null);
@@ -77,19 +82,21 @@ public partial class XFPerfFix : BaseUnityPlugin
 
         Step("SetupUpscaler", () => SetupUpscaler(Config, h));
         Step("SetupBugFixes", () => SetupBugFixes(Config, h));
-        SkipIntro = Config.Bind("Mod menu", "SkipIntro", false, "Goes straight to the main menu when the game starts.");
+        SkipIntro = Config.Bind("Mod menu", "SkipIntro", false, "Goes straight to the main menu when you start the game.");
         Patch(h, typeof(IntroMenu), "Start", null, nameof(AfterIntroStart));
         Step("SetupMenu", () => SetupMenu(h));
         if (Record.Value)
         {
-            log = new StreamWriter(Path.Combine(Paths.BepInExRootPath, "XFPerf.log"), false) { AutoFlush = true };
+            try { log = new StreamWriter(Path.Combine(Paths.BepInExRootPath, "XFPerf.log"), false) { AutoFlush = true }; } catch (Exception e) { Logger.LogWarning("XFPerf.log: " + e.Message); }
             W("start " + DateTime.Now + "  RT=" + SystemInfo.supportsRayTracing + " inlineRT=" + SystemInfo.supportsInlineRayTracing + " RTshaders=" + SystemInfo.supportsRayTracingShaders + "  API=" + SystemInfo.graphicsDeviceType + "  threading=" + SystemInfo.renderingThreadingMode + "  unity=" + Application.unityVersion);
             StartRecorders();
 #if !RELEASE
             StartCoroutine(Remote());
 #endif
             Application.logMessageReceived += (text, trace, kind) => { if (kind == LogType.Exception && NewFault(text + trace)) W("  ERROR " + text + " | " + trace.Replace("\n", " < ").Substring(0, Mathf.Min(260, trace.Replace("\n", " < ").Length))); };
+#if !RELEASE
             if (ProfileScripts.Value) InstallProfiler(h);
+#endif
         }
         SceneManager.sceneLoaded += (s, m) => { if (s.name == "MENU - MAIN MENU") { StartedWell(); LeavePractice(); SayLater(); } else if (m == LoadSceneMode.Single && practice && visiting == null && !travelling && (s.name == "MENU - SINGLE RACE" || s.name == "MENU - CUP SELECT")) { W("practice left through the game's own menu"); LeavePractice(); } W("SCENE " + s.name + " (" + s.buildIndex + ") " + m); ApplyState(); if (testRun) StartCoroutine(DumpLater(s.name)); if (m == LoadSceneMode.Single) { scaled.RemoveWhere(q => q == null); foreach (var k in onTop.Keys.Where(q => q == null).ToList()) onTop.Remove(k); } };
         Application.quitting += StopStats; Application.quitting += MineBack;   // closed by the player, wherever that was: not a failed start
@@ -148,8 +155,8 @@ public partial class XFPerfFix : BaseUnityPlugin
     static int lightMode; float labelUntil; string label = "";
     void SwapLight()
     {
-        if (GraphicsEditor.CurrentSettings.GI_Quality != 3) label = "Set Global Illumination to OVERKILL to compare lighting";
-        else { lightMode = (lightMode + 1) % 3; ApplyState(); label = "Lighting: " + new[] { "REBUILT (mod)", "ORIGINAL OVERKILL (other fixes still on)", "OFF" }[lightMode]; W("LIGHT " + label); ResetWindow(); }
+        if (GraphicsEditor.CurrentSettings.GI_Quality != 3) label = "Set Bounced light to OVERKILL to compare it";
+        else { lightMode = (lightMode + 1) % 3; ApplyState(); label = "Bounced light: " + new[] { "MODIFIED", "ORIGINAL", "OFF" }[lightMode]; W("LIGHT " + label); ResetWindow(); }
         labelUntil = Time.realtimeSinceStartup + 2.5f;
     }
     GUIStyle style;
@@ -356,13 +363,17 @@ public partial class XFPerfFix : BaseUnityPlugin
         if (Input.GetKeyDown(ToggleKey.Value)) { Swap("key"); label = "Fixes and changes " + (On ? "ON" : "OFF"); labelUntil = Time.realtimeSinceStartup + 2.5f; }
         if (Input.GetKeyDown(LightKey.Value)) SwapLight();
         if (Input.GetKeyDown(JumpKey.Value)) { infiniteJump = !infiniteJump; label = "Infinite jump " + (infiniteJump ? "ON" : "OFF"); labelUntil = Time.realtimeSinceStartup + 2.5f; }
-        if (AutoCompare.Value && Time.realtimeSinceStartup - lastSwap > Window + 0.5f) { Flush(); Swap("auto"); }
+        bool comparing = false;
+#if !RELEASE
+        comparing = AutoCompare.Value;
+        if (comparing && Time.realtimeSinceStartup - lastSwap > Window + 0.5f) { Flush(); Swap("auto"); }
+#endif
         if (log == null) return;
         frames.Add(Time.unscaledDeltaTime * 1000f);
         foreach (var r in recs) if (r.Value.Valid) { double d; sums.TryGetValue(r.Key, out d); sums[r.Key] = d + r.Value.LastValue; }
         FrameTimingManager.CaptureFrameTimings();
         if (FrameTimingManager.GetLatestTimings(1, ft) > 0) { gpu += ft[0].gpuFrameTime; cpuMain += ft[0].cpuMainThreadFrameTime; cpuRender += ft[0].cpuRenderThreadFrameTime; ftN++; }
-        if (!manual && !AutoCompare.Value && Time.realtimeSinceStartup - windowStart > Window) Flush();
+        if (!manual && !comparing && Time.realtimeSinceStartup - windowStart > Window) Flush();
     }
 
     void Swap(string why)

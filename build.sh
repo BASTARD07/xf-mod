@@ -1,6 +1,8 @@
 #!/bin/bash
-# Builds the mod against the game's own files. Usage: build.sh <BepInEx core folder>
-G="/c/Program Files (x86)/Steam/steamapps/common/XF Extreme Formula/XF ExtremeFormula_Data/Managed"
+# Builds the mod against the game's own files. For Windows with Git Bash, the .NET SDK and the game installed. Usage: build.sh <BepInEx core folder>
+# Other places: GAME="<game folder>" CSC="<csc.dll of the .NET SDK>" bash build.sh ...
+G="${GAME:-/c/Program Files (x86)/Steam/steamapps/common/XF Extreme Formula}/XF ExtremeFormula_Data/Managed"
+CSC="${CSC:-$(ls -d "/c/Program Files/dotnet/sdk/"*/Roslyn/bincore/csc.dll | sort -V | tail -1)}"
 cd "$(dirname "$0")"
 refs=(); for d in "$G"/*.dll; do case "$(basename "$d")" in Unity.VisualScripting*|AmplifyShader*) ;; *) refs+=("-r:$(cygpath -w "$d")");; esac; done
 # the order matters: values that are set at the start are set file by file
@@ -27,6 +29,6 @@ tests=(
 )
 [ -n "$RELEASE" ] && tests=()
 files=(); for n in "${mod[@]}"; do files+=("src/$n.cs"); done; for n in "${tests[@]}"; do files+=("src/tests/$n.cs"); done
-dotnet "C:/Program Files/dotnet/sdk/10.0.401/Roslyn/bincore/csc.dll" -nologo -noconfig -nostdlib -target:library -optimize+ -langversion:latest -nowarn:0282,1701,1702,0618,0649 "${refs[@]}" "-r:$1/0Harmony.dll" "-r:$1/BepInEx.dll" ${RELEASE:+-define:RELEASE} -out:${OUT:-XFPerfFix.dll} "${files[@]}" || exit 1
+dotnet "$CSC" -nologo -noconfig -nostdlib -target:library -optimize+ -langversion:latest -nowarn:0282,1701,1702,0618,0649 "${refs[@]}" "-r:$1/0Harmony.dll" "-r:$1/BepInEx.dll" ${RELEASE:+-define:RELEASE} -out:${OUT:-XFPerfFix.dll} "${files[@]}" || exit 1
 # the small part that runs before the game's graphics start
-dotnet "C:/Program Files/dotnet/sdk/10.0.401/Roslyn/bincore/csc.dll" -nologo -noconfig -nostdlib -target:library -optimize+ "-r:$(cygpath -w "$G/mscorlib.dll")" "-r:$(cygpath -w "$G/netstandard.dll")" "-r:$(cygpath -w "$G/System.Core.dll")" "-r:$(cygpath -w "$G/System.dll")" "-r:$1/BepInEx.dll" "-r:$1/Mono.Cecil.dll" -out:src/early/XFEarly.dll src/early/XFEarly.cs
+dotnet "$CSC" -nologo -noconfig -nostdlib -target:library -optimize+ "-r:$(cygpath -w "$G/mscorlib.dll")" "-r:$(cygpath -w "$G/netstandard.dll")" "-r:$(cygpath -w "$G/System.Core.dll")" "-r:$(cygpath -w "$G/System.dll")" "-r:$1/BepInEx.dll" "-r:$1/Mono.Cecil.dll" -out:src/early/XFEarly.dll src/early/XFEarly.cs

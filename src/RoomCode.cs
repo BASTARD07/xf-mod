@@ -32,9 +32,9 @@ public partial class XFPerfFix
         var there = net.Others; foreach (var id in netOut.Where(q => (q.Value == 3 || q.Value == 4) && !there.Contains(q.Key)).Select(q => q.Key).ToList()) { netOut.Remove(id); knocks.Remove(id); }
         foreach (var id in there)
         {
-            byte why; bool known = netOut.TryGetValue(id, out why); if (known && why != 3) { float since; if (!stays.TryGetValue(id, out since)) stays[id] = t; else if (since > 0 && t - since > 12f) { stays[id] = -1; Toast("ONLINE", Short(net.NameOf(id), 24) + " was sent out but does not leave. Nobody hears them, but they take up a place. A new room has a new code."); toastUntil = t + 9f; } } if (!known && (letIn.Contains(id) || net.Friend(id))) continue; if (known && why != 3) continue;
+            byte why; bool known = netOut.TryGetValue(id, out why); if (known && why != 3) { float since; if (!stays.TryGetValue(id, out since)) stays[id] = t; else if (since > 0 && t - since > 12f) { stays[id] = -1; Toast("ONLINE", Short(net.NameOf(id), 24) + " was removed but hasn't left. Nobody receives anything from them, but they take up a slot. A new room has a new code."); toastUntil = t + 9f; } } if (!known && (letIn.Contains(id) || net.Friend(id))) continue; if (known && why != 3) continue;
             if (NetWho.Value == 0) { if (why != 2) { netOut[id] = 2; nextOut = 0; } continue; }
-            float at; if (!known || !knocks.TryGetValue(id, out at)) { netOut[id] = 3; knocks[id] = at = t; nextOut = 0; Toast("ONLINE", Short(net.NameOf(id), 24) + " would like to join, but is not your Steam friend. Answer " + (netGrid ? "in the list." : "on the room page.")); toastUntil = t + 8f; }
+            float at; if (!known || !knocks.TryGetValue(id, out at)) { netOut[id] = 3; knocks[id] = at = t; nextOut = 0; Toast("ONLINE", Short(net.NameOf(id), 24) + " wants to join, but isn't your Steam friend. Answer " + (netGrid ? "in the list." : "on the room page.")); toastUntil = t + 8f; }
             if (netRace && netState != NetState.Done) knocks[id] = Mathf.Max(at, t - KnockFor + 30f);   // nobody can answer in the middle of a race
             else if (t - at > KnockFor) { netOut[id] = 4; nextOut = 0; }
         }
@@ -43,12 +43,12 @@ public partial class XFPerfFix
     static void OpenDoor(ulong id)
     {
         if (net == null || !NetHost || !netOut.ContainsKey(id)) return; string n = Short(net.NameOf(id), 24); OpenLobbyList("LET " + n + " IN?", new[] { "NO, KEEP THEM OUT", "YES, LET THEM IN" }, -1, k => { byte why; if (net == null || !NetHost || !netOut.TryGetValue(id, out why) || why != 3) return; knocks.Remove(id); if (k == 1) { letIn.Add(id); netOut.Remove(id); nextHello = 0; } else { netOut[id] = 5; nextOut = 0; } });
-        if (lobbyPop != null) lobbyPop.notes = new List<string> { "They leave and cannot come back into this room.", "Only say yes if you know who this is." };
+        if (lobbyPop != null) lobbyPop.notes = new List<string> { "They leave and can't come back to this room.", "Only say yes if you know who this is." };
     }
     static void DoorRows(List<LobbyRow> l)
     {
-        if (NetHost) foreach (var id in AtTheDoor) { ulong who = id; l.Insert(0, new LobbyRow { label = "LET SOMEBODY IN?", value = Short(net.NameOf(id), 24).ToUpperInvariant(), note = "They know the room code or were invited, but are not your Steam friend. Nobody hears or sees them until you say yes.", press = () => OpenDoor(who) }); }
-        else if (waitLet) l.Insert(0, new LobbyRow { label = "WAITING FOR THE HOST", value = "", note = "You are not a Steam friend of the host, so they are asked first.", press = () => { } });
+        if (NetHost) foreach (var id in AtTheDoor) { ulong who = id; l.Insert(0, new LobbyRow { label = "LET SOMEBODY IN?", value = Short(net.NameOf(id), 24).ToUpperInvariant(), note = "They have the room code or an invite, but aren't your Steam friend. Nobody sees them until you say yes.", press = () => OpenDoor(who) }); }
+        else if (waitLet) l.Insert(0, new LobbyRow { label = "WAITING FOR THE HOST", value = "", note = "You aren't on the host's Steam friends list, so they're asked first.", press = () => { } });
     }
-    static string OutWords(byte why) { return why == 2 ? "Only friends of the host can be in this room." : why == 4 ? "The host has not answered." : why == 5 ? "The host did not let you in." : "The host removed you from the room."; }
+    static string OutWords(byte why) { return why == 2 ? "Only friends of the host can be in this room." : why == 4 ? "The host hasn't answered." : why == 5 ? "The host didn't let you in." : "The host removed you from the room."; }
 }

@@ -15,7 +15,7 @@ public partial class XFPerfFix
         OpenCalendar(); yield return shot("calendar"); clear(); page = SavesPage; selected = FirstOn(SavesPage); if (Directory.Exists(CampRoot)) { OpenCamps(); yield return shot("camps"); } clear(); OpenKestrel(); yield return new WaitForSecondsRealtime(1.5f); yield return shot("kestrel"); clear();
         page = LookPage; selected = rows.FindIndex(q => q.page == LookPage); PageChanged(); yield return shot("look"); selected = rows.FindIndex(q => q.page == LookPage && q.label == "Font"); OpenChoices(rows[selected]); yield return shot("list"); popRow = null; OpenWheel(); yield return shot("wheel"); clear();
         page = ShortPage; selected = rows.FindIndex(q => q.page == ShortPage); PageChanged(); yield return shot("shortcuts"); page = 1; selected = rows.FindIndex(q => q.label == "Autopilot"); PageChanged(); Bubble(Tell.Ask, "ARE YOU SURE?", "Press again to leave the room.", 6f); yield return shot("bubble"); OpenSearch(true); searchText = "blurry"; yield return shot("search"); clear(); StartName("My playlist", q => { }, 24, "NAME OF THE PLAYLIST"); yield return shot("name"); clear(); OpenMenu(false);
-        Toast("NOT POSSIBLE", "No rewind while practicing together."); yield return shot("toast"); W("  STYLE done, look " + styleNames[LookStyle.Value]);
+        Toast("NOT POSSIBLE", "Rewind is disabled while practicing together."); yield return shot("toast"); W("  STYLE done, look " + styleNames[LookStyle.Value]);
     }
     IEnumerator StyleShot(string n) { yield return new WaitForSecondsRealtime(0.45f); ScreenCapture.CaptureScreenshot(Path.Combine(BepInEx.Paths.BepInExRootPath, "style_" + n + ".png")); yield return new WaitForSecondsRealtime(0.4f); }
 }

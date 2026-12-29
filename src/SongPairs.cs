@@ -29,11 +29,11 @@ public partial class XFPerfFix
     // A song can turn into one other song only, so the list never contradicts itself.
     static bool SetPair(SongPair edit, Song a, Song b)
     {
-        if (a == b) { SayPair("A song cannot turn into itself. Pick another one."); return false; } var other = pairs.FirstOrDefault(q => q.a == a && q != edit); if (other != null) { SayPair(SongName(a) + " already turns into " + SongName(other.b) + ". Change that pair instead."); return false; }
+        if (a == b) { SayPair("A song can't switch to itself. Pick another one."); return false; } var other = pairs.FirstOrDefault(q => q.a == a && q != edit); if (other != null) { SayPair(SongName(a) + " already turns into " + SongName(other.b) + ". Change that pair instead."); return false; }
         if (edit == null) { edit = new SongPair(); pairs.Add(edit); } string oldKey = edit.a == null ? null : edit.Item.loop; edit.a = a; edit.b = b; if (oldKey != null && oldKey != edit.Item.loop) SwapKey(oldKey, edit.Item.loop); SavePairs(); SayPair("Saved: " + SongName(a) + " turns into " + SongName(b) + "."); return true;
     }
     static void SwapPair(SongPair p) { SetPair(p, p.b, p.a); }
-    static void DropPair(SongPair p) { pairs.Remove(p); SwapKey(p.Item.loop, p.a.loop); SavePairs(); SayPair("Removed: " + SongName(p.a) + " no longer turns into another song."); }
+    static void DropPair(SongPair p) { pairs.Remove(p); SwapKey(p.Item.loop, p.a.loop); SavePairs(); SayPair("Removed: " + SongName(p.a) + " no longer switches to another song."); }
 
     static void PickFor(int step, SongPair edit, Song first) { pairStep = step; pairEdit = edit; pairFirst = first; pairSaid = null; ShowSong(step == 1 ? first : edit != null ? edit.b : first); if (step == 2 && edit == null) { songX = Array.IndexOf(songGroups, "FINAL LAPS"); songY = 0; } songGrid = true; }
     static void ShowSong(Song s) { if (s == null || !songColumns.Any(q => q.Contains(s))) { songX = pairStep == 0 ? 0 : 1; songY = 0; return; } songX = songColumns.FindIndex(q => q.Contains(s)); songY = songColumns[songX].IndexOf(s); }
@@ -47,7 +47,7 @@ public partial class XFPerfFix
     static void PairPress(int y, int side)
     {
         var pairs = ShownPairs;         if (y < pairs.Count) { if (side == 0) PickFor(1, pairs[y], pairs[y].a); else PickFor(2, pairs[y], pairs[y].a); return; } if (y == pairs.Count) { PickFor(1, null, null); return; }
-        if (PairStore.Value == "") { SayPair("These are the game's own pairs already."); return; } if (Time.unscaledTime - pairSure > 4f) { pairSure = Time.unscaledTime; SayPair("This removes your own pairs. Press again to do it."); return; } pairSure = -10; PairStore.Value = ""; LoadPairs(); SavePairs(); pairY = ShownPairs.Count; SayPair("Back to the game's own pairs.");
+        if (PairStore.Value == "") { SayPair("These are already the game's own pairs."); return; } if (Time.unscaledTime - pairSure > 4f) { pairSure = Time.unscaledTime; SayPair("This removes your own pairs. Press again to confirm."); return; } pairSure = -10; PairStore.Value = ""; LoadPairs(); SavePairs(); pairY = ShownPairs.Count; SayPair("Back to the game's own pairs.");
     }
 
     // ------------------------------------------------------------ listening
@@ -63,7 +63,7 @@ public partial class XFPerfFix
     IEnumerator PlayChange(Song a, Song b)
     {
         songBusy = true; MakeDecks(); yield return FetchSong(a); yield return FetchSong(b); if (a.b != null && b.b != null) { Ready(a.b); Ready(b.a); Ready(b.b); float t0 = Time.unscaledTime; while (Time.unscaledTime - t0 < 4f && (a.b.loadState == AudioDataLoadState.Loading || b.b.loadState == AudioDataLoadState.Loading)) yield return null; }
-        songBusy = false; if (!jukeOn) yield break; if (a.b == null || b.b == null) { SayPair("One of these songs could not be found."); yield break; }
+        songBusy = false; if (!jukeOn) yield break; if (a.b == null || b.b == null) { SayPair("One of these songs couldn't be found."); yield break; }
         StopJuke(); RouteJuke(); following = false; nowSong = a; tail = b; var known = pairs.FirstOrDefault(q => q.a == a && q.b == b); nowItem = known == null ? a : known.Item; double at = AudioSettings.dspTime + 0.2, len = LoopOf(a), lead = Math.Min(6, len / 2); juke[1].clip = a.b; juke[1].timeSamples = (int)((len - lead) * a.b.frequency); juke[1].PlayScheduled(at); tailAt = at + lead; juke[1].SetScheduledEndTime(tailAt); songStart = tailAt - len * Rounds(a); songEnd = StartDeck(1, b, tailAt) + LoopOf(b) * Rounds(b); MusicApply();
     }
     // A changed pair counts for the song that is playing too, unless it has already turned.
@@ -95,7 +95,7 @@ public partial class XFPerfFix
             for (int k = 0; k < 3; k++) { var b = new Rect(x1 + side + 8 * u + k * 75 * u, ry, 70 * u, rh); Fill(b, new Color(1, 1, 1, 0.2f)); Draw(b, names[k], Color.white, TextAnchor.MiddleCenter, 13 * u, true); Hot(b, null, acts[k]); }
         }
         bool idle = JukeSource.Value != 1 && !JukeJoin.Value && !JukeFollow.Value; float fy = top + h - 86 * u; Fill(new Rect(left + 24 * u, fy, w - 48 * u, 1 * u), new Color(1, 1, 1, 0.25f));
-        Draw(new Rect(left + 24 * u, fy + 8 * u, w - 48 * u, 26 * u), pairSaid != null && Time.unscaledTime - pairSaidAt < 5f ? pairSaid : idle ? "Pairs are not used right now: \"Play pairs together\" and \"Follow the race\" are both off." : "Add pairs to your playlist from the song list. Any song can turn into any other.", idle ? new Color(1f, 0.8f, 0.4f) : Color.white, TextAnchor.MiddleLeft, 15 * u);
+        Draw(new Rect(left + 24 * u, fy + 8 * u, w - 48 * u, 26 * u), pairSaid != null && Time.unscaledTime - pairSaidAt < 5f ? pairSaid : idle ? "Pairs aren't used right now: \"Play pairs together\" and \"Follow the race\" are both off." : "Add pairs to your playlist from the song list. Any song can switch to any other.", idle ? new Color(1f, 0.8f, 0.4f) : Color.white, TextAnchor.MiddleLeft, 15 * u);
         Keys(new Rect(left + 24 * u, fy + 46 * u, w - 48 * u, 24 * u), "A / Enter: choose the song    X / C: listen to the change    Y / R: swap    R2 / F: remove    B / Esc: back", dim, TextAnchor.MiddleLeft, 14 * u);
     }
 }

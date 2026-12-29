@@ -18,7 +18,6 @@ public partial class XFPerfFix
     static void SetupLookAround() { Camera.onPreCull += LookPre; Camera.onPostRender += LookPost; }
     // The game treats a moving mouse like the right stick. In the menu only a real stick counts: with the mouse one looks around by pressing it beside the menu and dragging.
     static float OnStick(Rewired.Player p, string axis) { try { return p.IsCurrentInputSource(axis, Rewired.ControllerType.Joystick) ? p.GetAxis(axis) : 0f; } catch { return 0f; } }
-    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern void mouse_event(uint what, int dx, int dy, uint data, UIntPtr extra);   // for the test only
     // The mouse: pressed beside the menu, not on it.
     static bool LookMouse(Rect panel, Vector2 at)
     {

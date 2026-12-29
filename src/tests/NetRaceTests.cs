@@ -8,6 +8,8 @@ using UnityEngine;
 // Tests for NetRace.cs. Not part of the download.
 public partial class XFPerfFix
 {
+    IEnumerator Card(float best, float last, float speed, bool isNew, bool counts) { cardTime = 29.241f; cardBest = best; cardLast = last; cardSpeed = speed; cardNew = isNew; cardCounts = counts; cardOwn = false; cardFly = true; cardAt = Time.unscaledTime; yield return new WaitForSecondsRealtime(1.25f); }
+    static bool Shows(Transform t, Transform top) { for (; t != null && t != top; t = t.parent) if (!t.gameObject.activeSelf) return false; return true; }
     // Sends the own car through the pretend connection and compares what comes out with where the car really was.
     IEnumerator NetTest()
     {

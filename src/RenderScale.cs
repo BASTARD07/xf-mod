@@ -65,9 +65,9 @@ public partial class XFPerfFix
     static void WorldRow(ConfigFile cfg)
     {
         WorldHeight = cfg.Bind("Look", "WorldHeight", 0, new ConfigDescription("The height in lines picked for the 3D world. Only makes the percentage exact. 0: none picked.", new AcceptableValueRange<int>(0, 8640)));
-        rows.Add(new Row { page = 0, section = "SCREEN", label = "3D resolution", wholeNote = true, tag = "NEW", origin = "Added by this mod.", defaultName = () => "same as the screen", help = "The size of the 3D world only. Lower is faster. Menus and text stay as sharp as the screen. Fine-tune it with Render scale.",
+        rows.Add(new Row { page = 0, section = "SCREEN", label = "3D resolution", wholeNote = true, tag = "NEW", origin = "Added by this mod.", defaultName = () => "same as the screen", help = "The resolution of the 3D world. Lower is faster. Menus and text stay sharp. Fine-tune it with Render scale.",
             value = () => { var s = WorldSize(); int i = WorldPick(); return (i < 0 ? s.x + " x " + s.y : SizeText(WorldHeights()[i])) + (Mathf.Abs(s.y - Screen.height) <= 2 ? " (SCREEN)" : ""); },
-            note = () => Mathf.Abs(WorldSize().y - Screen.height) <= 2 ? UpscalerOn ? "Full size, with the upscaler for clean edges." : "The same size as the screen." : UpscalerOn ? UpName + " rebuilds it to " + Screen.width + " x " + Screen.height + "." : "Stretched to " + Screen.width + " x " + Screen.height + ". Upscaling would look better.",
+            note = () => Mathf.Abs(WorldSize().y - Screen.height) <= 2 ? UpscalerOn ? "Full resolution, with the upscaler smoothing the edges." : "The same as the screen resolution." : UpscalerOn ? UpName + " rebuilds it to " + Screen.width + " x " + Screen.height + "." : "Stretched to " + Screen.width + " x " + Screen.height + ". Upscaling would look sharper.",
             change = d => { var l = WorldHeights(); int h = WorldSize().y, i = WorldPick(); if (i >= 0) i = Mathf.Clamp(i - d, 0, l.Count - 1); else { i = d > 0 ? l.FindLastIndex(q => q > h) : l.FindIndex(q => q < h); if (i < 0) i = d > 0 ? 0 : l.Count - 1; } if (Mathf.Abs(l[i] - h) > 2) PickWorld(l[i]); },
             list = () => WorldHeights().Select(q => SizeText(q) + (q == Screen.height ? " (SCREEN)" : "")).ToArray(), now = () => WorldPick(), pick = k => { var l = WorldHeights(); if (k >= 0 && k < l.Count) PickWorld(l[k]); }, reset = () => PickWorld(Screen.height) });
     }
@@ -98,7 +98,7 @@ public partial class XFPerfFix
                 { name = "XF world", filterMode = FilterMode.Bilinear, useMipMap = false };
             if (!world.Create())
             {
-                W0("could not make a picture of " + size); Destroy(world); world = old; StopRenderScale(); RenderScale.Value = 100; if (UpscalerOn) UpscalerKind.Value = 0; Toast("CAREFUL", "Your graphics card could not draw at that size, so Render scale is back at 100%."); return;
+                W0("could not make a picture of " + size); Destroy(world); world = old; StopRenderScale(); RenderScale.Value = 100; if (UpscalerOn) UpscalerKind.Value = 0; Toast("CAREFUL", "Your graphics card couldn't render at that size, so Render scale is back at 100%."); return;
             }
             foreach (var c in scaled) if (c != null && c.targetTexture == old) c.targetTexture = world;
             if (old != null) { old.Release(); Destroy(old); }

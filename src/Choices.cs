@@ -46,7 +46,7 @@ public partial class XFPerfFix
         set("Aspect ratio", () => Shapes().ToArray(), () => Shapes().IndexOf(ShapeOf(ShownSize())), k => PickSize(SizesIn(Shapes()[k])[0]));
         set("Screen resolution", () => SizesIn(ShapeOf(ShownSize())).Select(i => { var v = SizeOf(i); return v.x + " x " + v.y + (i == 0 ? " (MONITOR)" : ""); }).ToArray(), () => Mathf.Max(0, SizesIn(ShapeOf(ShownSize())).FindIndex(i => SizeOf(i) == SizeOf(ShownSize()))), k => PickSize(SizesIn(ShapeOf(ShownSize()))[k]));
         Action after = () => { StartCost(); UpdateRenderScale(); };
-        set("Upscaling quality", () => modeNames.Select(q => q.ToUpper()).ToArray(), () => UpscalerMode.Value, k => { UpscalerMode.Value = k; after(); });
+        set("Upscaling quality", () => modeNames.Select((q, k) => ModeName(k).ToUpper()).ToArray(), () => UpscalerMode.Value, k => { UpscalerMode.Value = k; after(); });
         int[] models = { 0, 11, 12, 13 }; set("DLSS model", () => new[] { "AUTOMATIC", "K (DLSS 4)", "L (DLSS 4.5)", "M (DLSS 4.5)" }, () => Mathf.Max(0, Array.IndexOf(models, DlssPreset.Value)), k => { DlssPreset.Value = models[k]; after(); });
         set("Low latency", () => latencyNames, () => LatencyMode.Value, k => { StartCost(); LatencyMode.Value = k; });
         set("On-screen numbers", () => new[] { "OFF", "FPS", "FPS + LOWS", "FULL" }, () => PerfLevel.Value, k => { PerfLevel.Value = k; nextSum = 0; }); int[] secs = { 2, 5, 10, 20 }; set("Graph length", () => secs.Select(q => q + " SECONDS").ToArray(), () => Mathf.Max(0, Array.IndexOf(secs, GraphSeconds.Value)), k => GraphSeconds.Value = secs[k]);

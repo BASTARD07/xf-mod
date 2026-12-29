@@ -18,10 +18,10 @@ public partial class XFPerfFix
         foreach (var r in rows.Where(q => q.section == "ON FOOT" && !q.label.StartsWith("Reset"))) say(r, "SAVED", "Story and challenge progress is still saved while you use this.");
         foreach (var r in rows.Where(q => q.section == "IN THE CAR" && !q.label.StartsWith("Reset"))) say(r, "SAVED", "Story and cups are saved, lap records are not.");
         Action<string, string, string> named = (label, kind, text) => { var r = rows.FirstOrDefault(q => q.label == label); if (r != null) say(r, kind, text); else I.Logger.LogError("Notice without an option: " + label); };
-        named("Safe saves", "CAREFUL", "Best left on. Without it, a crash while saving can lose your save."); named("Fixes and changes", "SAFE", "What protects your save stays on, whatever you choose here."); named("Protect my progress", "CAREFUL", "Best left on. Without it, some faults can cost you story progress."); named("Missing rewards", "CAREFUL", "Best left on. Without it, some rewards are not handed out."); named("Keep time trial records", "CAREFUL", "Best left on. Without it, you can lose a new record when you restart.");
+        named("Safe saves", "CAREFUL", "Best left on. Without it, a crash while saving can lose your save."); named("Fixes and changes", "SAFE", "Save protection stays on, whatever you choose here."); named("Protect my progress", "CAREFUL", "Best left on. Without it, some faults can cost you story progress."); named("Missing rewards", "CAREFUL", "Best left on. Without it, some rewards aren't given out."); named("Keep time trial records", "CAREFUL", "Best left on. Without it, you can lose a new record when you restart.");
         named("Single race", "SAVED", "A normal race. Anything you earn is saved."); named("Time trial", "SAVED", "A normal time trial. Your lap records are saved."); named("Cups", "SAVED", "A normal cup. Anything you win or unlock is saved.");
-        named("Proving grounds", "NOT SAVED", "Nothing here is saved. Your story and challenges stay as they are."); named("Pick a track", "NOT SAVED", "Practice never changes your story or unlocks. Saving lap records is up to you.");
-        named("Unlock all for now", "NOT SAVED", "Your save stays as it is. It is off again at the next start."); named("Unlock all in this save", "CAREFUL", "This changes your save for good. Only a save point brings the locks back.");
+        named("Proving grounds", "NOT SAVED", "Nothing here is saved. Your story and challenges aren't changed."); named("Pick a track", "NOT SAVED", "Practice never changes your story or unlocks. You can choose whether to save lap records.");
+        named("Unlock all for now", "NOT SAVED", "Your save isn't changed. This turns off when you close the game."); named("Unlock all in this save", "CAREFUL", "This changes your save permanently. You can only undo it with a save point.");
         named("Restart", "CAREFUL", "Starts this race or area over. Progress already saved is kept."); named("Quit to main menu", "CAREFUL", "Ends this race or area. Progress already saved is kept.");
         SceneManager.sceneLoaded += (s, m) => { if (m == LoadSceneMode.Single) I.StartCoroutine(I.EntryNotice()); };
     }
@@ -41,9 +41,9 @@ public partial class XFPerfFix
             if (visiting != null && scene == "MENU - STORY DAY CHANGE") Toast("NOT SAVED", "Visiting " + visiting + ": nothing here is saved."); else if (toast != null && (toast.StartsWith("Practice") || toast.StartsWith("Car cheats"))) toast = null;
             return;
         }
-        if (netRace) { if (!onlyNew) Toast("NOT SAVED", "Online race: your story, cups and lap records are not touched."); return; }
-        if (practice) { if (!onlyNew) Toast("NOT SAVED", visiting != null ? "You are visiting a story day: nothing here is saved." : roamOn ? "Free roam: drive wherever you like. Your story does not change." : "Practice: your story and lap records do not change. Ghosts are kept."); if (!onlyNew && visiting == null && !roamOn && practiceSolo && PracticeKind == "SAVED") Toast("SAVED", "Practice: lap records are saved. Story and unlocks are not touched."); }
-        else if (CarTuned && tracks.Contains(scene) && (!onlyNew || !tunedBefore)) Toast("SAVED", "Car cheats are on: lap records are not saved. Cup and story progress is still saved.");
+        if (netRace) { if (!onlyNew) Toast("NOT SAVED", "Online race: your story, cups and lap records aren't changed."); return; }
+        if (practice) { if (!onlyNew) Toast("NOT SAVED", visiting != null ? "You are visiting a story day: nothing here is saved." : roamOn ? "Free roam: drive wherever you like. Your story isn't changed." : "Practice: your story and lap records aren't changed. Ghosts are saved."); if (!onlyNew && visiting == null && !roamOn && practiceSolo && PracticeKind == "SAVED") Toast("SAVED", "Practice: lap records are saved. Your story and unlocks aren't changed."); }
+        else if (CarTuned && tracks.Contains(scene) && (!onlyNew || !tunedBefore)) Toast("SAVED", "Car cheats are on: lap records aren't saved. Cup and story progress is still saved.");
     }
     static void NoticeMenu(bool open) { if (open) tunedBefore = CarTuned; else PlaceNotice(true); }
 

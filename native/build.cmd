@@ -1,6 +1,6 @@
 @echo off
 rem Usage: build.cmd <folder with NVIDIA's DLSS files>
-call "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul 2>nul
+for /f "usebackq delims=" %%V in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath`) do call "%%V\VC\Auxiliary\Build\vcvars64.bat" >nul 2>nul
 cd /d "%~dp0"
 fxc /nologo /T cs_5_0 /O3 /E Before /Fh before.h /Vn g_Before passes.hlsl >nul || exit /b 1
 fxc /nologo /T cs_5_0 /O3 /E After /Fh after.h /Vn g_After passes.hlsl >nul || exit /b 1

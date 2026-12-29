@@ -68,7 +68,4 @@ public partial class XFPerfFix
             float angle; Vector3 axis; Quaternion.FromToRotation(b.speed, a.speed).ToAngleAxis(out angle, out axis); if (angle > 180f) angle -= 360f; angle = Mathf.Clamp(angle / d, -140f, 140f) * t; var half = Quaternion.AngleAxis(angle * 0.5f, axis); s.pos = a.pos + half * a.speed * t; s.speed = Quaternion.AngleAxis(angle, axis) * a.speed; s.rot = Quaternion.AngleAxis(angle, axis) * a.rot; return s;
         }
     }
-    // How the game's own menus blink: plays each of their animations in small steps and writes down whatever goes on and off several times.
-    static bool Shows(Transform t, Transform top) { for (; t != null && t != top; t = t.parent) if (!t.gameObject.activeSelf) return false; return true; }
-    IEnumerator Card(float best, float last, float speed, bool isNew, bool counts) { cardTime = 29.241f; cardBest = best; cardLast = last; cardSpeed = speed; cardNew = isNew; cardCounts = counts; cardOwn = false; cardFly = true; cardAt = Time.unscaledTime; yield return new WaitForSecondsRealtime(1.25f); }
 }

@@ -12,7 +12,7 @@ public partial class XFPerfFix
     static void SetupBounds(Harmony h)
     {
         I.Patch(h, typeof(CarObjectInteraction), "OnPitAction", nameof(CarOut), null); I.Patch(h, typeof(PitRespawner), "OnTriggerEnter", nameof(FootOut), null);
-        int at = rows.FindIndex(q => q.section == "IN THE CAR"); var a = new Row { section = "MAP", label = "No boundaries", help = "Leave the track without being put back or disqualified. You only return after falling for 10 seconds.", value = () => noBounds ? "ON" : "OFF", change = d => noBounds = d > 0, press = () => noBounds = !noBounds, reset = () => noBounds = false };
+        int at = rows.FindIndex(q => q.section == "IN THE CAR"); var a = new Row { section = "MAP", label = "No boundaries", help = "Leave the track without being put back or disqualified. You're only put back after falling for 10 seconds.", value = () => noBounds ? "ON" : "OFF", change = d => noBounds = d > 0, press = () => noBounds = !noBounds, reset = () => noBounds = false };
         var b = new Row { section = "MAP", label = "Reset position", help = "Returns you to the last safe spot, in the car or on foot.", value = () => "", press = () => { I.OpenMenu(false); PutBack(); } }; a.notice = b.notice = "SAVED"; a.noticeText = "Story and cups are saved, lap records are not."; b.noticeText = "Only moves you. Progress is saved as normal.";
         rows.Insert(at, b); rows.Insert(at, a);
     }
@@ -42,7 +42,7 @@ public partial class XFPerfFix
     {
         int scene = SceneManager.GetActiveScene().handle; if (scene != wallScene) { wallScene = scene; walls.Clear(); wallsOff = false; footSafe = footHome = null; } if (wallsOff == noBounds) return; wallsOff = noBounds;
         if (noBounds) { walls.Clear(); walls.AddRange(FindObjectsByType<Collider>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Where(IsWall)); foreach (var w in walls) w.enabled = false; if (walls.Count > 0) I.W("walls opened: " + string.Join(", ", walls.Select(q => q.name))); return; }
-        foreach (var w in walls) if (w != null) w.enabled = true; var ring = walls.FirstOrDefault(q => q != null && q.name == "inv"); var me = ring == null ? null : FootMe; if (me == null || !footHome.HasValue) return; var b = ring.bounds; var at = me.transform.position; if (at.x < b.min.x || at.z < b.min.z || at.z > b.max.z) MoveFoot(me, footHome.Value);   // closed again while outside: back in
+        foreach (var w in walls) if (w != null) w.enabled = true; var ring = walls.FirstOrDefault(q => q != null && q.name == "inv"); var me = ring == null ? null : FootMe; if (me == null || !footHome.HasValue) return; var b = ring.bounds; var at = me.transform.position; if (at.x < b.min.x || at.x > b.max.x || at.z < b.min.z || at.z > b.max.z) MoveFoot(me, footHome.Value);   // closed again while outside: back in
     }
     static float nextFall;
     static void WatchFalling()

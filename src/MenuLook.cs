@@ -57,12 +57,12 @@ public partial class XFPerfFix
         LookStyle = cfg.Bind("Menu look", "Style", 0, new ConfigDescription("0 like the game's race display, 1 basic.", new AcceptableValueRange<int>(0, 1)));
         add("MENU", "Style", "GAME matches the look of the race display. BASIC is plain.", () => styleNames[LookStyle.Value], step(LookStyle, 1, 0, 1), () => LookStyle.Value = 0);
         add("MENU", "Font", "The font of this menu. OpenDyslexic is made for people with dyslexia.", () => LookFont.Value.ToUpper(), d => LookFont.Value = fontsHere[(Array.IndexOf(fontsHere, LookFont.Value) + d + fontsHere.Length) % fontsHere.Length], () => LookFont.Value = "Default");
-        add("MENU", "Size", "How big this menu and its text are.", () => LookSize.Value + "%", step(LookSize, 5, 70, 140), () => LookSize.Value = 100);
+        add("MENU", "Size", "The size of this menu and its text.", () => LookSize.Value + "%", step(LookSize, 5, 70, 140), () => LookSize.Value = 100);
         add("MENU", "Color", "The highlight color. YOUR OWN opens a color wheel.", () => LookColour.Value == OwnIndex ? "YOUR OWN" : colourNames[LookColour.Value], d => LookColour.Value = (LookColour.Value + d + colourNames.Length) % colourNames.Length, () => LookColour.Value = 0);
-        add("MENU", "Background", "How solid the menu is. Lower shows more of the game behind it.", () => LookOpacity.Value + "%", step(LookOpacity, 10, 20, 140), () => LookOpacity.Value = 100);
+        add("MENU", "Background", "The opacity of the menu. Lower values show more of the game behind it.", () => LookOpacity.Value + "%", step(LookOpacity, 10, 20, 140), () => LookOpacity.Value = 100);
         add("MENU", "Menu position", "The side of the screen the menu is on.", () => sideNames[LookSide.Value], step(LookSide, 1, 0, 2), () => LookSide.Value = 0);
         add("PERFORMANCE DISPLAY", "Display size", "The size of the numbers and the graph.", () => PerfSize.Value + "%", step(PerfSize, 5, 70, 160), () => PerfSize.Value = 100);
-        add("PERFORMANCE DISPLAY", "Display background", "How solid the background is. 0% shows only the text.", () => PerfOpacity.Value + "%", step(PerfOpacity, 5, 0, 100), () => PerfOpacity.Value = 78);
+        add("PERFORMANCE DISPLAY", "Display background", "The opacity of the background. 0% shows only the text.", () => PerfOpacity.Value + "%", step(PerfOpacity, 5, 0, 100), () => PerfOpacity.Value = 78);
         rows.Add(new Row { page = LookPage, section = "ALL", label = "Reset the menu look", help = "Resets everything on this page.", value = () => "", press = ResetLook });
         rows.Insert(rows.FindIndex(q => q.label == "Skip the intro"), new Row { page = 2, section = "THIS MENU", label = "Menu look", help = "Style, font, size, color and position of this menu.", value = () => LookIsNormal ? "NORMAL" : "YOUR OWN", press = () => { page = LookPage; selected = rows.FindIndex(q => q.page == LookPage); PageChanged(); } });
     }

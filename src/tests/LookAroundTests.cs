@@ -7,6 +7,7 @@ using UnityEngine;
 // Tests for LookAround.cs. Not part of the download.
 public partial class XFPerfFix
 {
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern void mouse_event(uint what, int dx, int dy, uint data, UIntPtr extra);   // for the test only
     IEnumerator AroundTest()
     {
         int racers = PracticeRacers.Value; string car0 = PracticeCar.Value; PracticeRacers.Value = 0; PracticeCar.Value = "0,0"; Action<string> shot = n => ScreenCapture.CaptureScreenshot(Path.Combine(BepInEx.Paths.BepInExRootPath, "around_" + n + ".png")); yield return TravelNow(tracks.First(q => q.EndsWith("Beach")), null); float t0 = Time.unscaledTime; while (Time.unscaledTime - t0 < 14f && !CanGoBack) yield return null; autopilot = true; yield return new WaitForSecondsRealtime(4f);

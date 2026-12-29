@@ -27,12 +27,12 @@ public partial class XFPerfFix
         if (PerfLevel.Value == 4) { PerfLevel.Value = 3; PerfGraph.Value = true; }
         PerfCorner = cfg.Bind("Performance display", "Corner", 1, new ConfigDescription("0 top left, 1 top right, 2 bottom left, 3 bottom right.", new AcceptableValueRange<int>(0, 3)));
         string[] names = { "OFF", "FPS", "FPS + LOWS", "FULL", "FULL" };
-        rows.Add(new Row { page = 2, section = "PERFORMANCE DISPLAY", label = "On-screen numbers", help = "Shows your FPS while you play. FPS + LOWS adds the slowest moments. FULL adds processor, graphics card and memory.", value = () => names[PerfLevel.Value], change = d => { PerfLevel.Value = Mathf.Clamp(PerfLevel.Value + d, 0, 3); nextSum = 0; }, reset = () => PerfLevel.Value = 0 });
-        I.Toggle("PERFORMANCE DISPLAY", "Frame time graph", PerfGraph, "Shows how smoothly the game runs. Yellow and red bars are stutter. Needs On-screen numbers to be on.");
+        rows.Add(new Row { page = 2, section = "PERFORMANCE DISPLAY", label = "On-screen numbers", help = "Shows your FPS while you play. FPS + LOWS adds the lowest frame rates. FULL adds processor, graphics card and memory.", value = () => names[PerfLevel.Value], change = d => { PerfLevel.Value = Mathf.Clamp(PerfLevel.Value + d, 0, 3); nextSum = 0; }, reset = () => PerfLevel.Value = 0 });
+        I.Toggle("PERFORMANCE DISPLAY", "Frame time graph", PerfGraph, "Shows how smoothly the game runs. Yellow and red bars are stutter. Requires On-screen numbers to be on.");
         int[] secs = { 2, 5, 10, 20 };
         rows.Add(new Row { page = 2, section = "PERFORMANCE DISPLAY", label = "Graph length", help = "How much time the graph shows.", value = () => GraphSeconds.Value + " SECONDS", change = d => GraphSeconds.Value = secs[Mathf.Clamp(Array.IndexOf(secs, GraphSeconds.Value) + d, 0, 3)], reset = () => GraphSeconds.Value = 5 });
-        rows.Add(new Row { page = 2, section = "PERFORMANCE DISPLAY", label = "Position", help = "The corner of the screen it is shown in.", value = () => corners[PerfCorner.Value], change = d => PerfCorner.Value = (PerfCorner.Value + d + 4) % 4, reset = () => PerfCorner.Value = 1 });
-        rows.Add(new Row { page = 2, section = "PERFORMANCE DISPLAY", label = "Reset the numbers", help = "Clears the highs and lows and starts again.", value = () => "", press = () => tookN = 0 });
+        rows.Add(new Row { page = 2, section = "PERFORMANCE DISPLAY", label = "Position", help = "The corner of the screen where it's shown.", value = () => corners[PerfCorner.Value], change = d => PerfCorner.Value = (PerfCorner.Value + d + 4) % 4, reset = () => PerfCorner.Value = 1 });
+        rows.Add(new Row { page = 2, section = "PERFORMANCE DISPLAY", label = "Reset the numbers", help = "Clears the highs and lows and starts over.", value = () => "", press = () => tookN = 0 });
     }
 
     static void StopStats() { if (statsState == 1) { try { XF_StatsStop(); } catch { } statsState = 0; } }
@@ -78,13 +78,13 @@ public partial class XFPerfFix
         lines.Add(new[] { "RAM", sys.ramUsed.ToString("F1") + " / " + sys.ramTotal.ToString("F0") + " GB" }); add("   this game", sys.ramGame, v => v.ToString("F1") + " GB");
     }
 
-    static readonly string[] modeNames = { "DLAA", "Quality", "Balanced", "Performance", "Ultra Performance", "Custom" };
+    static readonly string[] modeNames = { "DLAA", "Quality", "Balanced", "Performance", "Ultra Performance", "Custom" }; static string ModeName(int k) { return k == 0 && UpscalerKind.Value > 1 ? "Native AA" : modeNames[k]; }   // DLAA is NVIDIA's own name
     static string DxLines { get { return string.Join(", ", lines.Where(q => q[0] == "Graphics" || q[0] == "Upscaling").Select(q => q[0] + " " + q[1]).ToArray()); } }
     static void UpscalerLines()
     {
         lines.Add(new[] { "", "" }); lines.Add(new[] { "Graphics", DxNow });
         bool dlss = upOut != null && UpscalerOn, failed = UpscalerKind.Value > 0 && UpscalerFailed();
-        lines.Add(new[] { "Upscaling", failed ? UpName + " failed" : dlss ? UpName + " " + (UpscalerMode.Value == 4 ? "Ultra Perf." : modeNames[UpscalerMode.Value]) : world != null ? "plain stretch" : "off" });
+        lines.Add(new[] { "Upscaling", failed ? UpName + " failed" : dlss ? UpName + " " + (UpscalerMode.Value == 4 ? "Ultra Perf." : ModeName(UpscalerMode.Value)) : world != null ? "plain stretch" : "off" });
         if (dlss && FsrNow && fsrVersion != "") lines.Add(new[] { "   version", fsrVersion }); if (dlss && UpscalerKind.Value == 1) { string auto = DlssMode() <= 2 ? "K" : DlssMode() == 3 ? "M" : "L"; lines.Add(new[] { "   model", DlssPreset.Value == 0 ? auto + " (automatic)" : ((char)('A' + DlssPreset.Value - 1)).ToString() }); }
         int w = world != null ? world.width : Screen.width, h = world != null ? world.height : Screen.height;
         lines.Add(new[] { "   drawn at", w + " x " + h }); if (w != Screen.width) lines.Add(new[] { "   shown at", Screen.width + " x " + Screen.height });

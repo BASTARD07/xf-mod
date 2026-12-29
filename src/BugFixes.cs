@@ -23,7 +23,7 @@ public partial class XFPerfFix
             try { int had = swappedWrites; var t = AccessTools.Method(m); if (t != null) { h.Patch(t, transpiler: swap); n++; } if (swappedWrites > had) held.Add(m); } catch (Exception e) { I.Logger.LogError("Safe saves, " + m + ": " + e.Message); }
         foreach (var t in AccessTools.GetDeclaredMethods(typeof(ProvingGrounds)).Where(q => q.Name.Contains("g__LoadArcade"))) try { h.Patch(t, transpiler: swap); n++; } catch (Exception e) { I.Logger.LogError("Safe saves, challenges: " + e.Message); }
         I.Logger.LogInfo("Safe saves: " + n + " places, " + swapped + " file calls");
-        if (!SavesHeld) I.Logger.LogError("Practice is off: this version of the game saves in another way than the mod knows."); FinishSaves();
+        if (!SavesHeld) I.Logger.LogError("Practice is off: this version of the game saves differently than the mod expects."); FinishSaves();
         I.Patch(h, typeof(LapRecords), "AddRecord", null, nameof(AfterRecord));
         // The game writes hundreds of notes while playing. Finding out where each came from is slow and only useful for errors.
         Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
@@ -52,7 +52,7 @@ public partial class XFPerfFix
     static bool Fine(string path, string t) { if (!Looks(t)) return false; if (!Path.GetFileName(path).StartsWith("Save.gs")) try { JsonUtility.FromJson<AnyFile>(t); return true; } catch { return false; } try { return JsonUtility.FromJson<GameProgress>(t) != null; } catch { return false; } }
     [Serializable] class AnyFile { public int nothing = 0; }
     static bool saveLock; static int savesDone;
-    static string sayLater, sayTitle = "CAREFUL"; static void SayLater() { if (sayLater == null) { if (XFGate.Copied == null) return; sayLater = "Your save and settings were copied to " + XFGate.Copied + ". Please keep a copy of your own as well."; sayTitle = "SAVE COPIED"; XFGate.Copied = null; } Toast(sayTitle, sayLater); sayTitle = "CAREFUL"; toastUntil = Time.unscaledTime + 14f; sayLater = null; }   // what happened before there was anything to read it on
+    static string sayLater, sayTitle = "CAREFUL"; static void SayLater() { if (sayLater == null) { if (XFGate.Copied == null) return; sayLater = "Your save and settings were copied to " + XFGate.Copied + ". Please keep your own copy as well."; sayTitle = "SAVE COPIED"; XFGate.Copied = null; } Toast(sayTitle, sayLater); sayTitle = "CAREFUL"; toastUntil = Time.unscaledTime + 14f; sayLater = null; }   // what happened before there was anything to read it on
     // Practice started from the quick menu never touches progress: the proving grounds switch themselves to story mode.
     static bool practice;
     internal static void SafeWrite(string path, string text)
@@ -81,7 +81,7 @@ public partial class XFPerfFix
         catch (Exception e)
         {   // no exception leaves here: the original stopped for good on its loading screen
             I.Logger.LogError("Could not save " + Path.GetFileName(path) + ": " + e.Message); bool good = GoodFile(path); if (!good) try { File.WriteAllText(path, text); good = GoodFile(path); } catch (Exception again) { I.Logger.LogError("Nor the normal way: " + again.Message); }
-            Toast("CAREFUL", "Could not save " + Path.GetFileName(path) + (good ? ", the last save is kept" : "") + ". Is the disk full, or the folder protected?");
+            Toast("CAREFUL", "Could not save " + Path.GetFileName(path) + (good ? ", the last save is kept" : "") + ". Is the disk full or the folder write-protected?");
         }
     }
     static bool GoodFile(string path) { try { return File.Exists(path) && Fine(path, File.ReadAllText(path)); } catch { return File.Exists(path); } }   // cannot be read right now: better treated as good than overwritten
@@ -93,11 +93,11 @@ public partial class XFPerfFix
         {
             string name = Path.GetFileName(path); bool shut = bad != null && File.Exists(path), game = name.StartsWith("Save") || name.StartsWith("ChalProgress"); I.Logger.LogWarning(name + (shut ? " cannot be opened, using " : " was damaged, using ") + Path.GetFileName(other));
             if (shut && game) { saveLock = true; sayLater = "Another program is using " + name + ", so an older copy is loaded and nothing is saved. Close that program and restart the game."; }   // the real save may be newer: it must not be written over
-            else { Toast("CAREFUL", name + (shut ? " cannot be opened, so the copy from before it is used." : " was damaged, so the copy from before it is used.")); if (bad == null) { try { File.Copy(path, path + ".damaged", true); } catch (Exception e) { I.Logger.LogWarning("Keeping the damaged file: " + e.Message); } try { File.Copy(other, path, true); } catch (Exception e) { I.Logger.LogWarning("Putting the good copy in place: " + e.Message); if (game) { saveLock = true; sayLater = "The good copy of " + name + " could not be put in place, so nothing is saved for now. Close other programs that use the game's files and restart the game."; } } } }   // the next save writes over the ".new" file, which may be the only good one
+            else { Toast("CAREFUL", name + (shut ? " can't be opened, so the previous copy is used." : " was damaged, so the previous copy is used.")); if (bad == null) { try { File.Copy(path, path + ".damaged", true); } catch (Exception e) { I.Logger.LogWarning("Keeping the damaged file: " + e.Message); } try { File.Copy(other, path, true); } catch (Exception e) { I.Logger.LogWarning("Putting the good copy in place: " + e.Message); if (game) { saveLock = true; sayLater = "The good copy of " + name + " couldn't be put in place, so nothing is saved for now. Close other programs that use the game's files and restart the game."; } } } }   // the next save writes over the ".new" file, which may be the only good one
             return s;
         } } catch { }
         if (bad != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(bad).Throw(); return t;
     }
     // The game stopped exactly between taking the old file away and putting the new one there: the new one is complete, so it only has to be put in place.
-    static void FinishSaves() { if (File.Exists(CampNote)) return; /* a change of the campaign is finished first, and brings its own files */ try { foreach (var f in Directory.GetFiles(Application.dataPath, "*.gs.new")) { string to = f.Substring(0, f.Length - 4); if (!File.Exists(to) && GoodFile(f)) { File.Move(f, to); I.Logger.LogWarning("Finished an interrupted save: " + Path.GetFileName(to)); } } foreach (var f in Directory.GetFiles(Application.dataPath, "*.gs.spare")) { string to = f.Substring(0, f.Length - 6); if (!File.Exists(to) && GoodFile(f)) { File.Copy(f, to); I.Logger.LogWarning("Missing save put back from its spare: " + Path.GetFileName(to)); if (Path.GetFileName(to) == "Save.gs") sayLater = "Your save was missing, so the copy from before it is used."; } } } catch (Exception e) { I.Logger.LogError("Interrupted save: " + e.Message); } }
+    static void FinishSaves() { if (File.Exists(CampNote)) return; /* a change of the campaign is finished first, and brings its own files */ try { foreach (var f in Directory.GetFiles(Application.dataPath, "*.gs.new")) { string to = f.Substring(0, f.Length - 4); if (!File.Exists(to) && GoodFile(f)) { File.Move(f, to); I.Logger.LogWarning("Finished an interrupted save: " + Path.GetFileName(to)); } } foreach (var f in Directory.GetFiles(Application.dataPath, "*.gs.spare")) { string to = f.Substring(0, f.Length - 6); if (!File.Exists(to) && GoodFile(f)) { File.Copy(f, to); I.Logger.LogWarning("Missing save put back from its spare: " + Path.GetFileName(to)); if (Path.GetFileName(to) == "Save.gs") sayLater = "Your save was missing, so the previous copy is used."; } } } catch (Exception e) { I.Logger.LogError("Interrupted save: " + e.Message); } }
 }

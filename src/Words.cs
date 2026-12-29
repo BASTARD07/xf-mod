@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-// The word library of the menu search: what somebody might type for each entry when they do not know its name. Nothing from the game is used here, so it can be tried out on its own (tools/wordtest).
+// The word library of the menu search: what somebody might type for each entry when they do not know its name. Nothing from the game is used here, so it can be tried out on its own.
 public static class WordBook
 {
     static readonly Dictionary<string, string> book = Read(@"

@@ -51,9 +51,9 @@ public partial class XFPerfFix
     static void SetupPresets(ConfigFile cfg)
     {
         MyGraphics = cfg.Bind("Look", "MySettings", "", "Written by the mod: your own graphics setup, kept while you try a preset.");
-        rows.Insert(0, new Row { page = 0, section = "PRESET", label = "Preset", wholeNote = true, tag = "CHANGED", origin = "Uses the changed options of this mod.", defaultName = () => presetNames[1],
-            help = "Changes most graphics options at once. Your own choices are kept as MY SETTINGS.", value = () => presetNames[PresetNow],
-            note = () => { int p = PresetNow; return presetNotes[p] + (p >= 2 ? PresetUp == 1 ? " Uses DLSS." : PresetUp == 2 ? " Uses XeSS." : " Without upscaling: this card has neither DLSS nor XeSS here." : ""); },
+        rows.Insert(0, new Row { page = 0, section = "PRESET", label = "Preset", wholeNote = true, tag = "CHANGED", origin = "Uses the options changed by this mod.", defaultName = () => presetNames[1],
+            help = "Changes most graphics options at once. Your own settings are saved as MY SETTINGS.", value = () => presetNames[PresetNow],
+            note = () => { int p = PresetNow; return presetNotes[p] + (p >= 2 ? PresetUp == 1 ? " Uses DLSS." : PresetUp == 2 ? " Uses XeSS." : " Without upscaling: neither DLSS nor XeSS is available on this card." : ""); },
             change = d => { int p = PresetNow, to = p + d; if (to == 0 && PresetLook(0) == null) return; if (to >= 0 && to < presetNames.Length) UsePreset(to); }, reset = () => UsePreset(1) });
     }
 }

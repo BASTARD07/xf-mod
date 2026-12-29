@@ -7,7 +7,7 @@ using BepInEx.Configuration;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Keys, or the left stick pressed in plus a button, that jump straight to a part of the mod's menu or do one thing at once.
+// Keys, or a held controller button plus another one, that jump straight to a part of the mod's menu or do one thing at once.
 public partial class XFPerfFix
 {
     class Quick { public string id, label, help; public Action go; public Func<string> why; public KeyCode key; public string pad = ""; public Row row; }
@@ -41,22 +41,22 @@ public partial class XFPerfFix
         ShortStore = cfg.Bind("Mod menu", "Shortcuts", "", "Written by the mod: your shortcuts.");
         Action<string, string, string, Action, Func<string>> add = (id, label, help, go, why) => quicks.Add(new Quick { id = id, label = label, help = help, go = go, why = why ?? (() => null) });
         Action<int, string, Action> open = (p, label, then) => { page = p; int at = label == null ? -1 : rows.FindIndex(q => q.page == p && q.label == label); selected = at >= 0 ? at : FirstOn(p); I.OpenMenu(true); if (then != null) { then(); openedByKey = true; } };
-        add("car", "Change car", "Opens the car list and changes your car right away. Practice only.", () => open(PracticePage, "Change car", () => { OpenGrid(); OpenCarGrid(); swapMode = true; }), () => CanSwap ? null : "Changing cars works in practice only.");
+        add("car", "Change car", "Opens the car list and changes your car right away. Practice only.", () => open(PracticePage, "Change car", () => { OpenGrid(); OpenCarGrid(); swapMode = true; }), () => CanSwap ? null : "You can only change cars in practice.");
         add("track", "Pick a track", "Opens the track picker for practice.", () => open(3, "Pick a track", OpenGrid), null); add("songs", "Song list", "Opens the song list.", () => open(MusicPage, "Song list", () => songGrid = true), null); add("days", "Story calendar", "Opens the story's calendar.", () => open(3, "Story calendar", OpenCalendar), null);
         add("graphics", "Graphics page", "Opens the menu on this page.", () => open(0, null, null), null); add("practice", "Practice page", "Opens the menu on this page.", () => open(PracticePage, null, null), null); add("player", "Cheats page", "Opens the menu on this page.", () => open(1, null, null), null); add("mod", "Mod page", "Opens the menu on this page.", () => open(2, null, null), null); add("music", "Sound page", "Opens the menu on this page.", () => open(MusicPage, null, null), null);
         add("online", "Online page", "Opens the menu on this page. In a room, it opens the room page.", () => { if (net != null) { OpenLobby(); openedByKey = true; } else open(OnlinePage, null, null); }, null); add("saves", "Saves page", "Opens the menu on this page.", () => open(SavesPage, null, null), null);
         add("play", "Music player on or off", "Starts or stops the music player.", () => JukeSwitch(!jukeOn), null); add("next", "Next song", "Skips to the next song in the music player.", () => JukeSkip(true), () => jukeOn ? null : "The music player is off.");
         add("prev", "Previous song", "Goes back to the previous song in the music player.", () => JukeSkip(false), () => jukeOn ? null : "The music player is off.");
-        add("keep", "Add to playlist", "Puts the song that is playing into your playlist.", KeepSong, null);
-        add("section", "Mark a section", "First press: the section starts here. Second press: it ends here.", MarkSection, null); add("sectionback", "Back to section start", "Goes back to the start of the section.", BackToStart, null); add("secnext", "Next section", "Goes to the next section on this track.", () => NextSection(1), null); add("secprev", "Previous section", "Goes to the previous section on this track.", () => NextSection(-1), null); add("sectionstop", "Delete this section", "Deletes the chosen section. The others stay.", () => ForgetSection(true), null); add("rewind", "Rewind (hold)", "Hold to go back up to 30 seconds. Practice only.", () => { }, null);
+        add("keep", "Add to playlist", "Adds the current song to your playlist.", KeepSong, null);
+        add("section", "Mark a section", "First press: the section starts here. Second press: it ends here.", MarkSection, null); add("sectionback", "Back to section start", "Goes back to the start of the section.", BackToStart, null); add("secnext", "Next section", "Goes to the next section on this track.", () => NextSection(1), null); add("secprev", "Previous section", "Goes to the previous section on this track.", () => NextSection(-1), null); add("sectionstop", "Delete this section", "Deletes the selected section. The others are kept.", () => ForgetSection(true), null); add("rewind", "Rewind (hold)", "Hold to rewind up to 30 seconds. Practice only.", () => { }, null);
         add("back", "Reset position", "Returns you to the last safe spot, without opening the menu.", PutBack, null); add("perf", "Performance display", "Switches between OFF, FPS, FPS + LOWS and FULL.", () => { PerfLevel.Value = (PerfLevel.Value + 1) % 4; nextSum = 0; }, null);
-        add("ready", "Ready or not", "Online: says that you are ready, or pauses the countdown when you need a moment.", PressReady, null);
+        add("ready", "Ready or not", "Online: says that you're ready, or pauses the countdown when you need a moment.", PressReady, null);
         foreach (var q in quicks)
         {
             var me = q; var r = new Row { page = ShortPage, section = q.id == "car" || q.id == "track" || q.id == "songs" || q.id == "days" ? "OPEN A LIST" : q.id == "graphics" || q.id == "player" || q.id == "practice" || q.id == "mod" || q.id == "music" || q.id == "online" || q.id == "saves" ? "OPEN A PAGE" : "DO AT ONCE", label = q.label, value = () => binding == me ? "PRESS IT NOW..." : ShortText(me), press = () => { binding = me; bindSaid = null; }, reset = () => { me.key = KeyCode.None; me.pad = ""; SaveShortcuts(); } };
             r.help = q.help; me.row = r; rows.Add(r);
         }
-        rows.Insert(rows.FindIndex(q => q.label == "Skip the intro"), new Row { page = 2, section = "THIS MENU", label = "Shortcuts", help = "All your shortcuts. To add one, select any option and press a free key. On a controller, hold VIEW, LT or a stick and press a button.", value = () => { int n = quicks.Count(q => q.key != KeyCode.None || q.pad != ""); return n == 0 ? "NONE SET" : n + " SET"; }, press = () => { page = ShortPage; selected = rows.FindIndex(q => q.page == ShortPage); PageChanged(); } });
+        rows.Insert(rows.FindIndex(q => q.label == "Menu look") + 1, new Row { page = 2, section = "THIS MENU", label = "Shortcuts", help = "All your shortcuts. To add one, select any option and press an unused key. On a controller, hold VIEW, LT or a stick and press a button.", value = () => { int n = quicks.Count(q => q.key != KeyCode.None || q.pad != ""); return n == 0 ? "NONE SET" : n + " SET"; }, press = () => { page = ShortPage; selected = rows.FindIndex(q => q.page == ShortPage); PageChanged(); } });
     }
     // Read back at the end of the setup, when every option exists: any of them can have a key.
     static void LoadShortcuts(string text)

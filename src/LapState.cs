@@ -26,11 +26,11 @@ public partial class XFPerfFix
     static bool GoneHere { get { string k = ghostTrack + "|" + carNow; if (goneFor != k) { goneFor = k; try { goneHere = GoneFolders.Any(d => LapsIn(d).Any(Here)); } catch { goneHere = false; } } return goneHere && bests.Of(false, carNow) == null && bests.Of(true, carNow) == null; } }
     static bool OnTrack { get { return ghostTrack != null && TrialRun && !RealRace && ghostTrack == UnityEngine.SceneManagement.SceneManager.GetActiveScene().name; } }
     static string BestTimes { get { var a = bests.Of(false, carNow); var b = bests.Of(true, carNow); return !OnTrack ? "ON A TRACK ONLY" : a == null && b == null ? "NONE YET" : string.Join(" / ", new[] { a, b }.Where(q => q != null).Select(q => Clock(q.lap)).ToArray()); } }
-    static void ResetBest() { if (!OnTrack && !testRun) return; DeleteLaps(Here); prevLap = 0; I.W("best laps reset: " + ghostTrack + " " + carNow); Bubble(Tell.Done, "BEST LAPS DELETED", "You can restore them just below, until you drive a new best lap here with this car.", 5f); }
+    static void ResetBest() { if (!OnTrack && !testRun) return; if (DeleteLaps(Here) == 0) { SaidGone(0); return; } prevLap = 0; I.W("best laps reset: " + ghostTrack + " " + carNow); Bubble(Tell.Done, "BEST LAPS DELETED", "You can restore them just below, until you drive a new best lap here with this car.", 5f); }
     static void BringBackBest() { if (BringBack(Here) > 0) Bubble(Tell.Done, "BEST LAPS RESTORED", BestTimes, 3f); }
     static void SetupReset()
     {
         int at = rows.FindIndex(q => q.label == "Best lap color") + 1; rows.Insert(at, new Row { section = "GHOST", label = "Delete my best laps", help = "Deletes this car's best laps and ghosts on this track. The game's own records stay.", value = () => ShelfAsked("reset") ? "PRESS AGAIN TO DELETE" : BestTimes, press = () => { if (OnTrack && (bests.Of(false, carNow) != null || bests.Of(true, carNow) != null)) AskTwice("reset", "Your best laps on this track with this car. Press again to delete them.", ResetBest); } });
-        rows.Insert(at + 1, new Row { section = "GHOST", label = "Restore my best laps", help = "Brings back the laps you just deleted. Only works until you set a new one with this car.", hide = () => !OnTrack || !GoneHere, value = () => "", press = BringBackBest });
+        rows.Insert(at + 1, new Row { section = "GHOST", label = "Restore my best laps", help = "Restores the laps you just deleted. Only works until you set a new one with this car.", hide = () => !OnTrack || !GoneHere, value = () => "", press = BringBackBest });
     }
 }

@@ -7,7 +7,7 @@ using BepInEx.Configuration;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// What happens on the days of the story, in the author's own words: the game keeps a short note and a kind for every day. And one switch that hides whatever the player has not reached yet: days, tracks and cars.
+// What happens on the days of the story, in the author's own words: the game keeps a short note and a kind for every day. And one switch that hides whatever the player has not reached yet: days and tracks.
 public partial class XFPerfFix
 {
     static ConfigEntry<bool> HideSpoilers; class DayInfo { public int kind; public string title = "", text = "", week = "", scene, song; public string[] where = new string[0]; } static Dictionary<string, DayInfo> dayInfos; static bool daysAsked; static string reachedDay;
@@ -78,7 +78,7 @@ public partial class XFPerfFix
     }
     static void ToggleSpoilers()
     {
-        if (!HideSpoilers.Value) { HideSpoilers.Value = true; seenTracks = null; Bubble(Tell.Done, "HIDDEN", "Days, tracks and cars you have not reached stay a surprise.", 3f); return; }
+        if (!HideSpoilers.Value) { HideSpoilers.Value = true; seenTracks = null; Bubble(Tell.Done, "HIDDEN", "Days and tracks you haven't reached are hidden again.", 3f); return; }
         if (!ShelfAsked("spoil")) { shelfAsk = "spoil"; shelfAskAt = Time.unscaledTime; Bubble(Tell.Ask, "SPOILERS AHEAD", "This shows all days of the story with what happens on them, and all tracks. Press again to show them.", 4f); return; } shelfAsk = null; HideSpoilers.Value = false; Bubble(Tell.Done, "EVERYTHING IS SHOWN", "Switch it back here at any time.", 3f);
     }
     static void SetupNotes(ConfigFile cfg)

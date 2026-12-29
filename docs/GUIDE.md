@@ -489,7 +489,7 @@ Full screen or windowed.
 DLSS, XeSS or FSR. See [section 8](#s8).
 
 **Upscaling quality** (QUALITY)  
-The resolution before upscaling. Lower is faster. DLAA uses full resolution and only smooths edges.
+The resolution before upscaling. Lower is faster. DLAA (NATIVE AA with XeSS and FSR) uses full resolution and only smooths edges.
 
 **Custom size** (75%)  
 Sets the resolution before upscaling as a percentage. This changes the quality to CUSTOM.
@@ -594,7 +594,7 @@ Choose a track, a car and opponents. See [Practice](#s5).
 **Proving grounds**  
 Walk and drive around freely in the Proving Grounds.
 
-#### Restart and quit
+#### Where you are now
 
 **Reset position**  
 Puts you back at the last safe spot.
@@ -624,7 +624,7 @@ The game's own modes. Everything is saved as usual.
 #### Computer drivers
 
 **Driving style** (ORIGINAL)  
-ORIGINAL: the same as in the original game. MODIFIED, NOT STORY OR CUPS: modified in practice, online and in races started from the mod. MODIFIED EVERYWHERE: also modified in the story and in cups.
+ORIGINAL: the same as in the original game. MODIFIED, NOT STORY OR CUPS: modified in practice and online only. MODIFIED EVERYWHERE: modified in all races, including the story and cups.
 
 **Rubber banding** (ORIGINAL)  
 The game slows drivers far ahead of you and speeds up those behind. GENTLE reduces this and OFF disables it. Requires one of the MODIFIED driving styles.
@@ -976,7 +976,7 @@ Goes straight to the main menu when you start the game.
 Turn this off to compare with the original game. This also turns off upscaling and the graphics options. Your save stays protected.
 
 **See every change**  
-Lets you turn each change on or off. All are ON by default except the last two, which are for testing.
+Lets you turn each change on or off. All are ON by default, except **Faster reflections**.
 
 > Please leave **Safe saves** and **Protect my progress** on. Without them, a crash or an accidental button press can cost you your progress.
 

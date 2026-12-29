@@ -113,6 +113,6 @@ public partial class XFPerfFix
     static void SetupSongSpoilers(ConfigFile cfg)
     {
         HideSongs = cfg.Bind("Music player", "HideSongSpoilers", true, "Leaves out songs from places the player has not reached yet.");
-        rows.Add(new Row { page = MusicPage, section = "SONGS", label = "Hide song spoilers", help = "Only shows and plays songs you have already heard in this campaign. Your own music is always there.", value = () => HideSongs.Value ? "ON" : "OFF", change = d => { if (HideSongs.Value != d > 0) ToggleSongSpoilers(); }, press = ToggleSongSpoilers, reset = () => { if (!HideSongs.Value) ToggleSongSpoilers(); } });
+        rows.Add(new Row { page = MusicPage, section = "SONGS", label = "Hide song spoilers", help = "Only shows and plays songs you've already heard in this campaign. Your own music is always shown.", value = () => HideSongs.Value ? "ON" : "OFF", change = d => { if (HideSongs.Value != d > 0) ToggleSongSpoilers(); }, press = ToggleSongSpoilers, reset = () => { if (!HideSongs.Value) ToggleSongSpoilers(); } });
     }
 }
