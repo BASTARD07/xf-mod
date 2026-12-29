@@ -39,9 +39,9 @@ The [Player's Guide](docs/GUIDE.md) explains every option.
 
 ## Installation
 
-1. Download `XF-mod-0.90.0-beta.zip` from [Releases](../../releases). You don't need the "Source code" files.
+1. Download `XF-mod-0.90.1-beta.zip` from [Releases](../../releases). You don't need the "Source code" files.
 2. Extract the contents of the zip into the game folder, next to `XF ExtremeFormula.exe`.
-3. Start the game from Steam. **XF MOD 0.90.0 BETA** should appear in the bottom right corner of the main menu.
+3. Start the game from Steam. **XF MOD 0.90.1 BETA** should appear in the bottom right corner of the main menu.
 4. Press **F1**, or press both controller sticks in, to open the mod menu.
 
 **If the version number doesn't appear,** make sure `winhttp.dll` and the `BepInEx` folder are directly in the game folder, not inside another folder.

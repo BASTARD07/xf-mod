@@ -16,7 +16,7 @@ public partial class XFPerfFix
         var b = new Row { section = "MAP", label = "Reset position", help = "Returns you to the last safe spot, in the car or on foot.", value = () => "", press = () => { I.OpenMenu(false); PutBack(); } }; a.notice = b.notice = "SAVED"; a.noticeText = "Story and cups are saved, lap records are not."; b.noticeText = "Only moves you. Progress is saved as normal.";
         rows.Insert(at, b); rows.Insert(at, a);
     }
-    static bool CarOut(CarObjectInteraction __instance) { if (!lettingBack && NetFell(__instance)) return false; if (!lettingBack && SectionCatches(__instance)) return false; if (!noBounds || lettingBack || __instance.Car == null || !__instance.Car.IsPlayer) return true; carCheated = true; outOfBoundsHits++; return false; }
+    static bool CarOut(CarObjectInteraction __instance) { if (!lettingBack && NetFell(__instance)) return false; if (!lettingBack && SectionCatches(__instance)) return false; if (!noBounds || lettingBack || __instance.Car == null || !__instance.Car.IsPlayer || __instance != MyCar) return true;   /* in split screen only the first car is watched and put back, so the second keeps the game's own rule */ carCheated = true; outOfBoundsHits++; return false; }
     static bool FootOut(PitRespawner __instance, Collider col) { return !(noBounds && !lettingBack && __instance.Inp != null && __instance.Inp.Player && col.CompareTag("PitCollider")); }
     static CarObjectInteraction MyCar { get { var m = RaceManager.CurrentRaceManager; if (m != null && m.PlayerCar1 != null) return m.PlayerCar1; var c = CarCamera.MainCamera; return c != null && c.isActiveAndEnabled && c.Car != null ? c.Car.GetComponent<CarObjectInteraction>() : null; } }
     static void PutBack()

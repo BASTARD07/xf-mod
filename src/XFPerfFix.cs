@@ -348,7 +348,7 @@ public partial class XFPerfFix : BaseUnityPlugin
     void FixedUpdate() { fixedSteps++; if (netRace) KeepUp(MyCar); }
 
     static bool testRun; static readonly Action UpdateRenderScale0 = UpdateRenderScale, UpdateMenu0 = () => I.UpdateMenu(), UpdateTextureSharpness0 = UpdateTextureSharpness, UpdateLamps0 = () => UpdateLamps(), Perf0 = UpdatePerf, Fall0 = WatchFalling, Juke0 = UpdateJukebox, Bar0 = UpdateBar, Watch0 = WatchGame;
-    static readonly int[] faults = new int[13]; internal const string Version = "0.90.0"; static readonly Action Net0 = WatchNet, Invite0 = WatchInvite;
+    static readonly int[] faults = new int[13]; internal const string Version = "0.90.1"; static readonly Action Net0 = WatchNet, Invite0 = WatchInvite;
     public static bool memWatch; public static readonly long[] memBy = new long[40]; public static long Mem { get { return memWatch ? GC.GetTotalMemory(false) : 0; } }
     // Kept once, instead of made anew in every frame: small things thrown away at 200 frames a second make the memory be cleaned every two seconds, and that is a hiccup.
     static readonly Action gScale = UpdateRenderScale0, gMenu = UpdateMenu0, gSharp = UpdateTextureSharpness0, gLamps = UpdateLamps0, gNet = Net0, gInvite = Invite0, gRoam = Roam0, gTalk = WatchTalk;
@@ -414,11 +414,12 @@ public partial class XFPerfFix : BaseUnityPlugin
             try { lines = File.ReadAllLines(f); File.Delete(f); testRun = true; } catch { }
             if (lines == null) continue;
             manual = true;
+            int linesLeft = lines.Count(q => q.Trim() != "" && !q.Trim().StartsWith("wait"));
             foreach (var line in lines)
             {
                 var a = line.Trim().Split(new[] { ' ' }, 2); string v = a.Length > 1 ? a[1] : "";
                 if (a[0] == "") continue;
-                W("CMD " + line);
+                W("CMD " + line); if (a[0] != "wait") linesLeft--; XFTestTitle.Now(line, linesLeft);
                 if (a[0] == "wait") { yield return new WaitForSecondsRealtime(float.Parse(v)); continue; }
                 if (a[0] == "memshot")
                 {
@@ -552,7 +553,7 @@ public partial class XFPerfFix : BaseUnityPlugin
                 if (a[0] == "upspeed") { yield return UpSpeed(); continue; }
                 if (a[0] == "smalltest") { yield return SmallTest(); continue; }
                 if (a[0] == "fglook") { yield return FgLook(); continue; }
-                if (a[0] == "fgtest") { yield return FgTest(a.Length > 1); continue; }
+                if (a[0] == "searchsizes") { yield return SearchSizes(); continue; } if (a[0] == "window") { var s = v.Split(' '); Screen.SetResolution(int.Parse(s[0]), int.Parse(s[1]), FullScreenMode.Windowed); yield return new WaitForSecondsRealtime(1f); W("  WINDOW " + Screen.width + "x" + Screen.height); continue; } if (a[0] == "fglive") { yield return FgLive(); continue; } if (a[0] == "fgtest") { yield return FgTest(a.Length > 1); continue; }
                 if (a[0] == "up12test") { yield return Up12Test(); continue; }
                 if (a[0] == "netlook") { yield return NetLook(); continue; }
                 if (a[0] == "nethost") { yield return NetHostTest(); continue; }
@@ -603,6 +604,7 @@ public partial class XFPerfFix : BaseUnityPlugin
                 if (a[0] == "roammem") { yield return RoamMemory(); continue; }
                 if (a[0] == "roamprobe") { roamShort = v == "short"; yield return RoamProbe(); continue; }
                 if (a[0] == "stutter") { var w = v.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries); yield return StutterMeasure(w[0], w[1], float.Parse(w[2])); continue; }
+                if (a[0] == "rivalsheet") { yield return RivalSheet(a.Length > 1 ? a[1] : "Beach"); continue; }
                 if (a[0] == "rivals") { var w = string.Join(" ", a.Skip(1).ToArray()).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries); yield return RivalMeasure(w[0].Split(','), w.Length > 1 ? w[1] : "01", w.Length > 2 ? int.Parse(w[2]) : 0, w.Length > 3 ? float.Parse(w[3]) : 75f); continue; }
                 if (a[0] == "netroam") { yield return NetRoam(); continue; }
                 if (a[0] == "netsilence") { yield return NetSilence(); continue; }
@@ -748,7 +750,7 @@ public partial class XFPerfFix : BaseUnityPlugin
                 if (a[0] == "measure") { ResetWindow(); yield return new WaitForSecondsRealtime(float.Parse(v)); Flush(); continue; }
                 try { Command(a[0], v); } catch (Exception e) { W("failed " + e.Message); }
             }
-            manual = false; W("CMD done");
+            manual = false; W("CMD done"); XFTestTitle.Done();
         }
     }
 #endif
@@ -799,7 +801,7 @@ public partial class XFPerfFix : BaseUnityPlugin
                     W("  CHAR " + ch.name + " cascades=" + QualitySettings.shadowCascades + " gameSplit=" + gameSplit.ToString("F3") + " split2=" + QualitySettings.shadowCascade2Split + " projection=" + QualitySettings.shadowProjection + " nearOffset=" + QualitySettings.shadowNearPlaneOffset);
                     foreach (var r in ch.transform.root.GetComponentsInChildren<Renderer>(true)) if (!(r is ParticleSystemRenderer)) W("  CHAR   " + (r.gameObject.activeInHierarchy && r.enabled ? "on " : "off") + " " + r.GetType().Name + " " + r.name + " casts=" + r.shadowCastingMode + " size=" + r.bounds.size.ToString("F1") + " shader=" + (r.sharedMaterial == null ? "-" : r.sharedMaterial.shader.name));
                     foreach (var r in FindObjectsByType<Projector>(FindObjectsInactive.Include, FindObjectsSortMode.None)) W("  CHAR   projector " + PathOf(r.transform) + " on=" + r.isActiveAndEnabled + " mat=" + (r.material == null ? "-" : r.material.name));
-                    foreach (var r in FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)) if (r.name.ToLower().Contains("shadow") || (r.sharedMaterial != null && r.sharedMaterial.name.ToLower().Contains("shadow"))) W("  CHAR   named shadow: " + PathOf(r.transform) + " mat=" + (r.sharedMaterial == null ? "-" : r.sharedMaterial.name) + " dist=" + Vector3.Distance(r.bounds.center, ch.transform.position).ToString("F1"));
+                    foreach (var r in FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)) if (r.name.ToLowerInvariant().Contains("shadow") || (r.sharedMaterial != null && r.sharedMaterial.name.ToLowerInvariant().Contains("shadow"))) W("  CHAR   named shadow: " + PathOf(r.transform) + " mat=" + (r.sharedMaterial == null ? "-" : r.sharedMaterial.name) + " dist=" + Vector3.Distance(r.bounds.center, ch.transform.position).ToString("F1"));
                 }
                 foreach (var l in FindObjectsByType<Light>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Where(q => q.type == LightType.Directional)) W("  CHAR sun " + l.name + " shadows=" + l.shadows + " strength=" + l.shadowStrength + " bias=" + l.shadowBias + " normalBias=" + l.shadowNormalBias + " near=" + l.shadowNearPlane + " mask=" + l.cullingMask.ToString("X"));
                 break;

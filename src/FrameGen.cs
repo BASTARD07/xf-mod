@@ -17,13 +17,14 @@ public partial class XFPerfFix
 
     static void SetupFrameGen(ConfigFile cfg)
     {
-        FgWho = cfg.Bind("Upscaler", "FrameGenerationMaker", 0, new ConfigDescription("Who makes the extra pictures: 0 by the graphics card, 1 only NVIDIA, 2 only Intel. Needs a restart.", new AcceptableValueRange<int>(0, 2))); FgDisplay = cfg.Bind("Upscaler", "FrameGenerationKeepsDisplay", true, "Lays the game's display over the extra pictures unchanged, so numbers stay sharp."); FrameGen = cfg.Bind("Upscaler", "FrameGeneration", 0, new ConfigDescription("Extra pictures between the real ones: 0 off, 1 doubles, 2 triples, 3 quadruples. DirectX 12 only.", new AcceptableValueRange<int>(0, 3))); int at = rows.FindIndex(q => q.label == "Sharpness");
+        FgWho = cfg.Bind("Upscaler", "FrameGenerationMaker", 0, new ConfigDescription("Who makes the extra pictures: 0 by the graphics card, 1 only NVIDIA, 2 only Intel. Needs a restart.", new AcceptableValueRange<int>(0, 2))); cfg.Bind("Upscaler", "FrameGenerationAtStart", 0, new ConfigDescription("With DirectX 12, prepares frame generation at the start even when it is off, so it can be switched on without a restart: 0 only on NVIDIA cards, where that costs up to 3% FPS, 1 on Intel too, where it costs about 8%, 2 never.", new AcceptableValueRange<int>(0, 2))); FgDisplay = cfg.Bind("Upscaler", "FrameGenerationKeepsDisplay", true, "Lays the game's display over the extra pictures unchanged, so numbers stay sharp."); FrameGen = cfg.Bind("Upscaler", "FrameGeneration", 0, new ConfigDescription("Extra pictures between the real ones: 0 off, 1 doubles, 2 triples, 3 quadruples. DirectX 12 only.", new AcceptableValueRange<int>(0, 3))); int at = rows.FindIndex(q => q.label == "Sharpness");
         rows.Insert(at < 0 ? rows.Count : at, new Row { page = 0, section = "SCREEN", label = "Frame generation", count = 4, wholeNote = true, tag = Trial, origin = "Added by this mod.", defaultName = () => "OFF", lowestName = "OFF", at = () => FrameGen.Value, help = "Adds extra frames for smoother motion. Doesn't reduce input lag. Works best from 60 FPS.", value = () => fgNames[FrameGen.Value], note = FgNote, change = d => FrameGen.Value = Mathf.Clamp(FrameGen.Value + d, 0, 3), list = () => fgNames, now = () => FrameGen.Value, pick = k => FrameGen.Value = k, reset = () => FrameGen.Value = 0 });
     }
     static string FgNote() { if (FrameGen.Value == 0) return "Off, as in the original. Requires DirectX 12 and Upscaling."; if (!Dx12) return "Requires DirectX 12: change DirectX version above."; if (!FgReady) return fgState == 0 ? "Starts after you restart the game." : "Not available: this graphics card or its driver doesn't support it (" + fgCode + ")."; if (UpscalerKind.Value == 0) return "Turn Upscaling on first."; if (FrameGen.Value > fgMost) return "This graphics card supports " + fgNames[Mathf.Clamp(fgMost, 1, 3)] + ", so that is used."; if (fgFault < 0) return "Stopped: " + FgBy + " reports a fault (" + fgFault + "). Change this setting to try again."; return fgOn ? "Working, made by " + FgBy + "." : "Pauses in menus and while loading."; }
 
     // The very start of a frame, before any button is read: Intel's or NVIDIA's part decides how long to wait, so pictures do not queue up.
-    static void FgFrameStart() { if (!FgReady) return; fgId++; XF_FramesSleep(fgId); GL.IssuePluginEvent(fgBegin, (int)fgId); }
+    static int fgIdle = -1; [DllImport("xfframes")] static extern void XF_FramesIdle(int on);
+    static void FgFrameStart() { if (!FgReady) return; int idle = FrameGen.Value == 0 ? 1 : 0; if (idle != fgIdle) { fgIdle = idle; XF_FramesIdle(idle); }   /* switched off: it all sleeps, and costs nothing */ fgId++; XF_FramesSleep(fgId); GL.IssuePluginEvent(fgBegin, (int)fgId); }
     static float fgAgain; static int fgTries;
     static void FgFrameEnd()
     {
@@ -33,7 +34,7 @@ public partial class XFPerfFix
     static int fgChosen = -1;
     static void FgWatch()
     {
-        if (fgChosen != FrameGen.Value) { fgChosen = FrameGen.Value; fgFault = fgFaults = 0; fgNoDisplay = false; } if (!fgOn) { fgFaults = 0; return; } if (Time.unscaledTime < fgNextLook) return; fgNextLook = Time.unscaledTime + 0.5f; fgState = XF_FramesState(out fgMost, out fgCode, out fgResult, out fgShown, out fgReal); if (fgState != 1) { fgOn = false; return; } fgFaults = fgResult < 0 ? fgFaults + 1 : 0; if (fgFaults < 3) return; fgFaults = 0;
+        if (fgChosen != FrameGen.Value) { fgChosen = FrameGen.Value; fgFault = fgFaults = 0; fgNoDisplay = false; } if (Time.unscaledTime < fgNextLook) return; fgNextLook = Time.unscaledTime + 0.5f; fgState = XF_FramesState(out fgMost, out fgCode, out fgResult, out fgShown, out fgReal); if (fgState != 1) { fgOn = false; return; } if (!fgOn) { fgFaults = 0; return; } fgFaults = fgResult < 0 ? fgFaults + 1 : 0; if (fgFaults < 3) return; fgFaults = 0;
         I.W("FRAMES fault " + fgResult + ", display laid over=" + fgDisplayNow); if (fgDisplayNow == 1) fgNoDisplay = true; else fgFault = fgResult;
     }
     static void FgTagFrame(CommandBuffer b, UpscaleFrame f)

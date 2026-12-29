@@ -158,7 +158,7 @@ Step("SetupQuickMenu", () => SetupQuickMenu(h)); Step("SetupRelease", SetupRelea
         if (testFault) throw new Exception("test fault"); Guard(4, gPerf); Guard(5, gFall); Guard(6, gJuke); Guard(7, gBar); Guard(8, gWatch);
         if (Time.unscaledDeltaTime > 0.5f && Time.timeSinceLevelLoad > 4f && Time.frameCount > 300) W("STALL " + Time.unscaledDeltaTime.ToString("F1") + " s in " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name + ", focus=" + Application.isFocused + ", memory " + (GC.GetTotalMemory(false) >> 20) + " MB");
         fpsShown = Mathf.Lerp(fpsShown, 1f / Mathf.Max(0.0001f, Time.unscaledDeltaTime), 0.05f);
-        bool l2Tap = false; bool goTo = Input.GetKeyDown(KeyCode.F2), toggle = Input.GetKeyDown(MenuKey.Value) || goTo, ok = false, back = false, compare = false, reset = false, sift = false, carKey = false, left2 = false; int turn = 0; float x = 0, y = 0;
+        bool l2Tap = false; bool goTo = Input.GetKeyDown(KeyCode.F2) && !(menuOpen && (AnyOverlay || popRow != null || typing != null)), toggle = Input.GetKeyDown(MenuKey.Value) || goTo, ok = false, back = false, compare = false, reset = false, sift = false, carKey = false, left2 = false; int turn = 0; float x = 0, y = 0;
         ownRead = true;
         try
         {

@@ -15,15 +15,16 @@ public partial class XFPerfFix
     static readonly List<SongPair> pairs = new List<SongPair>(); static ConfigEntry<string> PairStore;
     static bool pairGrid, hearing, wasPlaying, hearingPair; static int pairX, pairY, pairTop, pairStep; static Song pairFirst; static SongPair pairEdit; static string pairSaid; static float pairSaidAt, pairSure = -10;   // pairStep: 1 choosing the song, 2 choosing what it turns into
     static readonly string[] pairExtra = { "ADD A PAIR", "GO BACK TO THE GAME'S OWN PAIRS" };
+    static readonly List<string> pairAway = new List<string>();   // pairs with an own song that is not in the folder right now: kept for when it is back
     static List<SongPair> GamePairs() { return gameSongs.Where(q => q.group == "RACES").Select(q => new SongPair { a = q, b = gameSongs.FirstOrDefault(z => z.group == "FINAL LAPS" && z.title == q.title) }).Where(q => q.b != null).ToList(); }
     static string PairText(IEnumerable<SongPair> l) { return string.Join("|", l.Select(q => q.a.loop + ">" + q.b.loop)); }
     static void SetupPairs(ConfigFile cfg) { PairStore = cfg.Bind("Music player", "SongPairs", "", "Written by the mod: which song turns into which on the final lap. Empty means the game's own pairs."); }
     static void LoadPairs()
     {
-        pairs.Clear(); if (PairStore.Value == "") { pairs.AddRange(GamePairs()); return; } if (PairStore.Value == "none") return;
-        foreach (var part in PairStore.Value.Split('|')) { var p = part.Split('>'); if (p.Length != 2) continue; var a = songs.FirstOrDefault(q => q.loop == p[0]); var b = songs.FirstOrDefault(q => q.loop == p[1]); if (a != null && b != null && a != b && !pairs.Any(q => q.a == a)) pairs.Add(new SongPair { a = a, b = b }); }
+        pairs.Clear(); pairAway.Clear(); if (PairStore.Value == "") { pairs.AddRange(GamePairs()); return; } if (PairStore.Value == "none") return;
+        foreach (var part in PairStore.Value.Split('|')) { var p = part.Split('>'); if (p.Length != 2) continue; var a = songs.FirstOrDefault(q => q.loop == p[0]); var b = songs.FirstOrDefault(q => q.loop == p[1]); if (a != null && b != null && a != b && !pairs.Any(q => q.a == a)) pairs.Add(new SongPair { a = a, b = b }); else if (a == null && p[0].StartsWith("my music/") || b == null && p[1].StartsWith("my music/")) pairAway.Add(part); }
     }
-    static void SavePairs() { ShowPairs(); PairStore.Value = pairs.Count == 0 ? "none" : PairText(pairs) == PairText(GamePairs()) ? "" : PairText(pairs); if (!hearing && jukeOn) I.StartCoroutine(I.RefreshTail()); }
+    static void SavePairs() { ShowPairs(); pairAway.RemoveAll(q => pairs.Any(z => q.StartsWith(z.a.loop + ">"))); PairStore.Value = pairAway.Count > 0 ? string.Join("|", pairs.Select(q => q.a.loop + ">" + q.b.loop).Concat(pairAway)) : pairs.Count == 0 ? "none" : PairText(pairs) == PairText(GamePairs()) ? "" : PairText(pairs); if (!hearing && jukeOn) I.StartCoroutine(I.RefreshTail()); }
     static void SayPair(string s) { pairSaid = s; pairSaidAt = Time.unscaledTime; Bubble(Tell.Done, "SONG PAIRS", s, 4.5f); }
 
     // A song can turn into one other song only, so the list never contradicts itself.
@@ -57,8 +58,9 @@ public partial class XFPerfFix
     static bool Heard(Song s) { return hearing && !hearingPair && nowSong == s; }
     static bool HeardPair(SongPair p) { return hearing && hearingPair && nowSong == p.a && tail == p.b; }
     static void StopHearing() { hearing = hearingPair = false; if (!wasPlaying) JukeSwitch(false); else JukeSkip(true); }
-    static void Hear(Song s) { if (songBusy) return; if (Heard(s)) { StopHearing(); return; } StartHearing(); hearingPair = false; PlaySong(s); }
-    static void HearPair(SongPair p) { if (songBusy) return; if (HeardPair(p)) { StopHearing(); return; } StartHearing(); hearingPair = true; I.StartCoroutine(I.PlayChange(p.a, p.b)); }
+    static bool RoomPlays { get { if (nmLive) Toast("ONLINE", "Not possible while the room's music is playing."); return nmLive; } }
+    static void Hear(Song s) { if (songBusy || RoomPlays) return; if (Heard(s)) { StopHearing(); return; } StartHearing(); hearingPair = false; PlaySong(s); }
+    static void HearPair(SongPair p) { if (songBusy || RoomPlays) return; if (HeardPair(p)) { StopHearing(); return; } StartHearing(); hearingPair = true; I.StartCoroutine(I.PlayChange(p.a, p.b)); }
     // The last seconds of the first song and then the second, to hear how well they follow each other.
     IEnumerator PlayChange(Song a, Song b)
     {

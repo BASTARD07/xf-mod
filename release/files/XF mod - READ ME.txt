@@ -2,7 +2,7 @@ MADE WITH AI: This mod was made completely with AI: the code, the texts and the 
 experience whatsoever. Please keep that in mind when you decide whether to use it, and back up your save.
 
 
-XF MOD 0.90.0 BETA
+XF MOD 0.90.1 BETA
 ==================
 An unofficial mod for XF Extreme Formula. It isn't made or supported by Feperd Games. You need to own the game.
 This beta has only been tested on two PCs. Expect bugs.
@@ -29,7 +29,7 @@ Everything you need is included, even BepInEx, the mod loader. You don't need to
 
 1. Close the game.
 2. Copy everything from this download into the game folder, next to "XF ExtremeFormula.exe".
-3. Start the game from Steam. "XF MOD 0.90.0 BETA" should appear in the bottom right corner of the main menu.
+3. Start the game from Steam. "XF MOD 0.90.1 BETA" should appear in the bottom right corner of the main menu.
 4. Press F1, or press both controller sticks in, to open the mod menu.
 
 If the version number doesn't appear, make sure "winhttp.dll" and the "BepInEx" folder are directly in the game

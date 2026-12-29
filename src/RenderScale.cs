@@ -75,7 +75,8 @@ public partial class XFPerfFix
     static Vector2Int WorldSize() { float k = UpscalerOn ? ModeScale() : Exact(ScaleNow); 
         // Never larger than the graphics card can make, or than its memory can reasonably hold.
         if (k > 1f) { float most = Mathf.Max(1f, Mathf.Sqrt(SystemInfo.graphicsMemorySize * 5000f / ((float)Screen.width * Screen.height))), side = (float)SystemInfo.maxTextureSize / Mathf.Max(Screen.width, Screen.height); k = Mathf.Min(k, Mathf.Min(most, Mathf.Max(1f, side))); }
-        return new Vector2Int(Mathf.Max(64, Mathf.RoundToInt(Screen.width * k / 2f) * 2), Mathf.Max(64, Mathf.RoundToInt(Screen.height * k / 2f) * 2)); }
+        int w = Mathf.RoundToInt(Screen.width * k / 2f) * 2, h = Mathf.RoundToInt(Screen.height * k / 2f) * 2; if (k <= 1f) { w = Mathf.Min(w, Screen.width); h = Mathf.Min(h, Screen.height); }   // a window can have an odd size
+        return new Vector2Int(Mathf.Max(64, w), Mathf.Max(64, h)); }
     static bool DrawsWorld(Camera c) { return c != showCam && c.targetDisplay == 0 && (c.targetTexture == null || c.targetTexture == world) && c.GetComponent<PostProcessLayer>() != null; }
     // DLSS rebuilds one picture from one camera. In split screen it is paused; with cameras on top of each other it follows the last one.
     static void WatchCameras()

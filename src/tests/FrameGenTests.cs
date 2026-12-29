@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Collections;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using BepInEx.Configuration;
 using UnityEngine;
@@ -28,5 +30,19 @@ public partial class XFPerfFix
             W("  FRAMES " + (c == 0 ? "" : "limit " + c + " ") + fgNames[k] + ": game " + (n / z).ToString("F0") + " a second, real " + ((r1 - r0) / z).ToString("F0") + ", shown " + ((s1 - s0) / z).ToString("F0") + ", on=" + fgOn + " result=" + fgResult + " display=" + fgDisplayNow + " | " + UpscalerStatus() + " | " + FgNote());
         }
         ScreenCapture.CaptureScreenshot(Path.Combine(BepInEx.Paths.BepInExRootPath, "fg.png")); yield return new WaitForSecondsRealtime(0.5f); OpenMenu(true); yield return new WaitForSecondsRealtime(0.6f); bool paused = !fgOn; OpenMenu(false); yield return new WaitForSecondsRealtime(0.6f); W("  FRAMES paused in the menu=" + paused + ", back afterwards=" + fgOn); autopilot = false; UpscalerKind.Value = k0; UpscalerMode.Value = m0; FrameGen.Value = g0; PlaceOn.Value = place; PracticeRacers.Value = racers; PracticeCar.Value = car0; UpdateRenderScale(); yield return TravelNow("MENU - MAIN MENU", null); W("  FRAMES after the race: on=" + fgOn); if (small) { Screen.SetResolution(sw, sh, mode); yield return new WaitForSecondsRealtime(1f); W("  FRAMES back to " + Screen.width + "x" + Screen.height); }
+    }
+    // Prepared at the start but switched off: does it cost anything, and does it start without a restart?
+    IEnumerator FgLive()
+    {
+        int l2 = 0;         int k0 = UpscalerKind.Value, m0 = UpscalerMode.Value, g0 = FrameGen.Value, racers = PracticeRacers.Value, cap = Application.targetFrameRate; bool place = PlaceOn.Value; string car0 = PracticeCar.Value; PlaceOn.Value = false; PracticeRacers.Value = 0; PracticeCar.Value = "0,0"; FrameGen.Value = 0;
+        W("  LIVE part loaded=" + (GetModuleHandleW("xfframes") != IntPtr.Zero) + " ready=" + FgReady + " state=" + fgState + " note=" + FgNote()); yield return TravelNow(tracks.Find(q => q.EndsWith("Beach")), null); float t0 = Time.unscaledTime; while (Time.unscaledTime - t0 < 14f && !CanGoBack) yield return null; autopilot = true; yield return new WaitForSecondsRealtime(4f);
+        int own = SystemInfo.graphicsDeviceVendorID == 0x10DE ? 1 : 2; foreach (int kind in new[] { 0, own }) { UseKind(kind); UpscalerMode.Value = 3; UpscalerRetry(); UpdateRenderScale(); Application.targetFrameRate = -1; yield return new WaitForSecondsRealtime(1.5f); yield return FgSpeed("upscaling " + kind + ", off", 9f); }
+        int perf = PerfLevel.Value; if (FgReady) foreach (int k in new[] { 1, 0, 1, 0 }) { PerfLevel.Value = k == 0 ? 1 : l2++ == 0 ? 1 : 2; nextSum = 0; FrameGen.Value = k; yield return new WaitForSecondsRealtime(1.5f); yield return FgSpeed("switched to " + fgNames[k], 2f); W("  LIVE display: " + string.Join(", ", lines.Where(q => q[0] != "").Take(6).Select(q => q[0].Trim() + " " + q[1]))); ScreenCapture.CaptureScreenshot(Path.Combine(BepInEx.Paths.BepInExRootPath, "live" + PerfLevel.Value + "_" + k + ".png")); yield return new WaitForSecondsRealtime(0.4f); } PerfLevel.Value = perf;
+        autopilot = false; Application.targetFrameRate = cap; UpscalerKind.Value = k0; UpscalerMode.Value = m0; FrameGen.Value = g0; PlaceOn.Value = place; PracticeRacers.Value = racers; PracticeCar.Value = car0; UpdateRenderScale(); yield return TravelNow("MENU - MAIN MENU", null);
+    }
+    IEnumerator FgSpeed(string what, float seconds)
+    {
+        XFTestTitle.Step("Measuring: " + what); int away = 0; uint s0 = 0, r0 = 0, s1 = 0, r1 = 0; bool has = fgState == 1; if (has) XF_FramesState(out fgMost, out fgCode, out fgResult, out s0, out r0); var l = new List<float>(); float a = Time.unscaledTime; while (Time.unscaledTime - a < seconds) { yield return null; l.Add(Time.unscaledDeltaTime * 1000f); if (!Application.isFocused) away++; } if (has) XF_FramesState(out fgMost, out fgCode, out fgResult, out s1, out r1);
+        float z = Time.unscaledTime - a, fps = l.Count / z; l.Sort(); W("  LIVE " + what + ": " + fps.ToString("F1") + " FPS, middle " + l[l.Count / 2].ToString("F2") + " ms, slowest 1% " + l[(int)(l.Count * 0.99f)].ToString("F2") + " ms" + (has ? ", real " + ((r1 - r0) / z).ToString("F0") + ", shown " + ((s1 - s0) / z).ToString("F0") + ", on=" + fgOn + " result=" + fgResult : "") + " | " + UpscalerStatus() + " | " + FgNote() + (away > 0 ? " | GAME NOT IN FRONT for " + away + " of " + l.Count : ""));
     }
 }

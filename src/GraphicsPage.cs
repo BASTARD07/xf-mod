@@ -109,7 +109,7 @@ public partial class XFPerfFix
     static void PickSize(int i) { pickedSize = i; pickedAt = Time.unscaledTime; }
     // The game's own resolution scale. It can stand below 100% on a new install without being shown anywhere here; picking a size puts it back to full.
     static float OwnScale { get { var g = GraphicsEditor.CurrentSettings; return pickedSize >= 0 || g.FullScreen == FullScreenMode.Windowed || g.ResolutionScale <= 0.01f || g.ResolutionScale > 0.995f ? 1f : g.ResolutionScale; } }
-    static string SizeNote() { if (OwnScale < 1f) { var v = SizeOf(ShownSize()); return "The game is set to " + Mathf.RoundToInt(OwnScale * 100) + "% of " + v.x + " x " + v.y + ". Press right for full size."; } return pickedSize >= 0 ? "Applies in a moment..." : "Running at " + Screen.width + " x " + Screen.height + " now."; }
+    static string SizeNote() { if (OwnScale < 1f) { var v = SizeOf(ShownSize()); return "The game is set to " + Mathf.RoundToInt(OwnScale * 100) + "% of " + v.x + " x " + v.y + ". Press left or right for full size."; } return pickedSize >= 0 ? "Applies in a moment..." : "Running at " + Screen.width + " x " + Screen.height + " now."; }
     static int pickedTex = -1; static float pickedTexAt;
     static void ApplyPickedTextures()
     {
@@ -231,7 +231,7 @@ public partial class XFPerfFix
         light.indirectIntensity = original.indirectIntensity * Pct(LightStrength) / 100f;
         // the effect smooths over game time, so speed it up to match when the game is crawling behind this page
         light.temporalResponseSpeed = (rebuilt ? OverkillResponse.Value : original.temporalResponseSpeed) * (livePage ? 1f / LiveSpeed : testLightSpeed);
-        ge.GI.profile = light; ge.GI.enabled = !On || lightMode != 2;
+        ge.GI.profile = light; ge.GI.enabled = !On || q != 3 || lightMode != 2;
     }
 
     // ---------------------------------------------------------------- what did that change cost?

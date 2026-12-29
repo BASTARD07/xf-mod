@@ -16,7 +16,7 @@ mod=(
   Haze StoryNotes InputShow Campaigns DirectX Places
 )
 # only in the test build
-tests=(
+tests=(TestTitle 
   Dx12Look RivalTest StutterTest RoamTest MonkeyTest AllTest GameFaultsTest StyleTest NavTest HudTest DuelTest NetTest CpuTest GpuTest Probe
   BandTest FixTest BoundsTests BubbleTests BugFixesTests ButtonIconsTests CampaignsTests CarPickTests CarShotsTests CarSwapTests
   CarTuneTests ChoicesTests ColourWheelTests CostListTests Dx12LookTests FitCheckTests FrameGenTests GhostShelfTests

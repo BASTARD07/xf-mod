@@ -15,7 +15,7 @@ public partial class XFPerfFix
     // A choice is one number: 0 is off, 1 and up is a quality.
     static string[] UpNames { get { return new[] { "OFF" }.Concat(modeNames.Select(q => q.ToUpper())).ToArray(); } }
     static int UpNow { get { return UpscalerKind.Value == 0 ? 0 : UpscalerMode.Value + 1; } }
-    static void UseUp(int k) { if (k == UpNow) return; UpscalerKind.Value = k == 0 ? 0 : UpFav.Value; if (k > 0) UpscalerMode.Value = k - 1; UpdateRenderScale(); }
+    static void UseUp(int k) { if (k == UpNow) return; UpscalerKind.Value = k == 0 ? 0 : UpPossible(UpFav.Value) ? UpFav.Value : new[] { 1, 2, 3 }.Where(q => UpPossible(q) && (q != 1 || SystemInfo.graphicsDeviceVendorID == 0x10DE) && (q != 3 || Dx12)).DefaultIfEmpty(UpFav.Value).First(); if (k > 0) UpscalerMode.Value = k - 1; UpdateRenderScale(); }
 
     static string Place(string scene) { return scene.StartsWith("MENU") || scene.StartsWith("LOADING") ? null : tracks.Contains(scene) || IsRoam(scene) && (practice || netRace) ? Races : Foot; }
     static Dictionary<string, int> places;
@@ -37,7 +37,7 @@ public partial class XFPerfFix
         }
         add(new Row { label = "   Single tracks", hide = () => !PlaceOn.Value, help = "Give any track its own upscaling.", value = () => TracksSet == 0 ? "SAME AS RACES" : TracksSet + " SET", press = OpenUpGrid, defaultName = () => "same as races" });
         rows.InsertRange(rows.FindIndex(q => q.label == "Upscaling quality") + 1, list);
-        SceneManager.sceneLoaded += (s, m) => { if (m == LoadSceneMode.Single) EnterPlace(s.name); };
+        SceneManager.sceneLoaded += (s, m) => { if (m == LoadSceneMode.Single) { nextBias = 0; EnterPlace(s.name); } };
     }
     static void SwitchPlaces(bool on)
     {

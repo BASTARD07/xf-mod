@@ -28,16 +28,15 @@ public partial class XFPerfFix
     static bool sceneBusy; static int lastPutBack, readScene = -1;
     IEnumerator ReadScene(int index, Action<Scene> read)
     {
-        while (sceneBusy) yield return null; sceneBusy = true; hushAll = true; readScene = index; try { var from = SceneManager.GetActiveScene();
+        while (sceneBusy) yield return null; sceneBusy = true; hushAll = true; readScene = index; Scene scene = default(Scene); UnityEngine.Events.UnityAction<Scene, LoadSceneMode> came = (s, how) => { if (how == LoadSceneMode.Additive && s.buildIndex == index) scene = s; }; SceneManager.sceneLoaded += came; try {
         var load = SceneManager.LoadSceneAsync(index, LoadSceneMode.Additive); if (load == null) { Logger.LogError("Scene " + index + " is not there"); yield break; } load.allowSceneActivation = false; while (load.progress < 0.9f) yield return null;   // everything slow happens first, so the shared places are only held for the moment it opens
         HoldShared(); load.allowSceneActivation = true; while (!load.isDone) yield return null; lastPutBack = PutSharedBack();
-        Scene scene = default(Scene); for (int i = 0; i < SceneManager.sceneCount; i++) { var c = SceneManager.GetSceneAt(i); if (c.buildIndex == index && c != from) scene = c; }
-        if (scene.IsValid())
+        if (scene.IsValid() && scene.isLoaded && scene != SceneManager.GetActiveScene())   // only the copy opened here: the player may have gone to the same place meanwhile
         {
             try { read(scene); } catch (Exception e) { Logger.LogError("Reading scene " + index + ": " + e); } HoldShared(); foreach (var o in scene.GetRootGameObjects()) DestroyImmediate(o); lastPutBack += PutSharedBack();   // closing it runs scripts as well: do that in one go
             var gone = SceneManager.UnloadSceneAsync(scene); while (gone != null && !gone.isDone) yield return null;
         }
-        } finally { hushAll = false; sceneBusy = false; readScene = -1; }
+        } finally { SceneManager.sceneLoaded -= came; hushAll = false; sceneBusy = false; readScene = -1; }
     }
     IEnumerator Loudness(Action<float> done) { Mix.SetFloat("MusicVolume", -80); var buf = new float[1024]; double sum = 0; int n = 0; for (float t = Time.unscaledTime; Time.unscaledTime - t < 1.5f;) { yield return new WaitForEndOfFrame(); AudioListener.GetOutputData(buf, 0); foreach (var v in buf) sum += v * v; n += buf.Length; } MusicApply(); done((float)(10 * Math.Log10(sum / n + 1e-12))); }
 }

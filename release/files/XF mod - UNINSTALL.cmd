@@ -47,8 +47,9 @@ rem Half-written spares go only if the save itself is there, otherwise they may 
 for %%S in (new spare) do for %%G in ("XF ExtremeFormula_Data\*.gs.%%S") do if exist "XF ExtremeFormula_Data\%%~nG" (if not exist "XF mod - my data\spares\" md "XF mod - my data\spares"
   move /y "%%G" "XF mod - my data\spares" >nul)
 rem Only the files of this mod, each by its name
-for %%F in (XFPerfFix xfupscale xfstats xfmusic xflatency libxess libxess_dx11 libxess_fg libxell amd_fidelityfx_loader_dx12 amd_fidelityfx_upscaler_dx12 nvngx_dlss nvngx_dlssg sl.interposer sl.common sl.dlss_g sl.reflex sl.pcl) do if exist "BepInEx\plugins\%%F.dll" del /q "BepInEx\plugins\%%F.dll"
-for %%F in (XFEarly xfframes) do if exist "BepInEx\patchers\%%F.dll" del /q "BepInEx\patchers\%%F.dll"
+for %%F in (XFPerfFix xfupscale xfstats xfmusic xflatency libxess libxess_dx11 libxess_fg libxell amd_fidelityfx_loader_dx12 amd_fidelityfx_upscaler_dx12 nvngx_dlss nvngx_dlssg sl.interposer sl.common sl.dlss_g sl.reflex sl.pcl) do if exist "BepInEx\plugins\%%F.dll" del /f /q "BepInEx\plugins\%%F.dll"
+for %%F in (XFEarly xfframes) do if exist "BepInEx\patchers\%%F.dll" del /f /q "BepInEx\patchers\%%F.dll"
+if exist "BepInEx\plugins\XFPerfFix.dll" (echo The mod could not be removed: its file is in use or write-protected. Your data is safe in "XF mod - my data" and comes back the next time the mod starts. Close all programs that use the game folder and try again.& goto end)
 for %%F in (OpenDyslexic-Regular.otf OpenDyslexic-LICENSE.txt) do if exist "BepInEx\plugins\fonts\%%F" del /q "BepInEx\plugins\fonts\%%F"
 if exist "XF ExtremeFormula_Data\Plugins\x86_64\xfup12.dll" del /q "XF ExtremeFormula_Data\Plugins\x86_64\xfup12.dll"
 for %%F in (XFPerf.log xf_frames.log xf_starts xf_dx12_trying xf_dx12_trying_failed config\local.xf.gate.cfg cache\xf_story_car.png) do if exist "BepInEx\%%F" del /q "BepInEx\%%F"

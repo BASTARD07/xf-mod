@@ -50,8 +50,8 @@ public partial class XFPerfFix
     }
     // The game's own practice is its time trial: alone, with lap times, for 99 laps. Normally a menu sets this up.
     static void PracticeMode() { if (LapRecords.CurrentRecords == null) LapRecords.LoadRecords();   // normally a menu loads these, and finishing a lap needs them
-        practiceSolo = true; SingleRaceMenu.MenuType = SingleRaceMenu.Type.TimeTrial; FinishUI.ToGoWhenOver = FinishUI.EndType.TimeAttack; RaceManager.BypassCoursePreview = !showPreview; }
-    static bool showPreview;
+        if (!typeBefore.HasValue) typeBefore = SingleRaceMenu.MenuType; practiceSolo = true; SingleRaceMenu.MenuType = SingleRaceMenu.Type.TimeTrial; FinishUI.ToGoWhenOver = FinishUI.EndType.TimeAttack; RaceManager.BypassCoursePreview = !showPreview; }
+    static SingleRaceMenu.Type? typeBefore; static bool showPreview;
     // The game gives a track its list of lap times only once the time trial menu has been opened. Before that, a new player's practice ends in errors: here a missing list is added, and joined with the menu's own later.
     static void EveryTrackHasRecords(LapRecords __instance, string __0, ref int __result)
     {

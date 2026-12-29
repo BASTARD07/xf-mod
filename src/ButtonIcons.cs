@@ -17,7 +17,7 @@ public partial class XFPerfFix
     {
         if (!handsSeen && (Input.anyKeyDown || mouseSeen > 0 && Time.unscaledTime - mouseSeen < 1f)) handsSeen = true; if (testPad.HasValue) { padNow = testPad.Value; padKind = Mathf.Max(0, testKind); return; } if (Time.unscaledTime < padLook) return; padLook = Time.unscaledTime + 0.15f; if (!Rewired.ReInput.isReady) return;
         var c = Rewired.ReInput.controllers.GetLastActiveController(); if (c == null || !handsSeen && c.type != Rewired.ControllerType.Joystick) { padNow = Rewired.ReInput.controllers.joystickCount > 0; if (padNow) c = Rewired.ReInput.controllers.Joysticks[0]; else return; } /* nothing touched yet: a controller that is there comes first */ padNow = c.type == Rewired.ControllerType.Joystick; if (Time.unscaledTime - mouseSeen < 0.3f || Input.inputString.Length > 0) padNow = false;
-        if (padNow) { string n = (c.hardwareName + " " + c.name).ToLower(); padKind = n.Contains("dualshock") || n.Contains("dualsense") || n.Contains("sony") || n.Contains("playstation") ? 1 : 0; }
+        if (padNow) { string n = (c.hardwareName + " " + c.name).ToLowerInvariant(); padKind = n.Contains("dualshock") || n.Contains("dualsense") || n.Contains("sony") || n.Contains("playstation") ? 1 : 0; }
     }
     // Shapes are worked out from distances, so they are smooth at any size without picture files.
     static Texture2D Shape(string name)

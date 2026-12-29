@@ -78,7 +78,7 @@ public partial class XFPerfFix
             ProvingGrounds.Progress = ProvingGrounds.LoadChallenges(); if (StoryData.Instance != null) StoryData.InitiateStoryData();
             // Only what can be read back from the disk counts as done. Before that no copy is deleted.
             var now = JsonUtility.FromJson<GameProgress>(File.ReadAllText(save)); if (now == null || StoryText(now) != want || chalText != null && Looks(chalText) && File.ReadAllText(chal) != chalText) throw new Exception("the save could not be written");
-            if (marked) { DropNote(); marked = false; } if (!keepUndo) { File.Delete(UndoFile); if (File.Exists(undoChal)) File.Delete(undoChal); }
+            if (marked) { DropNote(); marked = false; } if (!keepUndo) try { if (File.Exists(undoChal)) File.Delete(undoChal); File.Delete(UndoFile); } catch (Exception e) { Logger.LogWarning("The way back is still there: " + e.Message); }   // the story is right by now: that must not be undone for a file that stays behind
             W("went back to " + DayOf(text) + ", save now says " + RealDay); Toast("SAVED", "Your story is at " + KeyText(DayOf(text)) + ". Open the story to continue."); toastUntil = Time.unscaledTime + 9f;
         }
         catch (Exception e)

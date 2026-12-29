@@ -71,7 +71,7 @@ public partial class XFPerfFix
     // The car being driven, as its place in the game's car list. In the game's own time trial only its names are known.
     static string CarKey(CarObjectInteraction me)
     {
-        if (practice) { int x, y; PickedCar(out x, out y); return x + "," + y; } string car = (me.CarName ?? "").Trim(), who = (me.PilotName ?? "").Trim(); for (int x = 0; x < carNames.Length; x++) for (int y = 0; y < carNames[x].Length; y++) if (!(x == 0 && y == 5) && CarPart(x, y, 0) == car && CarPart(x, y, 1) == who) return x + "," + y; return car + " " + who;
+        if (practice) return carPrefabKey ?? PickedKey;   /* the car on the track, not one picked for later */ string car = (me.CarName ?? "").Trim(), who = (me.PilotName ?? "").Trim(); for (int x = 0; x < carNames.Length; x++) for (int y = 0; y < carNames[x].Length; y++) if (!(x == 0 && y == 5) && CarPart(x, y, 0) == car && CarPart(x, y, 1) == who) return x + "," + y; return car + " " + who;
     }
     static readonly Dictionary<string, string> carWords = new Dictionary<string, string>(); static string CarWords(string key) { string w; if (key == null) return CarWords0(key); if (!carWords.TryGetValue(key, out w)) { w = CarWords0(key); carWords[key] = w; } return w; }
     static string CarWords0(string key) { var v = (key ?? "").Split(','); int x, y; return v.Length == 2 && int.TryParse(v[0], out x) && int.TryParse(v[1], out y) && x >= 0 && x < carNames.Length && y >= 0 && y < carNames[x].Length ? x == 0 && y == 5 ? "story car" : CarLabel(x, y) : key; }

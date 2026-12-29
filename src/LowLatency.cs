@@ -62,7 +62,7 @@ public partial class XFPerfFix
                 QualitySettings.maxQueuedFrames = want == 1 && (oldQueue || Dx12 && FrameGen != null && FrameGen.Value > 0) ? 1 : gameQueue; paceMs = paceWait = paceGpu = 0; paceAt = 0;   // Reflex keeps the queue short by itself, and faster
                 if (reflexState == 1) latencyError = XF_LatencyMode(want >= 2 ? 1 : 0, want == 3 ? 1 : 0, 0);
             }
-            if (want == 1 && QualitySettings.maxQueuedFrames != 1 && !(Dx12 && FrameGen != null && FgReady)) Pace();   // whoever makes the extra pictures already does the waiting, also while there are none
+            if (want == 1 && QualitySettings.maxQueuedFrames != 1 && !(Dx12 && FrameGen != null && FrameGen.Value > 0 && FgReady)) Pace();   // whoever makes the extra pictures already does the waiting, also while there are none
             if (reflexState != 1 || !Measuring) return;
             if (want >= 2) XF_LatencySleep();
             latencyFrame++; XF_LatencyMark(latencyFrame, 0); XF_LatencyMark(latencyFrame, 6);   // the frame starts and reads input

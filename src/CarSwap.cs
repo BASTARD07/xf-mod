@@ -9,8 +9,8 @@ using UnityEngine.SceneManagement;
 // Another car in the middle of a practice run: same place, same speed, same lap.
 public partial class XFPerfFix
 {
-    static Action swapBack; static bool swapMode, swapping, hushScene, hushAll;
-    static bool CanSwap { get { var m = RaceManager.CurrentRaceManager; return practice && practiceSolo && !RealRace && !swapping && !rewinding && m != null && m.CurrentCars != null && IsPlace(SceneManager.GetActiveScene().name) && m.CurrentCars.Any(q => Drives(q.CarInput)); } }
+    static Action swapBack; static float swapBegan; static bool swapMode, swapping, hushScene, hushAll;
+    static bool CanSwap { get { if (swapping && Time.realtimeSinceStartup - swapBegan > 60f) swapping = false; var m = RaceManager.CurrentRaceManager; return practice && practiceSolo && !RealRace && !swapping && !rewinding && !GamePaused && m != null && m.CurrentCars != null && IsPlace(SceneManager.GetActiveScene().name) && m.CurrentCars.Any(q => Drives(q.CarInput)); } }
     static void SetupSwap()
     {
         int at = rows.FindIndex(q => q.section == "IN THE CAR"); rows.Insert(at, new Row { section = "IN THE CAR", label = "Change car", help = "Changes your car right away, without restarting. Practice only.", value = () => CanSwap ? PickedCarText : "IN PRACTICE ONLY", press = () => { if (!CanSwap) return; OpenGrid(); OpenCarGrid(); swapMode = true; } });
@@ -28,8 +28,8 @@ public partial class XFPerfFix
     }
     IEnumerator SwapCar()
     {
-        if (!CanSwap) yield break; if (partWait > 0) { partWait = 0; if (menuOpen) savedTime = 1f; Time.timeScale = menuOpen ? Time.timeScale : 1f; } swapping = true; float began = Time.realtimeSinceStartup; yield return FetchCarHere(); var m = RaceManager.CurrentRaceManager;
-        if (carPrefab == null || m == null) { swapping = false; Logger.LogError("Change car: the car could not be loaded"); yield break; }
+        if (!CanSwap) yield break; if (partWait > 0) { partWait = 0; if (menuOpen) savedTime = 1f; Time.timeScale = menuOpen ? Time.timeScale : 1f; } swapping = true; float began = swapBegan = Time.realtimeSinceStartup; try { yield return FetchCarHere(); var m = RaceManager.CurrentRaceManager;
+        if (carPrefab == null || m == null) { Logger.LogError("Change car: the car could not be loaded"); yield break; }
         yield return new WaitForFixedUpdate(); GameObject made = null; Vector3 speed = Vector3.zero, spin = Vector3.zero; bool ok = false;
         try
         {
@@ -47,6 +47,6 @@ public partial class XFPerfFix
         }
         catch (Exception ex) { Logger.LogError("Change car: " + ex); if (swapBack != null) try { swapBack(); if (made != null) Destroy(made); made = null; Toast("NOT POSSIBLE", "The car could not be changed."); } catch (Exception e2) { Logger.LogError("Change car, going back: " + e2); } } swapBack = null;
         yield return null; yield return new WaitForFixedUpdate(); if (ok && made != null) { var b = made.GetComponent<CarPhysics>().rigid; if (b.linearVelocity.magnitude < speed.magnitude * 0.8f) { b.linearVelocity = speed; b.angularVelocity = spin; } W("car changed to " + carNameNow + " in " + (Time.realtimeSinceStartup - began).ToString("F2") + " s"); }
-        swapping = false;
+        } finally { swapping = false; }
     }
 }

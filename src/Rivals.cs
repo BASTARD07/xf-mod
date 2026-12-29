@@ -16,7 +16,7 @@ public partial class XFPerfFix
     static bool RivalsBetter { get { return RivalPlace(RivalMode.Value); } }
     static float BandShare { get { return !RivalsBetter ? 1f : RivalBand.Value == 0 ? 1f : RivalBand.Value == 1 ? 0.35f : 0f; } }
 
-    class Rival { public float aim, perM, since, bend, lane, pass, turn = 1f, slow, fell, was; public float place, lowPlace; public bool shifted, ready, dealt; }
+    class Rival { public float aim, perM, since, bend, lane, pass, turn = 1f, slow, fell, was; public float place, lowPlace, push; public bool shifted, ready, dealt; public OtherCarCollisions touch; public CurvySpline low; }
     static readonly Dictionary<CarInput, Rival> rivals = new Dictionary<CarInput, Rival>(); static readonly System.Random laneDice = new System.Random();
     static readonly AccessTools.FieldRef<CarInput, float> ciPlace = Soft.Ref<CarInput, float>("SplinePos"), ciLow = Soft.Ref<CarInput, float>("LowSplinePos"), ciAdd = Soft.Ref<CarInput, float>("point_add"), ciWander = Soft.Ref<CarInput, float>("FinalWander");
     static readonly Action<CarInput> ciFind = Soft.Call<Action<CarInput>>(AccessTools.Method(typeof(CarInput), "GetSplinePos"));
@@ -60,9 +60,9 @@ public partial class XFPerfFix
 
     static void RivalBefore(CarInput __instance)
     {
-        var i = __instance; Rival r; if (!AiDrives(i)) return; bool on = RivalsBetter; if (!on) { if (rivals.TryGetValue(i, out r)) { i.TurningModifier = r.turn; rivals.Remove(i); } return; }
-        if (RaceManager.CurrentRaceManager == null) return; r = RivalOf(i); if (!r.dealt) { r.dealt = true; var touch = i.GetComponentInChildren<OtherCarCollisions>(true); if (touch != null && touch.SmallPushForce > 0 && !i.Car.IsPlayer) touch.SmallPushForce = -100f; }   // a few cars pull others towards them by mistake, all the rest push away
-        if (onLagos && i.PathLow == RaceManager.CurrentRaceManager.LowSpline && RaceManager.CurrentRaceManager.CenterSpline != null) i.PathLow = RaceManager.CurrentRaceManager.CenterSpline;   // the last piece of that line runs 90 m backwards
+        var i = __instance; Rival r; if (!AiDrives(i)) return; bool on = RivalsBetter; if (!on) { if (rivals.TryGetValue(i, out r)) { i.TurningModifier = r.turn; if (r.touch != null) r.touch.SmallPushForce = r.push; if (r.low != null && RaceManager.CurrentRaceManager != null && i.PathLow == RaceManager.CurrentRaceManager.CenterSpline) i.PathLow = r.low; rivals.Remove(i); } return; }
+        if (RaceManager.CurrentRaceManager == null) return; r = RivalOf(i); if (!r.dealt) { r.dealt = true; var touch = i.GetComponentInChildren<OtherCarCollisions>(true); if (touch != null && touch.SmallPushForce > 0 && !i.Car.IsPlayer) { r.touch = touch; r.push = touch.SmallPushForce; touch.SmallPushForce = -100f; } }   // a few cars pull others towards them by mistake, all the rest push away
+        if (onLagos && i.PathLow == RaceManager.CurrentRaceManager.LowSpline && RaceManager.CurrentRaceManager.CenterSpline != null) { r.low = i.PathLow; i.PathLow = RaceManager.CurrentRaceManager.CenterSpline; }   // the last piece of that line runs 90 m backwards
         float ramp = i.RaceManagerModifier; i.TurningModifier = rampOff && ramp > 0.02f && ramp < 1f ? Mathf.Min(1f / (ramp * ramp), 60f) : 1f;   // the soft start is meant for the engine; it was taken from the steering, twice
         r.since += Time.fixedDeltaTime; if (!r.ready) return; var car = i.Car; float off = Mathf.Lerp(i.AI_SplineOffsetMin, i.AI_SplineOffsetMax + i.AI_FinalSplineOffset, car.NormalizedSpeed), add = r.aim + car.SpeedMagnitude * r.since * r.perM;
         ciAdd(i) = add - off - car.NormalizedSpeed * Time.fixedDeltaTime * i.AI_PathCompensation; r.place = ciPlace(i); r.lowPlace = ciLow(i); r.shifted = true; if (i.Path.Closed && r.place + add > 1f) ciPlace(i) = r.place - 1f; if (i.PathLow.Closed && r.lowPlace + add > 1f) ciLow(i) = r.lowPlace - 1f;
@@ -76,9 +76,9 @@ public partial class XFPerfFix
         if (!__0 || !boostWise || rivals.Count == 0 || __instance.CarObjects == null) return; var i = __instance.CarObjects.Inp; Rival r; if (i == null || !i.IsAi || !rivals.TryGetValue(i, out r)) return; float bold = boostBold + 0.5f * Mathf.Clamp01(i.PilotSkill); if (r.bend * (__instance.SpeedMagnitude + 45f) > bold) __0 = false;
     }
     static void RivalFalls(CarObjectInteraction __instance) { Rival r; if (rivals.Count > 0 && __instance.Inp != null && rivals.TryGetValue(__instance.Inp, out r)) r.was = __instance.Car.SpeedMagnitude; }
-    static void RivalBack(CarObjectInteraction __instance)
+    static void RivalBack(CarObjectInteraction __instance, bool __runOriginal)
     {
-        var o = __instance; Rival r; if (rivals.Count == 0 || o.Inp == null || !o.Inp.IsAi || o.RaceComplete || o.DisqualifyOnOutOfBounds || o.ResetPos == null || !rivals.TryGetValue(o.Inp, out r) || Time.time - r.fell < 0.5f) return; r.fell = Time.time; o.Car.rigid.linearVelocity = o.ResetPos.transform.forward * Mathf.Clamp(r.was * 0.5f, 25f, 90f); NormalLines(o.Inp); if (ciFind != null) ciFind(o.Inp);
+        var o = __instance; Rival r; if (!__runOriginal || rivals.Count == 0 || o.Inp == null || !o.Inp.IsAi || o.RaceComplete || o.DisqualifyOnOutOfBounds || o.ResetPos == null || !rivals.TryGetValue(o.Inp, out r) || Time.time - r.fell < 0.5f) return; r.fell = Time.time; o.Car.rigid.linearVelocity = o.ResetPos.transform.forward * Mathf.Clamp(r.was * 0.5f, 25f, 90f); NormalLines(o.Inp); if (ciFind != null) ciFind(o.Inp);
     }
     static void RivalBanding(CarInput __instance) { var i = __instance; if (i.IsAi && i.UseRubberBandaid) i.RB_FinalMultiplier = Mathf.Lerp(1f, i.RB_FinalMultiplier, BandShare); }
     static bool RivalFree(SplineTrigger __instance, CarInput __0) { if (!__instance.ApplySlowdown || BandShare > 0.01f || __instance.StopAccelerating) return true; return false; }   // no braking near the finish either

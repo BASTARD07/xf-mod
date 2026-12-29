@@ -2,7 +2,7 @@
 
 # XF Mod: Player's Guide
 
-*For version 0.90.0 (beta)*
+*For version 0.90.1 (beta)*
 
 XF Mod is an unofficial mod for XF Extreme Formula by Feperd Games. It isn't made or supported by the developer. You need to own the game.
 
@@ -56,11 +56,11 @@ Don't rely on automatic backups alone. Keep your own copy too.
 
 Everything you need is in the download, including BepInEx, the mod loader. You don't need to install it separately.
 
-1. Download `XF-mod-0.90.0-beta.zip`. You don't need the "Source code" files on the download page.
+1. Download `XF-mod-0.90.1-beta.zip`. You don't need the "Source code" files on the download page.
 2. Close the game and [back up your save](#s1).
 3. In Steam, right-click the game and select **Manage > Browse local files** to open the game folder.
 4. Extract the contents of the zip into the game folder, next to `XF ExtremeFormula.exe`.
-5. Start the game from Steam. **XF MOD 0.90.0 BETA** should appear in the bottom right corner of the main menu.
+5. Start the game from Steam. **XF MOD 0.90.1 BETA** should appear in the bottom right corner of the main menu.
 6. Press **F1**, or press **both sticks in**, to open the mod menu.
 
 **If the version number doesn't appear,** make sure `winhttp.dll` and the `BepInEx` folder are directly in the game folder, not inside another folder.
@@ -1000,7 +1000,7 @@ Lets you turn each change on or off. All are ON by default, except **Faster refl
 #### Performance display
 
 **On-screen numbers** (OFF)  
-FPS shows the frame rate. FPS + LOWS adds the lowest frame rates. FULL adds hardware information.
+FPS shows the frame rate. FPS + LOWS adds the lowest frame rates. FULL adds hardware information. With frame generation, it shows the real FPS and the FPS you see.
 
 **Position** (TOP RIGHT), **Display size** (100%), **Display background** (78%)  
 The position, size and background of the display.

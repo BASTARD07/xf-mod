@@ -16,7 +16,7 @@ public partial class XFPerfFix
     static float LateTime(float progress) { return OutBase + Mathf.Clamp(70f - progress, 0f, 90f) * 10f; }   // still driving when the time was up: before everybody who was out
     static double ResultOrder(float finish, float progress) { return IsOut(finish) ? 2e6 + finish : finish > 0 ? finish : 1e6 - progress; }   // double: a float of this size only knows sixteenths of a lap
     static bool SomebodyDrives { get { return netPlayers.Any(CanWatch); } }
-    static bool CanWatch(NetPlayer p) { return p.Racing && p.finish < 0 && p.body != null && !p.body.gone && p.moving && Time.unscaledTime - p.placeAt < 12f; }   // nobody is watched who has not been heard of for long
+    static bool CanWatch(NetPlayer p) { return p.Racing && p.finish < 0 && p.body != null && !p.body.gone && p.moving && Time.unscaledTime - p.placeAt < 4f; }   // nobody is watched who has not been heard of for long
 
     static float lobbyAsked; static void ToLobby(float at) { lobbyAsked = at; if (!testNet) lobbyAt = at; }   // back to the room page; in a test only noted
     static void MyOut(string why, bool fell, bool late = false)
@@ -57,7 +57,7 @@ public partial class XFPerfFix
     static List<ShownCar> ShownCars()
     {
         var l = new List<ShownCar>(); foreach (var p in netPlayers) if (p.Racing && p.body != null && !p.body.gone) l.Add(new ShownCar { id = p.id, name = p.name, colour = p.colour, car = p.body.car, progress = p.progress, finish = p.finish, person = true, drives = CanWatch(p) });
-        for (int i = 0; i < bots.Count; i++) { var b = bots[i]; bool real = b.real != null && b.real.Car != null; if (real ? b.real.Disqualified : b.body == null || b.body.gone || !b.moving) continue; l.Add(new ShownCar { id = ulong.MaxValue - (ulong)i, name = CarWords(b.dress.key), colour = new Color(0.8f, 0.83f, 0.88f), car = real ? b.real.Car : b.body.car, progress = b.progress, finish = b.finish, drives = b.finish < 0, real = real }); }
+        for (int i = 0; i < bots.Count; i++) { var b = bots[i]; bool real = b.real != null && b.real.Car != null; if (real ? b.real.Disqualified : b.body == null || b.body.gone || !b.moving || Time.unscaledTime - b.heard > 4f) continue; l.Add(new ShownCar { id = ulong.MaxValue - (ulong)i, name = CarWords(b.dress.key), colour = new Color(0.8f, 0.83f, 0.88f), car = real ? b.real.Car : b.body.car, progress = b.progress, finish = b.finish, drives = b.finish < 0, real = real }); }
         return l.OrderByDescending(q => q.progress).ToList();
     }
     static ShownCar Watched { get { return ShownCars().FirstOrDefault(q => q.id == watchId); } }
@@ -111,7 +111,7 @@ public partial class XFPerfFix
     void DrawWatch(float u)
     {
         if (watchCar && retireMenu != null) { var k = new Rect(Screen.width / 2f - 170 * u, Screen.height - 92 * u, 340 * u, 40 * u); Fill(k, new Color(0.05f, 0.06f, 0.08f, 0.78f)); Keys(new Rect(k.x + 20 * u, k.y, k.width - 40 * u, k.height), SomebodyDrives ? "A / Enter: watch the others" : "A / Enter: continue", Color.white, TextAnchor.MiddleLeft, 16 * u); }
-        if (!watching) return; var all = ShownCars(); var p = all.FirstOrDefault(q => q.id == watchId); if (p == null) return; int place = 1 + all.Count(q => q != p && !IsOut(q.finish) && (p.finish > 0 ? q.finish > 0 && q.finish < p.finish : q.finish > 0 || q.progress > p.progress)) + (myFinish > 0 && !IsOut(myFinish) ? 1 : 0); float w = 560 * u, h = 84 * u, x = (Screen.width - w) / 2f, y = Screen.height - h - (barIn > 0 && BarPlace.Value != 1 ? 40 + 92 * BarSize.Value / 100f : 40) * u;   // above the song that is playing
+        if (!watching) return; var all = ShownCars(); var p = all.FirstOrDefault(q => q.id == watchId); if (p == null) return; int place = 1 + (IsOut(p.finish) ? 0 : goneTimes.Count(q => p.finish <= 0 || q < p.finish)) + all.Count(q => q != p && !IsOut(q.finish) && (p.finish > 0 ? q.finish > 0 && q.finish < p.finish : q.finish > 0 || q.progress > p.progress)) + (myFinish > 0 && !IsOut(myFinish) ? 1 : 0); float w = 560 * u, h = 84 * u, x = (Screen.width - w) / 2f, y = Screen.height - h - (barIn > 0 && BarPlace.Value != 1 ? 40 + 92 * BarSize.Value / 100f : 40) * u;   // above the song that is playing
          Fill(new Rect(x, y, w, h), new Color(0.05f, 0.06f, 0.08f, 0.78f)); Fill(new Rect(x, y, w, 3 * u), p.colour); Draw(new Rect(x + 20 * u, y + 10 * u, w - 40 * u, 32 * u), p.name, p.colour, TextAnchor.MiddleLeft, 22 * u, true); Draw(new Rect(x + 20 * u, y + 10 * u, w - 40 * u, 32 * u), IsOut(p.finish) ? "OUT" : p.finish > 0 ? "FINISHED  " + Clock(p.finish) : PlaceWord(place) + "    LAP " + Mathf.Clamp(Mathf.FloorToInt(p.progress) + 1, 1, raceLaps) + "/" + raceLaps, Color.white, TextAnchor.MiddleRight, 18 * u, true);
         bool more = all.Count(q => q.drives) > 1; Keys(new Rect(x + 20 * u, y + 48 * u, w - 40 * u, 26 * u), (more ? "L1 R1 / Q E: other car     " : "") + "A / Enter: room page", new Color(0.75f, 0.78f, 0.84f), TextAnchor.MiddleLeft, 14 * u);
     }

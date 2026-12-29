@@ -11,12 +11,13 @@ public partial class XFPerfFix
     static bool Can(Row r, int k) { return r.can == null || r.can(k); }
     static void Step(Row r, int d, bool fresh)
     {
-        if (r.list == null) { if (!fresh && (IsSwitch(r) || shelfAsk != null && Time.unscaledTime - shelfAskAt < 4f)) return; r.change(d); return; } /* a switch does not flicker, and "press again" means again */ int n = r.list().Length, at = r.now(), to = at;
+        if (r.label == "Screen resolution" && OwnScale < 1f) { PickSize(ShownSize()); return; }   // first back to the full size
+        if (r.list == null) { if (!fresh && (IsSwitch(r) || shelfAsk != null && Time.unscaledTime - shelfAskAt < 4f)) return; r.change(d); return; } /* a switch does not flicker, and "press again" means again */ int n = r.list().Length, at = r.now(), to = at; if (at < 0 && r.label == "3D resolution") { EndCompare(); r.change(-d); return; }   /* a percentage of one's own lies between two entries: on to its neighbor */
         for (int k = 0; k < n; k++) { to += d; if (to < 0 || to >= n) { if (!fresh) return; to = (to + n) % n; } if (Can(r, to)) break; }   // holding the stick stops at the end, a new press goes round
         if (to != at) { EndCompare(); r.pick(to); }
     }
     static void OpenChoices(Row r) { EndCompare(); popRow = r; popAt = Mathf.Clamp(r.now(), 0, r.list().Length - 1); }
-    static void TakeChoice() { var r = popRow; popRow = null; if (r != null && ((r.label == "Color" || r.label == "Ghost color") && popAt == OwnIndex || r.label == "Best lap color" && popAt == BestOwnAt)) { OpenWheel(r.label == "Ghost color" ? 1 : r.label == "Best lap color" ? 2 : 0); return; } if (r != null && Can(r, popAt) && popAt != r.now()) r.pick(popAt); }
+    static void TakeChoice() { var r = popRow; popRow = null; if (r != null && ((r.label == "Color" || r.label == "Ghost color") && popAt == OwnIndex || r.label == "Best lap color" && popAt == BestOwnAt)) { OpenWheel(r.label == "Ghost color" ? 1 : r.label == "Best lap color" ? 2 : 0); return; } if (r != null && Can(r, popAt) && (popAt != r.now() || r.label == "Screen resolution" && OwnScale < 1f)) r.pick(popAt); }
     static bool UpdateChoices(float x, float y, bool ok, bool back)
     {
         if (popRow == null) return false; if (back || Input.GetKeyDown(KeyCode.Backspace)) { popRow = null; return true; } if (ok) { TakeChoice(); return true; }
@@ -45,7 +46,7 @@ public partial class XFPerfFix
         set("Textures", () => new[] { "LOWEST", "LOW", "MEDIUM", "HIGH", "BEST" }, rows.First(q => q.label == "Textures").at, k => { pickedTex = k; pickedTexAt = Time.unscaledTime; });
         set("Aspect ratio", () => Shapes().ToArray(), () => Shapes().IndexOf(ShapeOf(ShownSize())), k => PickSize(SizesIn(Shapes()[k])[0]));
         set("Screen resolution", () => SizesIn(ShapeOf(ShownSize())).Select(i => { var v = SizeOf(i); return v.x + " x " + v.y + (i == 0 ? " (MONITOR)" : ""); }).ToArray(), () => Mathf.Max(0, SizesIn(ShapeOf(ShownSize())).FindIndex(i => SizeOf(i) == SizeOf(ShownSize()))), k => PickSize(SizesIn(ShapeOf(ShownSize()))[k]));
-        Action after = () => { StartCost(); UpdateRenderScale(); };
+        Action after = () => { StartCost(); UpscalerRetry(); UpdateRenderScale(); };
         set("Upscaling quality", () => modeNames.Select((q, k) => ModeName(k).ToUpper()).ToArray(), () => UpscalerMode.Value, k => { UpscalerMode.Value = k; after(); });
         int[] models = { 0, 11, 12, 13 }; set("DLSS model", () => new[] { "AUTOMATIC", "K (DLSS 4)", "L (DLSS 4.5)", "M (DLSS 4.5)" }, () => Mathf.Max(0, Array.IndexOf(models, DlssPreset.Value)), k => { DlssPreset.Value = models[k]; after(); });
         set("Low latency", () => latencyNames, () => LatencyMode.Value, k => { StartCost(); LatencyMode.Value = k; });

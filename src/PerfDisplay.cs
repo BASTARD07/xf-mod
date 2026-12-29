@@ -16,7 +16,7 @@ public partial class XFPerfFix
     [DllImport("xfstats")] static extern void XF_StatsRead(out SystemStats s);
     static int statsState; static SystemStats sys;
 
-    const int Keep = 6000; static readonly float[] took = new float[Keep], when = new float[Keep]; static int tookAt, tookN;
+    const int Keep = 15000;   /* 30 seconds, also at 500 FPS */ static readonly float[] took = new float[Keep], when = new float[Keep]; static int tookAt, tookN;
     static float nextSum, avgFps, low1, low01, best, worstMs, cpuMs, gpuMs; static readonly List<string[]> lines = new List<string[]>(); static readonly List<float> sortBuf = new List<float>(Keep);
 
     static void SetupPerf(ConfigFile cfg)
@@ -27,7 +27,7 @@ public partial class XFPerfFix
         if (PerfLevel.Value == 4) { PerfLevel.Value = 3; PerfGraph.Value = true; }
         PerfCorner = cfg.Bind("Performance display", "Corner", 1, new ConfigDescription("0 top left, 1 top right, 2 bottom left, 3 bottom right.", new AcceptableValueRange<int>(0, 3)));
         string[] names = { "OFF", "FPS", "FPS + LOWS", "FULL", "FULL" };
-        rows.Add(new Row { page = 2, section = "PERFORMANCE DISPLAY", label = "On-screen numbers", help = "Shows your FPS while you play. FPS + LOWS adds the lowest frame rates. FULL adds processor, graphics card and memory.", value = () => names[PerfLevel.Value], change = d => { PerfLevel.Value = Mathf.Clamp(PerfLevel.Value + d, 0, 3); nextSum = 0; }, reset = () => PerfLevel.Value = 0 });
+        rows.Add(new Row { page = 2, section = "PERFORMANCE DISPLAY", label = "On-screen numbers", help = "Shows your FPS, or real and shown FPS with frame generation. FPS + LOWS adds the lowest frame rates. FULL adds hardware information.", value = () => names[PerfLevel.Value], change = d => { PerfLevel.Value = Mathf.Clamp(PerfLevel.Value + d, 0, 3); nextSum = 0; }, reset = () => PerfLevel.Value = 0 });
         I.Toggle("PERFORMANCE DISPLAY", "Frame time graph", PerfGraph, "Shows how smoothly the game runs. Yellow and red bars are stutter. Requires On-screen numbers to be on.");
         int[] secs = { 2, 5, 10, 20 };
         rows.Add(new Row { page = 2, section = "PERFORMANCE DISPLAY", label = "Graph length", help = "How much time the graph shows.", value = () => GraphSeconds.Value + " SECONDS", change = d => GraphSeconds.Value = secs[Mathf.Clamp(Array.IndexOf(secs, GraphSeconds.Value) + d, 0, 3)], reset = () => GraphSeconds.Value = 5 });
@@ -35,6 +35,13 @@ public partial class XFPerfFix
         rows.Add(new Row { page = 2, section = "PERFORMANCE DISPLAY", label = "Reset the numbers", help = "Clears the highs and lows and starts over.", value = () => "", press = () => tookN = 0 });
     }
 
+    // Frame generation: how many pictures reached the screen for each one the game really drew, over the last second. Below 0: it is not running.
+    static uint genShown, genReal; static float genAt = -9, genTimes = -1;
+    static float Generated()
+    {
+        if (!Dx12 || FrameGen == null || fgState != 1 || !fgOn) { genAt = -9; return genTimes = -1; } uint s, r; int a, b, c; XF_FramesState(out a, out b, out c, out s, out r); float t = Time.unscaledTime;
+        if (genAt < 0 || s < genShown || r < genReal) { genShown = s; genReal = r; genAt = t; return genTimes; } if (t - genAt < 0.9f || r == genReal) return genTimes; genTimes = Mathf.Max(1f, (float)(s - genShown) / (r - genReal)); genShown = s; genReal = r; genAt = t; return genTimes;
+    }
     static void StopStats() { if (statsState == 1) { try { XF_StatsStop(); } catch { } statsState = 0; } }
     static bool menuFrames; static void AddFrame() { took[tookAt] = Time.unscaledDeltaTime * 1000f; when[tookAt] = Time.unscaledTime; tookAt = (tookAt + 1) % Keep; if (tookN < Keep) tookN++; }
     static void UpdatePerf()
@@ -62,7 +69,7 @@ public partial class XFPerfFix
         if (n == 0) return; sortBuf.Sort(); avgFps = secN * 1000f / Mathf.Max(1f, sec);
         Func<float, float> slowest = part => { int c = Mathf.Max(1, Mathf.RoundToInt(n * part)); float t = 0; for (int k = 0; k < c; k++) t += sortBuf[n - 1 - k]; return 1000f * c / t; };
         low1 = slowest(0.01f); low01 = slowest(0.001f); best = 1000f / Mathf.Max(0.01f, sortBuf[Mathf.Min(n - 1, n / 100)]); worstMs = sortBuf[n - 1];
-        linesLevel = level; linesVersion++; linesTall = -1; lines.Clear(); lines.Add(new[] { "FPS", avgFps.ToString("F0") });
+        linesLevel = level; linesVersion++; linesTall = -1; lines.Clear(); float times = Generated(); if (times < 0) lines.Add(new[] { "FPS", avgFps.ToString("F0") }); else { lines.Add(new[] { "Real FPS", avgFps.ToString("F0") }); lines.Add(new[] { "Shown FPS", (avgFps * times).ToString("F0") }); }   /* all other numbers here are about the real ones */
         if (level >= 2) { lines.Add(new[] { "Frame time", (1000f / Mathf.Max(1f, avgFps)).ToString("F1") + " ms" }); lines.Add(new[] { "1% low", low1.ToString("F0") }); lines.Add(new[] { "0.1% low", low01.ToString("F0") }); lines.Add(new[] { "Highest", best.ToString("F0") }); lines.Add(new[] { "Slowest frame", worstMs.ToString("F1") + " ms" }); }
         if (level >= 2 && latencyMs > 0) lines.Add(new[] { "Input delay (PC)", latencyMs.ToString("F1") + " ms" });
         if (level >= 2) UpscalerLines();
@@ -101,7 +108,7 @@ public partial class XFPerfFix
     void DrawPerf(float u)
     {
         int level = linesLevel; bool withGraph = PerfGraph.Value; if (PerfLevel.Value == 0 || lines.Count == 0 || menuOpen && AnyOverlay) return;   // not half hidden behind a full page
-        float line = 21 * u, w = (level == 1 ? withGraph ? 210 : 104 : level == 2 ? 250 : 268) * u, graph = withGraph ? 74 * u : 0, h = (linesTall >= 0 ? linesTall : linesTall = lines.Sum(q => q[0] == "" ? 0.4f : 1f)) * line + 14 * u + graph, m = 12 * u; int c = PerfCorner.Value;
+        float line = 21 * u, w = (level == 1 ? withGraph ? 210 : lines.Count > 1 ? 150 : 104 : level == 2 ? 250 : 268) * u, graph = withGraph ? 74 * u : 0, h = (linesTall >= 0 ? linesTall : linesTall = lines.Sum(q => q[0] == "" ? 0.4f : 1f)) * line + 14 * u + graph, m = 12 * u; int c = PerfCorner.Value;
         float x = c % 2 == 0 ? m : Screen.width - w - m, y = c < 2 ? m : Screen.height - h - m; if (c == 1 && !menuOpen && CarUI.Player1_UI != null && CarUI.Player1_UI.isActiveAndEnabled && CarUI.Player1_UI.Car != null) y = Mathf.Min(232 * Mathf.Min(Screen.height / 1080f, Screen.width / 1920f), Mathf.Max(m, Screen.height - h - m));   // below the speedometer, not over it
         if (menuOpen && c % 2 == 0 && LookSide.Value == 0) x += 676 * MenuUnit; if (menuOpen && c % 2 == 1 && LookSide.Value == 2) x -= 676 * MenuUnit;   // beside the menu, not under it
         if (menuOpen && searchField.width > 0 && new Rect(x, y, w, h).Overlaps(searchField)) { if (searching) return; y = searchField.yMax + 8 * u; }   // and below the search field

@@ -10,7 +10,7 @@ using UnityEngine;
 public partial class XFPerfFix
 {
     const int MostBots = 12; static ConfigEntry<int> NetBots; static int hostBots, netBots; static float nextBots, nextBotList; static readonly List<NetBot> bots = new List<NetBot>(); static readonly Dictionary<string, string> carKeys = new Dictionary<string, string>();
-    class NetBot { public Dress dress; public string name = ""; public CarObjectInteraction real; public FarCar far = new FarCar { behind = 0.1f }; public NetCar body; public Trace now; public float progress, steer, strafe, hull = 1, finish = -1, heard; public bool moving, building; public float Ahead { get { var m = RaceManager.CurrentRaceManager; if (real != null || finish > 0 || m == null || m.CenterSpline == null || raceGo <= 0 || far.LastTime <= 0) return progress; return progress + Mathf.Clamp((float)(NetNow - raceGo) - far.LastTime, 0f, 3f) * far.LastSpeed / Mathf.Max(1f, m.CenterSpline.Length); } } }
+    class NetBot { public Dress dress; public string name = ""; public CarObjectInteraction real; public FarCar far = new FarCar { behind = 0.1f }; public NetCar body; public Trace now; public float progress, steer, strafe, hull = 1, finish = -1, heard, saidAt = -99; public bool moving, building; public float Ahead { get { var m = RaceManager.CurrentRaceManager; if (real != null || finish > 0 || m == null || m.CenterSpline == null || raceGo <= 0 || far.LastTime <= 0) return progress; return progress + Mathf.Clamp((float)(NetNow - raceGo) - far.LastTime, 0f, 3f) * far.LastSpeed / Mathf.Max(1f, m.CenterSpline.Length); } } }
     static int DriversHere { get { return roamOn ? 0 : netRace ? NetHost ? netBots : 0 : PracticeRacers.Value; } }   // how many the game itself has to put on the track of this PC
     // Where the host has not picked anybody, the game would send the same car again and again. So the makes are mixed, only from those that everybody in the room has met already.
     static readonly List<int[]> botCars = new List<int[]>(); static ulong MyMakes { get { ulong m = 0; foreach (int x in OpenCars) if (x < 64) m |= 1UL << x; return m; } }
@@ -40,10 +40,10 @@ public partial class XFPerfFix
         {
             if (b.real != null) continue;   // my own drivers from before the room was handed over
             if (b.body == null) { if (!b.building) I.StartCoroutine(I.BuildBot(b, raceNo)); continue; } Trace s; float clock = (float)(NetNow - raceGo); if (raceGo > 0 && (netContact && !watching ? b.far.Ahead(clock, me.Car.CollisionLayer, out s) : b.far.Now(clock, out s))) { b.now = s; b.moving = true; } b.body.Place(b.now, eye, b.steer, b.strafe, b.hull, b.moving);
-            if (b.moving) { float quiet = t - b.heard; if (quiet > 0.8f) b.body.safe = true; b.body.Silent(quiet > 4f); }   // no word from the host: gone until there is one again, but not for good. A silence of four seconds had taken them all away for the rest of the race
+            if (!b.moving) b.body.safe = true; if (b.moving || raceGo > 0 && clock > 8f) { float quiet = t - b.heard; if (quiet > 0.8f) b.body.safe = true; b.body.Silent(quiet > 4f); }   // no word from the host: gone until there is one again, but not for good. A silence of four seconds had taken them all away for the rest of the race
         }
     }
-    static void BotDone(NetBot b) { if (!netTrain && b.finish < 0 && b.progress >= raceLaps && raceGo > 0) b.finish = (float)(NetNow - raceGo - 3.0); }
+    static void BotDone(NetBot b) { if (!netTrain && b.finish < 0 && b.progress >= raceLaps && raceGo > 0) b.finish = (float)(myStart > 0 ? NetNow - myStart : NetNow - raceGo - 3.4); }   // from the same moment as the time of the host
     static void Turn(BinaryWriter w, Quaternion q) { w.Write((short)(q.x * 32767)); w.Write((short)(q.y * 32767)); w.Write((short)(q.z * 32767)); w.Write((short)(q.w * 32767)); }
     static Quaternion Turn(BinaryReader r) { var q = new Quaternion(r.ReadInt16() / 32767f, r.ReadInt16() / 32767f, r.ReadInt16() / 32767f, r.ReadInt16() / 32767f); return q.x == 0 && q.y == 0 && q.z == 0 && q.w == 0 ? Quaternion.identity : Quaternion.Normalize(q); }
     static bool Sane(Vector3 v, float most) { return v.sqrMagnitude < most * most; }   // false for anything that is not a number, too
@@ -55,7 +55,7 @@ public partial class XFPerfFix
     static void HeardBotPlace(BinaryReader r)
     {
         if (!netRace || r.ReadInt32() != raceNo || raceGo <= 0) return; float at = r.ReadSingle(), clock = (float)(NetNow - raceGo); int n = r.ReadByte(); if (n != bots.Count || !(Mathf.Abs(at) < 1e5f)) return;
-        foreach (var b in bots) { if (r.ReadByte() == 0) continue; var s = new Trace { t = at, pos = new Vector3(r.ReadSingle(), r.ReadSingle(), r.ReadSingle()), speed = new Vector3(Mathf.HalfToFloat(r.ReadUInt16()), Mathf.HalfToFloat(r.ReadUInt16()), Mathf.HalfToFloat(r.ReadUInt16())), rot = Turn(r), flags = r.ReadByte() }; float pr = r.ReadSingle(), st = Mathf.HalfToFloat(r.ReadUInt16()); byte hu = r.ReadByte(); float fin = r.ReadSingle(); if (!Sane(s.pos, 1e6f) || !Sane(s.speed, 2000f) || !(Mathf.Abs(pr) < 60f) || !(Mathf.Abs(st) < 1e4f)) continue; b.progress = pr; b.steer = st; b.hull = hu / 255f; b.heard = Time.unscaledTime; b.far.Got(s, clock); if (b.finish < 0 && fin > 1 && fin < 36000) b.finish = fin; }
+        foreach (var b in bots) { if (r.ReadByte() == 0) continue; var s = new Trace { t = at, pos = new Vector3(r.ReadSingle(), r.ReadSingle(), r.ReadSingle()), speed = new Vector3(Mathf.HalfToFloat(r.ReadUInt16()), Mathf.HalfToFloat(r.ReadUInt16()), Mathf.HalfToFloat(r.ReadUInt16())), rot = Turn(r), flags = r.ReadByte() }; float pr = r.ReadSingle(), st = Mathf.HalfToFloat(r.ReadUInt16()); byte hu = r.ReadByte(); float fin = r.ReadSingle(); if (!Sane(s.pos, 1e6f) || !Sane(s.speed, 2000f) || !(Mathf.Abs(pr) < 60f) || !(Mathf.Abs(st) < 1e4f)) continue; if (at >= b.saidAt) { b.saidAt = at; b.progress = pr; b.steer = st; b.hull = hu / 255f; }   /* an older word may arrive after a newer one */ b.heard = Time.unscaledTime; b.far.Got(s, clock); if (b.finish < 0 && fin > 1 && fin < 36000) b.finish = fin; }
     }
     IEnumerator BuildBot(NetBot b, int no)
     {

@@ -70,7 +70,7 @@ public class XFGate : BepInEx.BaseUnityPlugin
     internal static string Copied, testDocs, testGame; static ConfigEntry<string> copyAt; const string CopyName = "XF mod save backups";
     static bool Backup()
     {
-        string now = GameId + " " + XFPerfFix.Version; if (last.Value == now) return true; var files = Directory.GetFiles(Application.dataPath, "*.gs*"); Func<string, SearchOption, string[]> inside = (q, how) => Directory.Exists(Path.Combine(Root, q)) ? Directory.GetFiles(Path.Combine(Root, q), "*", how) : new string[0]; var kept = inside("Campaigns", SearchOption.AllDirectories).Concat(inside("StoryDays", SearchOption.TopDirectoryOnly)).ToArray(); var older = inside("StoryDays\\deleted", SearchOption.AllDirectories); if (files.Length == 0 && kept.Length == 0) { last.Value = now; cfg.Save(); return true; }   // a new player: nothing to lose yet
+        string now = GameId + " " + XFPerfFix.Version; if (last.Value == now) return true; var files = Directory.GetFiles(Application.dataPath, "*.gs*"); Func<string, SearchOption, string[]> inside = (q, how) => Directory.Exists(Path.Combine(Root, q)) ? Directory.GetFiles(Path.Combine(Root, q), "*", how) : new string[0]; var kept = inside("Campaigns", SearchOption.AllDirectories).Concat(inside("StoryDays", SearchOption.TopDirectoryOnly)).ToArray(); var older = new string[0]; try { older = inside("StoryDays\\deleted", SearchOption.AllDirectories); } catch { } if (files.Length == 0 && kept.Length == 0) { last.Value = now; cfg.Save(); return true; }   // a new player: nothing to lose yet
         string docs = testDocs; if (docs == null) try { docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments); } catch { } string name = DateTime.Now.ToString("yyyy-MM-dd HH-mm-ss", System.Globalization.CultureInfo.InvariantCulture) + " (mod " + XFPerfFix.Version + ")";
         foreach (bool own in new[] { true, false })
         {
@@ -102,7 +102,7 @@ public class XFGate : BepInEx.BaseUnityPlugin
         foreach (var d in new[] { "Campaigns", "Ghosts", "LapTimes", "Sections", "StoryDays" }) { string a = Path.Combine(from, d), b = Path.Combine(Root, d); if (!Directory.Exists(a)) continue; if (Directory.Exists(b) && Directory.GetFileSystemEntries(b).Length > 0) { left++; continue; } go(() => { if (Directory.Exists(b)) Directory.Delete(b); Directory.Move(a, b); }); }
         string c = Path.Combine(from, "local.xf.perffix.cfg"); if (File.Exists(c)) { if (File.Exists(settings)) left++; else go(() => File.Move(c, settings)); } if (Directory.GetFileSystemEntries(from).Length == 0) Directory.Delete(from); Logger.LogInfo("Your data from an earlier installation: " + n + " parts back, " + left + " left"); if (left > 0) Left = "Some of your data from an earlier installation couldn't be restored. It is still in the folder \"XF mod - my data\" in the game folder. Close the game and move it into the BepInEx folder yourself.";
     }
-    internal static void UseAnyway() { if (ok == null) return; ok.Value = GameId; cfg.Save(); StartedWell(); }
+    internal static bool UseAnyway() { try { if (ok == null) return false; ok.Value = GameId; cfg.Save(); StartedWell(); return true; } catch { return false; } }
     internal static void StartedWell() { try { if (File.Exists(StartsFile)) File.Delete(StartsFile); } catch { } }
 }
 
@@ -112,8 +112,8 @@ public class XFPaused : MonoBehaviour
     public string why; bool chosen; GUIStyle big, small; float since;
     void Update()
     {
-        if (SceneManager.GetActiveScene().name != "MENU - MAIN MENU") { since = 0; return; } if (since == 0) { since = Time.unscaledTime; } if (chosen) return;
-        if (Input.GetKeyDown(KeyCode.F1) || Input.GetKey(KeyCode.JoystickButton8) && Input.GetKey(KeyCode.JoystickButton9)) { chosen = true; since = Time.unscaledTime; XFGate.UseAnyway(); }
+        if (SceneManager.GetActiveScene().name != "MENU - MAIN MENU") { since = 0; return; } if (since == 0) { since = Time.unscaledTime; } if (chosen || Time.unscaledTime - since > 40f) return;   // only while the question can be seen
+        if (Input.GetKeyDown(KeyCode.F1) || Input.GetKey(KeyCode.JoystickButton8) && Input.GetKey(KeyCode.JoystickButton9)) { since = Time.unscaledTime; chosen = XFGate.UseAnyway(); }
     }
     void OnGUI()
     {

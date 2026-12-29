@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 // A music player for every song in the game, independent of where the player is. The game's own music is silent while it plays.
 public partial class XFPerfFix
 {
-    class Song { public string title, group, loop; public int scene; public float loud; public AudioClip a, b; public bool missing; public string path; public SongPair pr; }   // path: only for the player's own files
+    class Song { public string title, group, loop; public int scene; public float loud; public AudioClip a, b; public bool missing; public string path; public SongPair pr; public bool old; }   // path: only for the player's own files
     static Song S(string group, string title, int scene, string loop, float loud) { return new Song { group = group, title = title, scene = scene, loop = loop, loud = loud }; }   // loud: measured, in decibels
     // Each song lives inside one of the game's scenes. Titles avoid giving away the story.
     static Song[] songs =
@@ -35,6 +35,8 @@ public partial class XFPerfFix
     static readonly List<Song> played = new List<Song>(); static readonly System.Random dice = new System.Random();
     static ConfigEntry<int> JukeBlend, JukeMix, JukeVolume, JukeRepeats, JukeSource; static ConfigEntry<bool> JukeShuffle, JukeJoin, JukeFollow; static ConfigEntry<string> JukeList; static HashSet<string> mine = new HashSet<string>();
     static string[] songGroups; static List<List<Song>> songColumns;
+    static string LogName(Song s) { return s != null && s.path != null ? "own song" : SongName(s); }   // what somebody listens to is nobody's business in a log that gets sent around
+    static float wakeAt;
     static string SongName(Song s) { return s == null ? "" : s.title + (s.group == "FINAL LAPS" ? " (final lap)" : ""); }
     static Song Pair(Song s) { var p = s == null ? null : pairs.FirstOrDefault(q => q.a == s); return p == null || p.b.missing ? null : p.b; }
     static bool FollowNow { get { var m = RaceManager.CurrentRaceManager; return JukeFollow.Value && !practiceSolo && m != null && m.MusicMain != null; } }
@@ -102,7 +104,7 @@ public partial class XFPerfFix
     // Replacing the music goes through the game's own music channel, so its volumes, and the muffled sound in thin air, work on these songs too.
     static void RouteJuke() { if (jukeA == null) return; var game = Music.Manager == null || Music.Manager.loop_a == null ? null : Music.Manager.loop_a.outputAudioMixerGroup; foreach (var q in juke) q.outputAudioMixerGroup = JukeBlend.Value == 0 ? game : null; }
     static bool quietMade; static void QuietGameMusic() { var m = Music.Manager; if (m == null || m.intro_a == null || m.loop_a == null) return; bool quiet = JukeLive; if (!quiet && !quietMade) return; quietMade = quiet; if (m.loop_a.mute != quiet) m.loop_a.mute = quiet; if (m.intro_a.mute != quiet) m.intro_a.mute = quiet; }
-    static bool NotWhileReading(Component __instance) { if (!hushAll && !hushScene) return true; var from = __instance.gameObject.scene; return !(hushScene && from.name == "MENU - CAR SELECT" || hushAll && (readScene < 0 || from.buildIndex == readScene)); }   // only in the scene that is just being read: a track the game loads at the same moment has to start up normally
+    static bool NotWhileReading(Component __instance) { if (!hushAll && !hushScene) return true; var from = __instance.gameObject.scene; return !(hushScene && from.name == "MENU - CAR SELECT" || hushAll && (readScene < 0 || from.buildIndex == readScene && from != SceneManager.GetActiveScene())); }   // only in the scene that is just being read: a track the game loads at the same moment has to start up normally
     static void JukeSwitch(bool on) { if (nmLive) { NetListen.Value = false; nmWasOn = false; StopRoomMusic(); if (!on) { Toast("ONLINE", "Room music is off for you. Turn it on again on the room page."); return; } } if (on == jukeOn) return; if (on && Queue.Count == 0) { Toast("INFO", JukeSource.Value == 2 ? "Your music folder is empty. Add songs first." : "Your playlist is empty. Add songs first."); return; } jukeOn = on; jukeResting = false; if (on && RaceOnly.Value && !RaceMusicTime) { jukeResting = true; played.Clear(); } else if (on) { played.Clear(); I.StartCoroutine(I.JukePlay(NextSong(true))); } else { StopJuke(); nowSong = nowItem = null; } MusicApply(); }
     static void StopJuke() { foreach (var q in juke) if (q != null) q.Stop(); inTail = false; }
     static Song NextSong(bool forward)
@@ -119,6 +121,7 @@ public partial class XFPerfFix
 
     IEnumerator FetchSong(Song s)
     {
+        if (s != null && s.old && s != nowSong && s != tail) { s.old = false; if (s.b != null) Destroy(s.b); s.a = s.b = null; }   // the file has been replaced
         if (s == null || s.b != null || s.missing) yield break; if (s.path != null) { yield return FetchOwn(s); yield break; }
         bool read = false; yield return ReadScene(s.scene, scene => { read = true; var roots = scene.GetRootGameObjects(); foreach (var m in roots.SelectMany(q => q.GetComponentsInChildren<MusicPlayer>(true))) KeepSong(m.Intro, m.Loop); foreach (var m in roots.SelectMany(q => q.GetComponentsInChildren<SpecialDaySettings>(true))) KeepSong(m.NewIntro, m.NewLoop); });
         if (s.b == null && read) { s.missing = true; W("song not found: " + (s.path != null ? "own song" : s.title) + " in scene " + s.scene); }
@@ -139,7 +142,7 @@ public partial class XFPerfFix
         MakeDecks();
         yield return FetchSong(s); var final = item.pr != null && !hearing ? item.pr.b : null; if (final != null) yield return FetchSong(final); songBusy = false; if (!JukeLive) yield break; if (s.b == null) { JukeSkip(true); yield break; }
         StopJuke(); RouteJuke(); Ready(s.a); Ready(s.b); tail = final != null && final.b != null ? final : null; if (tail != null) { Ready(tail.a); Ready(tail.b); } nowSong = s; nowItem = item; played.Add(item); if (played.Count > 200) played.RemoveAt(0); following = FollowNow && !hearing;
-        songStart = StartDeck(0, s, AudioSettings.dspTime + 0.25); SetSongEnd(); W("music player: " + SongName(s) + (tail == null ? "" : following ? " (following the race)" : " (with its final lap version)") + " after " + (Time.realtimeSinceStartup - from).ToString("F2") + " s"); MusicApply();
+        songStart = StartDeck(0, s, AudioSettings.dspTime + 0.25); SetSongEnd(); W("music player: " + LogName(s) + (tail == null ? "" : following ? " (following the race)" : " (with its final lap version)") + " after " + (Time.realtimeSinceStartup - from).ToString("F2") + " s"); MusicApply();
     }
     static float busyFrom; static double songStart;
     static void SetSongEnd()
@@ -152,9 +155,9 @@ public partial class XFPerfFix
     static void UpdateJukebox()
     {
         if (!songBusy) busyFrom = Time.unscaledTime; else if (Time.unscaledTime - busyFrom > 90f) { songBusy = false; W0("music player: getting a song took too long, going on"); }   // whatever went wrong there, the player must not stay stuck
-        WatchMusicFolder(); WatchSongSpoilers(); if (hearing && !songGrid && !pairGrid) EndHearing(); WatchRest(); QuietGameMusic(); if (!jukeOn || jukeB == null || nowSong == null) return; double now = AudioSettings.dspTime;
+        WatchMusicFolder(); WatchSongSpoilers(); if (hearing && !songGrid && !pairGrid) EndHearing(); WatchRest(); QuietGameMusic(); if (JukeLive && !nmLive && !songBusy && !hearing && !Loading && nowSong == null && Time.unscaledTime > wakeAt) { wakeAt = Time.unscaledTime + 3f; JukeSkip(true); }   /* switched on while a song was still being fetched */ if (!jukeOn || jukeB == null || nowSong == null) return; double now = AudioSettings.dspTime;
         if (!nmLive && !songBusy && !hearing && FollowNow != following) { if (FollowNow) { JukeSkip(true); return; } following = false; if (inTail) { double len = LoopOf(tail), first = tailAt + IntroOf(tail); songEnd = first + Math.Ceiling((now - first) / len) * len; } else SetSongEnd(); }   // a race begins with a fresh song, and afterwards things go on as usual
-        if (following && !inTail && tail != null && FinalLap) { tailAt = now + 0.08; StartDeck(1, tail, tailAt); inTail = true; I.W("music player: final lap, changing to " + SongName(tail)); } else if (!following && tail != null && !inTail && now >= tailAt && songEnd != double.MaxValue) inTail = true;
+        if (following && !inTail && tail != null && FinalLap) { tailAt = now + 0.08; StartDeck(1, tail, tailAt); inTail = true; I.W("music player: final lap, changing to " + LogName(tail)); } else if (!following && tail != null && !inTail && now >= tailAt && songEnd != double.MaxValue) inTail = true;
         double left = songEnd - now; float fade = Mathf.Clamp01((float)(left + 3.0) / 3f), v = JukeBlend.Value == 0 ? Mathf.Sqrt(JukeMix.Value / 100f) : JukeVolume.Value / 100f, main = following && inTail ? Mathf.Clamp01(1f - (float)(now - tailAt) / 0.7f) : 1f;
         if (jukeResting) fade *= Mathf.Clamp01(1 - (Time.unscaledTime - restAt) / RestFade); juke[0].volume = juke[1].volume = SongLevel(nowSong, v) * (jukeResting ? fade : 1f) * main * (tail == null ? fade : 1f); if (tail != null) juke[2].volume = juke[3].volume = SongLevel(tail, v) * fade; if (following && inTail && main <= 0 && juke[1].isPlaying) { juke[0].Stop(); juke[1].Stop(); }
         if (left < (juke[inTail ? 3 : 1].loop ? -3.0 : -0.4) && !songBusy) JukeSkip(true);
