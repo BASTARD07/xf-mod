@@ -2,7 +2,7 @@
 
 # XF Mod
 
-An unofficial mod for **XF Extreme Formula** by Feperd Games. It adds online racing with friends, practice tools, multiple campaigns, a music player and more graphics options.
+An unofficial mod for **XF Extreme Formula** by Feperd Games. It adds online racing with friends, practice tools, multiple campaigns, a music player and more graphics options. It also tries to fix bugs found in the game.
 
 [Download](../../releases) · [Player's Guide](docs/GUIDE.md) · [Report a problem](../../issues)
 
