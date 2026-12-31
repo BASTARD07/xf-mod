@@ -21,6 +21,13 @@ Practice and online races don't affect your story. Computer drivers work the way
 
 The [Player's Guide](docs/GUIDE.md) explains every option.
 
+## Planned features
+
+- Photo mode
+- Online multiplayer for up to 8 players
+- Minimap
+- And more
+
 ## Requirements
 
 - The Steam version of **XF Extreme Formula** on a Windows PC
